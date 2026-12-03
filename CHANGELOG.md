@@ -46,6 +46,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stretch its button. The landing page's lead feature card keeps the grid's
   gap, and a feature card's hover underlines only its **Learn more** label
   instead of the whole card.
+- Every icon on the website now comes from Heroicons 2.2.0 (MIT), inlined at
+  build time as 24px outline paths, so the landing cards, install steps,
+  theme picker and documentation search share one glyph set.
 
 ### Documentation
 
