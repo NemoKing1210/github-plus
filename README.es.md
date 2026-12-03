@@ -1,15 +1,28 @@
-<!-- gp:readme -->
 # GitHub Plus
+
+<!-- gp:readme -->
+<p align="center">
+
+<img src="https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="GitHub Plus">
+
+</p>
+
+<p align="center">
+
+[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-nemoking1210.github.io-1f6feb?style=for-the-badge&labelColor=0d1117)](https://nemoking1210.github.io/github-plus/)
+[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/version-0.36.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+
+</p>
+
+<p align="center">
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · **Español** · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
-**Sitio web:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — capturas, documentación y registro de cambios en los diez idiomas.
-
-[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
-[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
-[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+</p>
+<!-- /gp:readme -->
 
 Un userscript que mejora GitHub con un panel de ajustes completo, una paleta de
 comandos con `Ctrl/⌘+K`, una galería de imágenes para el markdown renderizado,
@@ -22,7 +35,7 @@ cualquier archivo, insignias de Conventional Commits, traducción del contenido
 de la página, un panel de repositorios similares en la barra lateral y avatares
 de autores en las listas de issues y pull requests.
 
-> **Estado:** temprano (`0.36.0`). Panel de ajustes con búsqueda instantánea
+> **Estado:** temprano (`0.36.1`). Panel de ajustes con búsqueda instantánea
 > (General · Galería · Archivos · Issues · Commits · Traducción · Paleta · Descubrir · Copia de
 > seguridad · Acerca de), una paleta de comandos con `Ctrl/⌘+K`, la galería de
 > imágenes de markdown, los iconos de archivo en color, los colores de
@@ -35,27 +48,6 @@ de autores en las listas de issues y pull requests.
 > Las directivas `@updateURL` / `@downloadURL` del script apuntan a `main` en
 > GitHub: la URL de instalación de abajo siempre lleva a la compilación más
 > reciente.
-
-<!-- /gp:readme -->
-
-## Capturas de pantalla
-
-El userscript real en una página real de GitHub.
-
-![Panel de ajustes con la página «Archivos» abierta](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
-
-**Panel de ajustes** — diez páginas de ajustes, guardado en borrador y búsqueda instantánea en todas las etiquetas.
-
-| | |
-|---|---|
-| ![Lista de archivos del repositorio con iconos, colores de antigüedad, tamaños y carpetas expandidas](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**Archivos** — iconos de color, colores de antigüedad estilo blame, tamaños con descarga en un clic, expansión de carpetas en la lista y un botón de vista previa en cada fila | ![Visor de imágenes a pantalla completa sobre un README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**Galería de imágenes** — cualquier imagen de markdown se abre a pantalla completa con todo el conjunto, miniaturas, zoom, desplazamiento y rotación |
-| ![Paleta de comandos con el ámbito del repositorio](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**Paleta de comandos** — `Ctrl/⌘+K` abre una paleta con el ámbito del repositorio: páginas, archivos, issues, comandos, favoritos y recientes | ![Vista previa rápida de un archivo con el código resaltado](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**Vista previa rápida** — cualquier archivo se abre sin salir de la página: markdown renderizado, código resaltado, imágenes, multimedia y PDF |
-| ![Menú contextual de archivo en una fila del repositorio](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**Menú contextual** — clic derecho en un archivo o carpeta para abrirlo, descargarlo, copiar el contenido, el enlace, la ruta o el nombre, y expandir o contraer una carpeta | ![Insignias de Conventional Commits en la lista de commits](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**Insignias de commit** — los tipos y ámbitos de Conventional Commits se convierten en una ficha de color en la lista de commits, la página del commit y el bloque del último commit |
-| ![Avatares de autor en la lista de issues](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**Avatares de autor** — el avatar del autor vuelve a cada fila de las listas de issues y pull requests | ![README traducido al alemán en el mismo lugar](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**Traducción** — traduce un README, comentarios, commits o títulos en el mismo lugar mientras los enlaces, el código y las imágenes conservan su marcado |
-
-![Panel de repositorios similares en la barra lateral](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
-
-**Repositorios similares** — un panel lateral recomienda repositorios públicos parecidos al que estás leyendo, clasificados por temas, lenguaje y estrellas compartidos.
 
 ## Instalación rápida
 
@@ -96,6 +88,25 @@ automáticamente.
 
 Pasos de publicación para mantenedores: consulta
 [docs/DEVELOPMENT.md § Releasing](docs/DEVELOPMENT.md#releasing).
+
+## Capturas de pantalla
+
+El userscript real en páginas de GitHub en vivo.
+
+![Panel de ajustes con la página «Archivos» abierta](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
+
+**Panel de ajustes** — diez páginas de ajustes, guardado en borrador y búsqueda instantánea en todas las etiquetas.
+
+| | |
+|---|---|
+| ![Lista de archivos del repositorio con iconos, colores de antigüedad, tamaños y carpetas expandidas](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**Archivos** — iconos de color, colores de antigüedad estilo blame, tamaños con descarga en un clic, expansión de carpetas en la lista y un botón de vista previa en cada fila | ![Visor de imágenes a pantalla completa sobre un README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**Galería de imágenes** — cualquier imagen de markdown se abre a pantalla completa con todo el conjunto, miniaturas, zoom, desplazamiento y rotación |
+| ![Paleta de comandos con el ámbito del repositorio](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**Paleta de comandos** — `Ctrl/⌘+K` abre una paleta con el ámbito del repositorio: páginas, archivos, issues, comandos, favoritos y recientes | ![Vista previa rápida de un archivo con el código resaltado](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**Vista previa rápida** — cualquier archivo se abre sin salir de la página: markdown renderizado, código resaltado, imágenes, multimedia y PDF |
+| ![Menú contextual de archivo en una fila del repositorio](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**Menú contextual** — clic derecho en un archivo o carpeta para abrirlo, descargarlo, copiar el contenido, el enlace, la ruta o el nombre, y expandir o contraer una carpeta | ![Insignias de Conventional Commits en la lista de commits](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**Insignias de commit** — los tipos y ámbitos de Conventional Commits se convierten en una ficha de color en la lista de commits, la página del commit y el bloque del último commit |
+| ![Avatares de autor en la lista de issues](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**Avatares de autor** — el avatar del autor vuelve a cada fila de las listas de issues y pull requests | ![README traducido al alemán en el mismo lugar](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**Traducción** — traduce un README, comentarios, commits o títulos en el mismo lugar mientras los enlaces, el código y las imágenes conservan su marcado |
+
+![Panel de repositorios similares en la barra lateral](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
+
+**Repositorios similares** — un panel lateral recomienda repositorios públicos parecidos al que estás leyendo, clasificados por temas, lenguaje y estrellas compartidos.
 
 ## Funciones
 
@@ -543,50 +554,6 @@ Se guardan en `gp_settings_v1`.
 | `similarRepos.results` | `5` | Resultados por página (3–20) |
 | `similarRepos.cacheHours` | `24` | Vida de la caché en horas (0 la desactiva) |
 
-## Cómo está construida la galería
-
-La galería es un pequeño framework más una fuente por cada lugar donde viven
-imágenes, así que añadir un lugar nuevo nunca toca la galería:
-
-| Archivo | Rol |
-|------|------|
-| `src/ui/viewer.js` | La caja de luz: `openViewer({ images, index, loop, thumbnails, download, minZoom, maxZoom, resolveImage, labels, onClose })`, además de `closeViewer()` / `isViewerOpen()`. Autónoma: cualquier función puede reutilizarla. |
-| `src/gallery/sources.js` | Registro de fuentes: `registerSource`, `listSources`. |
-| `src/gallery/collect.js` | Recolección: normalización, filtrado (insignias/emojis/iconos pequeños), deduplicación y límite. |
-| `src/gallery/index.js` | Cableado: un listener de clics en fase de captura, la hoja de estilos del cursor generada, listeners de hover delegados para el botón de descarga y el listener de ajustes. |
-| `src/gallery/sources/markdown.js` | La fuente markdown: contenedores, búsqueda de imágenes y resolución del tamaño completo. |
-
-Como la señal visual es CSS construido desde el registro y el manejo de clics es
-un único listener delegado que recorre el DOM vivo, la galería sigue funcionando
-tras la navegación cliente de GitHub y los re-renderizados de React sin un bucle
-de escaneo ni contabilidad por imagen.
-
-### Añadir una fuente
-
-```js
-import { registerSource } from '../sources.js';
-
-registerSource({
-  id: 'mySurface',            // also the settings switch key (gallery.sources.mySurface)
-  labelKey: 'source.mySurface',
-  hintKey: 'source.mySurfaceDesc',
-  containerSelector: '.my-surface',   // one container = one gallery set
-  cursorSelector: '.my-surface img',  // gets cursor: zoom-in while enabled
-  collect(container) {
-    // return [{ node, src, alt?, title?, href? }]
-  },
-  resolveFull(item) {
-    // return the best full-size URL for item, or '' when unknown
-  },
-});
-```
-
-Después añade los interruptores en cuatro lugares a la vez: el módulo de la
-fuente y su import, `DEFAULT_GALLERY.sources.<id>` en `src/core/constants.js` y
-las claves `source.<id>` / `source.<id>Desc` en **los diez** archivos
-`src/i18n/locales/*.js`. El panel de ajustes recoge la nueva fuente del registro
-automáticamente.
-
 ## Desarrollo
 
 Requiere Node.js 22 (ver `.nvmrc`).
@@ -606,6 +573,26 @@ Edita solo archivos bajo `src/`; `github-plus.user.js` y
 para pruebas y depuración, [CONTRIBUTING.md](CONTRIBUTING.md) para las reglas,
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para el mapa de módulos y flujos de
 datos, y [DESIGN.md](DESIGN.md) antes de tocar cualquier elemento visible.
+
+## Contribuir
+
+Las contribuciones son bienvenidas. Lee [CONTRIBUTING.md](CONTRIBUTING.md) para la configuración, las convenciones y la lista de verificación del pull request; el backlog está en [TODO.md](TODO.md).
+
+## Seguridad
+
+Informa de las vulnerabilidades de forma privada — consulta [SECURITY.md](SECURITY.md). No abras un issue público para un problema de seguridad.
+
+## Más scripts Plus
+
+El mismo enfoque — un panel de ajustes, el mismo aspecto — para otros sitios.
+
+| Script | Qué hace | Instalar |
+| --- | --- |--- |
+| [Steam Plus](https://github.com/NemoKing1210/steam-plus) | Traducción y panel de ajustes para la tienda y la comunidad de Steam. | [Install](https://raw.githubusercontent.com/NemoKing1210/steam-plus/main/steam-plus.user.js) |
+| [X Plus](https://github.com/NemoKing1210/x-plus) | Traducción, descarga de medios y limpieza de la interfaz para X. | [Install](https://raw.githubusercontent.com/NemoKing1210/x-plus/main/x-plus.user.js) |
+| [GitHub Plus](https://github.com/NemoKing1210/github-plus) | Panel de ajustes, paleta de comandos y mejoras de las listas de archivos para GitHub. | [Install](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js) |
+| [Letterboxd Plus](https://github.com/NemoKing1210/letterboxd-plus) | Valoraciones externas de películas y mejoras de la interfaz. | [Install](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js) |
+| [Backloggd Plus](https://github.com/NemoKing1210/backloggd-plus) | Información extra de juegos y una interfaz más rica. | [Install](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js) |
 
 ## Licencia
 

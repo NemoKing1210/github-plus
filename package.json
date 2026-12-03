@@ -21,7 +21,8 @@
     "test": "node --test",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
     "ci": "npm run build && npm run verify:artifacts",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:site": "npm --prefix site test"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",

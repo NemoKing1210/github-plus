@@ -1,15 +1,30 @@
-<!-- gp:readme -->
 # GitHub Plus
+
+<!-- gp:readme -->
+<p align="center">
+
+<img src="https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="GitHub Plus">
+
+</p>
+
+<p align="center">
+
+[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-nemoking1210.github.io-1f6feb?style=for-the-badge&labelColor=0d1117)](https://nemoking1210.github.io/github-plus/)
+[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/version-0.36.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+
+</p>
+
+<p align="center">
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Polski](README.pl.md)
 
-**웹사이트:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10개 언어의 스크린샷, 문서, 변경 기록.
+</p>
+<!-- /gp:readme -->
 
-[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
-[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
-[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+**웹사이트:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10개 언어의 스크린샷, 문서, 변경 기록.
 
 GitHub를 개선하는 사용자 스크립트입니다. 완전한 설정 패널, `Ctrl/⌘+K` 명령 팔레트,
 렌더링된 Markdown용 이미지 갤러리, GitHub가 파일을 나열하는 모든 곳의 컬러 파일
@@ -18,7 +33,7 @@ GitHub를 개선하는 사용자 스크립트입니다. 완전한 설정 패널,
 컨텍스트 메뉴, 모든 파일의 빠른 미리보기, Conventional Commits 커밋 배지, 페이지
 번역, 사이드바의 유사한 리포지토리 패널, 이슈 및 끌어오기 요청 목록의 작성자 아바타를 제공합니다.
 
-> **상태:** 초기(`0.36.0`). 즉시 검색이 있는 설정 패널(일반 · 갤러리 · 파일 · 이슈 · 커밋 ·
+> **상태:** 초기(`0.36.1`). 즉시 검색이 있는 설정 패널(일반 · 갤러리 · 파일 · 이슈 · 커밋 ·
 > 번역 · 팔레트 · 탐색 · 백업 · 정보), `Ctrl/⌘+K` 명령 팔레트, Markdown 이미지 갤러리,
 > 컬러 파일 아이콘, blame 스타일 나이 색상, 폴더 펼치기, 다운로드 버튼이 있는
 > 파일 크기, 파일
@@ -27,27 +42,6 @@ GitHub를 개선하는 사용자 스크립트입니다. 완전한 설정 패널,
 
 > 스크립트의 `@updateURL` / `@downloadURL`은 GitHub의 `main`을 가리키므로 아래
 > 설치 URL은 항상 최신 빌드로 연결됩니다.
-
-<!-- /gp:readme -->
-
-## 스크린샷
-
-실제 GitHub 페이지에서 실행 중인 사용자 스크립트입니다.
-
-![«파일» 페이지가 열린 설정 패널](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
-
-**설정 패널** — 열 개의 설정 페이지, 초안 기반 저장, 모든 레이블에 대한 즉시 검색.
-
-| | |
-|---|---|
-| ![아이콘, 기간 색상, 크기, 펼쳐진 폴더가 있는 저장소 파일 목록](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**파일 브라우저** — 색상 아이콘, blame 스타일 기간 색상, 한 번의 클릭으로 내려받는 크기, 목록 안에서 펼치는 폴더, 각 행의 미리보기 버튼 | ![README 위에 열린 전체 화면 이미지 뷰어](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**이미지 갤러리** — 모든 markdown 이미지를 전체 세트와 함께 전체 화면으로 열며, 썸네일, 확대/축소, 이동, 회전을 지원합니다 |
-| ![저장소 범위로 열린 명령 팔레트](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**명령 팔레트** — `Ctrl/⌘+K`로 저장소 범위의 팔레트를 엽니다. 페이지, 파일, 이슈, 명령, 즐겨찾기, 최근 항목 | ![강조 표시된 소스를 보여주는 파일 빠른 미리보기](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**빠른 미리보기** — 페이지를 떠나지 않고 어떤 파일이든 엽니다. 렌더링된 markdown, 강조 표시된 소스, 이미지, 미디어, PDF |
-| ![저장소 행에서 열린 파일 컨텍스트 메뉴](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**파일 컨텍스트 메뉴** — 파일이나 폴더를 마우스 오른쪽 버튼으로 클릭해 열기, 내려받기, 내용·링크·경로·이름 복사, 폴더 펼치기/접기 | ![커밋 목록의 Conventional Commit 배지](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**커밋 배지** — Conventional Commit의 유형과 범위가 커밋 목록, 커밋 페이지, 최신 커밋 블록에서 색상 토큰이 됩니다 |
-| ![이슈 목록의 작성자 아바타](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**작성자 아바타** — 이슈와 풀 리퀘스트 목록의 모든 행에 작성자 아바타가 돌아옵니다 | ![독일어로 번역된 README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**번역** — README, 댓글, 커밋, 제목을 제자리에서 번역하며 링크, 코드, 이미지는 원래 마크업을 유지합니다 |
-
-![저장소 사이드바의 유사 저장소 패널](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
-
-**유사 저장소** — 사이드바 패널이 공통 주제, 언어, 별표를 기준으로 보고 있는 저장소와 가까운 공개 저장소를 추천합니다.
 
 ## 빠른 설치
 
@@ -87,6 +81,25 @@ https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user
 
 메인테이너용 릴리스 단계:
 [docs/DEVELOPMENT.md § Releasing](docs/DEVELOPMENT.md#releasing)을 참고하세요.
+
+## 스크린샷
+
+실제 GitHub 페이지에서 동작하는 진짜 사용자 스크립트.
+
+![«파일» 페이지가 열린 설정 패널](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
+
+**설정 패널** — 열 개의 설정 페이지, 초안 기반 저장, 모든 레이블에 대한 즉시 검색.
+
+| | |
+|---|---|
+| ![아이콘, 기간 색상, 크기, 펼쳐진 폴더가 있는 저장소 파일 목록](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**파일 브라우저** — 색상 아이콘, blame 스타일 기간 색상, 한 번의 클릭으로 내려받는 크기, 목록 안에서 펼치는 폴더, 각 행의 미리보기 버튼 | ![README 위에 열린 전체 화면 이미지 뷰어](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**이미지 갤러리** — 모든 markdown 이미지를 전체 세트와 함께 전체 화면으로 열며, 썸네일, 확대/축소, 이동, 회전을 지원합니다 |
+| ![저장소 범위로 열린 명령 팔레트](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**명령 팔레트** — `Ctrl/⌘+K`로 저장소 범위의 팔레트를 엽니다. 페이지, 파일, 이슈, 명령, 즐겨찾기, 최근 항목 | ![강조 표시된 소스를 보여주는 파일 빠른 미리보기](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**빠른 미리보기** — 페이지를 떠나지 않고 어떤 파일이든 엽니다. 렌더링된 markdown, 강조 표시된 소스, 이미지, 미디어, PDF |
+| ![저장소 행에서 열린 파일 컨텍스트 메뉴](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**파일 컨텍스트 메뉴** — 파일이나 폴더를 마우스 오른쪽 버튼으로 클릭해 열기, 내려받기, 내용·링크·경로·이름 복사, 폴더 펼치기/접기 | ![커밋 목록의 Conventional Commit 배지](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**커밋 배지** — Conventional Commit의 유형과 범위가 커밋 목록, 커밋 페이지, 최신 커밋 블록에서 색상 토큰이 됩니다 |
+| ![이슈 목록의 작성자 아바타](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**작성자 아바타** — 이슈와 풀 리퀘스트 목록의 모든 행에 작성자 아바타가 돌아옵니다 | ![독일어로 번역된 README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**번역** — README, 댓글, 커밋, 제목을 제자리에서 번역하며 링크, 코드, 이미지는 원래 마크업을 유지합니다 |
+
+![저장소 사이드바의 유사 저장소 패널](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
+
+**유사 저장소** — 사이드바 패널이 공통 주제, 언어, 별표를 기준으로 보고 있는 저장소와 가까운 공개 저장소를 추천합니다.
 
 ## 기능
 
@@ -464,48 +477,6 @@ GitHub 어느 페이지에서든 `Ctrl/⌘+K`를 누르면 그곳에서 하는 �
 | `similarRepos.results` | `5` | 페이지당 결과 수(3–20) |
 | `similarRepos.cacheHours` | `24` | 캐시 기간(시간, 0이면 비활성) |
 
-## 갤러리 구조
-
-갤러리는 작은 프레임워크와 이미지가 있는 위치마다 하나의 소스로 구성되므로 새 위치를
-추가해도 갤러리 자체는 건드리지 않습니다:
-
-| 파일 | 역할 |
-|------|------|
-| `src/ui/viewer.js` | 라이트박스: `openViewer({ images, index, loop, thumbnails, download, minZoom, maxZoom, resolveImage, labels, onClose })`, `closeViewer()` / `isViewerOpen()`. 독립적이어서 어떤 기능에서든 재사용할 수 있습니다. |
-| `src/gallery/sources.js` | 소스 레지스트리: `registerSource`, `listSources`. |
-| `src/gallery/collect.js` | 수집: 정규화, 필터링(배지/이모지/작은 아이콘), 중복 제거, 상한. |
-| `src/gallery/index.js` | 연결: 캡처 단계 클릭 리스너 하나, 생성된 커서 스타일시트, 다운로드 버튼용 위임 호버 리스너, 설정 리스너. |
-| `src/gallery/sources/markdown.js` | Markdown 소스: 컨테이너, 이미지 조회, 원본 크기 해석. |
-
-어포던스는 레지스트리에서 생성된 CSS이고 클릭 처리는 살아 있는 DOM을 순회하는 단일
-위임 리스너이므로, 갤러리는 스캔 루프나 이미지별 상태 관리 없이 GitHub의 클라이언트
-측 탐색과 React 재렌더링 후에도 계속 동작합니다.
-
-### 소스 추가
-
-```js
-import { registerSource } from '../sources.js';
-
-registerSource({
-  id: 'mySurface',            // also the settings switch key (gallery.sources.mySurface)
-  labelKey: 'source.mySurface',
-  hintKey: 'source.mySurfaceDesc',
-  containerSelector: '.my-surface',   // one container = one gallery set
-  cursorSelector: '.my-surface img',  // gets cursor: zoom-in while enabled
-  collect(container) {
-    // return [{ node, src, alt?, title?, href? }]
-  },
-  resolveFull(item) {
-    // return the best full-size URL for item, or '' when unknown
-  },
-});
-```
-
-그다음 네 곳을 함께 수정합니다: 소스 모듈과 그 import,
-`src/core/constants.js`의 `DEFAULT_GALLERY.sources.<id>`, 그리고 **열 개 모두의**
-`src/i18n/locales/*.js`에 있는 `source.<id>` / `source.<id>Desc` 키입니다. 설정
-패널은 레지스트리에서 새 소스를 자동으로 가져옵니다.
-
 ## 개발
 
 Node.js 22가 필요합니다(`.nvmrc` 참고).
@@ -525,6 +496,26 @@ npm test                   # Node test runner (unit tests)
 [CONTRIBUTING.md](CONTRIBUTING.md), 모듈 지도와 데이터 흐름은
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), 보이는 요소를 건드리기 전에는
 [DESIGN.md](DESIGN.md)를 참고하세요.
+
+## 기여
+
+기여를 환영합니다. 설치, 규칙, 풀 리퀘스트 체크리스트는 [CONTRIBUTING.md](CONTRIBUTING.md)를, 작업 목록은 [TODO.md](TODO.md)를 참고하세요.
+
+## 보안
+
+취약점은 비공개로 보고하세요 — [SECURITY.md](SECURITY.md)를 참고하세요. 보안 문제를 공개 이슈로 열지 마세요.
+
+## 더 많은 Plus 스크립트
+
+같은 접근 방식 — 하나의 설정 패널과 같은 디자인 — 을 다른 사이트에도.
+
+| 스크립트 | 하는 일 | 설치 |
+| --- | --- |--- |
+| [Steam Plus](https://github.com/NemoKing1210/steam-plus) | Steam 상점과 커뮤니티를 위한 번역과 설정 패널. | [Install](https://raw.githubusercontent.com/NemoKing1210/steam-plus/main/steam-plus.user.js) |
+| [X Plus](https://github.com/NemoKing1210/x-plus) | X를 위한 번역, 미디어 다운로드, 인터페이스 정리. | [Install](https://raw.githubusercontent.com/NemoKing1210/x-plus/main/x-plus.user.js) |
+| [GitHub Plus](https://github.com/NemoKing1210/github-plus) | GitHub를 위한 설정 패널, 명령 팔레트, 파일 목록 개선. | [Install](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js) |
+| [Letterboxd Plus](https://github.com/NemoKing1210/letterboxd-plus) | 외부 영화 평가와 인터페이스 개선. | [Install](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js) |
+| [Backloggd Plus](https://github.com/NemoKing1210/backloggd-plus) | 추가 게임 정보와 더 풍부한 인터페이스. | [Install](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js) |
 
 ## 라이선스
 

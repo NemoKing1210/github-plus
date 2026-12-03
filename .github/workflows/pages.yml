@@ -10,7 +10,7 @@ on:
       - "docs/screenshots/**"
       - "src/i18n/meta.js"
       - "package.json"
-      - ".github/workflows/pages.yml"
+      - ".nvmrc"
   workflow_dispatch:
 
 concurrency:
@@ -28,36 +28,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
-    defaults:
-      run:
-        working-directory: site
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: site/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm --prefix site ci
 
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v6
 
       - name: Build the site
-        run: npm run build
+        run: npm --prefix site run build
         env:
           SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload the site
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site/_site
 

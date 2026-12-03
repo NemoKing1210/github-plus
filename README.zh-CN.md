@@ -1,49 +1,43 @@
-<!-- gp:readme -->
 # GitHub Plus
+
+<!-- gp:readme -->
+<p align="center">
+
+<img src="https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="GitHub Plus">
+
+</p>
+
+<p align="center">
+
+[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-nemoking1210.github.io-1f6feb?style=for-the-badge&labelColor=0d1117)](https://nemoking1210.github.io/github-plus/)
+[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/version-0.36.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+
+</p>
+
+<p align="center">
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · **中文（简体）** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
-**网站：** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 十种语言的截图、文档和更新日志。
+</p>
+<!-- /gp:readme -->
 
-[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
-[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
-[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+**网站：** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 十种语言的截图、文档和更新日志。
 
 一个改进 GitHub 的用户脚本：完整的设置面板、`Ctrl/⌘+K` 命令面板、渲染后 Markdown
 的图片画廊、GitHub 列出文件时显示的彩色文件图标、这些文件的 blame 风格年龄着色、
 可展开的文件夹、文件大小与一键下载，用于文件和文件夹操作的上下文菜单、任意文件的快速预览、Conventional
 Commits 提交徽章、页面内容的翻译，以及议题和拉取请求列表中的作者头像。
 
-> **状态：** 早期（`0.36.0`）。带即时搜索的设置面板（通用 · 画廊 · 文件 · 议题 · 提交 ·
+> **状态：** 早期（`0.36.1`）。带即时搜索的设置面板（通用 · 画廊 · 文件 · 议题 · 提交 ·
 > 翻译 · 面板 · 发现 · 备份 · 关于）、`Ctrl/⌘+K` 命令面板、Markdown 图片画廊、彩色文件
 > 图标、blame 风格的年龄着色、可展开的文件夹、带下载按钮的文件大小、文件和文件夹上下文
 > 菜单、快速文件预览、提交徽章、页面翻译，以及议题和拉取请求列表中的作者头像。计划加入更多 GitHub 改进。
 
 > 脚本的 `@updateURL` / `@downloadURL` 指向 GitHub 的 `main` 分支——下面的安装
 > 链接始终指向最新构建。
-
-<!-- /gp:readme -->
-
-## 截图
-
-真实运行在 GitHub 页面上的用户脚本。
-
-![打开“文件”页的设置面板](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
-
-**设置面板** — 十个设置分页、草稿式保存，以及对所有标签的即时搜索。
-
-| | |
-|---|---|
-| ![带图标、年龄颜色、大小和已展开文件夹的仓库文件列表](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**文件浏览** — 彩色图标、blame 风格的年龄颜色、可一键下载的大小、列表内展开文件夹，以及每一行的预览按钮 | ![在 README 上打开的全屏图片查看器](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**图片画廊** — 任意 markdown 图片都能以整个图集全屏打开，支持缩略图、缩放、平移和旋转 |
-| ![限定在当前仓库的命令面板](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**命令面板** — `Ctrl/⌘+K` 打开限定在当前仓库的面板：页面、文件、议题、命令、收藏和最近访问 | ![显示高亮源码的文件快速预览](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**快速预览** — 无需离开页面即可打开任意文件：渲染后的 markdown、高亮源码、图片、媒体和 PDF |
-| ![仓库行上的文件上下文菜单](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**文件上下文菜单** — 右键单击文件或文件夹即可打开、下载、复制内容、链接、路径或名称，并展开或折叠文件夹 | ![提交列表中的 Conventional Commit 徽章](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**提交徽章** — Conventional Commit 的类型和作用域在提交列表、提交页面和最新提交块中显示为彩色标记 |
-| ![议题列表中的作者头像](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**议题头像** — 作者头像回到议题和拉取请求列表的每一行 | ![原地翻译成德语的 README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**翻译** — 原地翻译 README、评论、提交或标题，链接、代码和图片保持原有标记 |
-
-![仓库侧栏中的相似仓库面板](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
-
-**相似仓库** — 侧栏面板按共同的话题、语言和星标推荐与你正在阅读的仓库相近的公开仓库。
 
 ## 快速安装
 
@@ -83,6 +77,25 @@ https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user
 
 维护者的发布步骤：参见
 [docs/DEVELOPMENT.md § Releasing](docs/DEVELOPMENT.md#releasing)。
+
+## 截图
+
+真实用户脚本运行在真实的 GitHub 页面上。
+
+![打开“文件”页的设置面板](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
+
+**设置面板** — 十个设置分页、草稿式保存，以及对所有标签的即时搜索。
+
+| | |
+|---|---|
+| ![带图标、年龄颜色、大小和已展开文件夹的仓库文件列表](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**文件浏览** — 彩色图标、blame 风格的年龄颜色、可一键下载的大小、列表内展开文件夹，以及每一行的预览按钮 | ![在 README 上打开的全屏图片查看器](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**图片画廊** — 任意 markdown 图片都能以整个图集全屏打开，支持缩略图、缩放、平移和旋转 |
+| ![限定在当前仓库的命令面板](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**命令面板** — `Ctrl/⌘+K` 打开限定在当前仓库的面板：页面、文件、议题、命令、收藏和最近访问 | ![显示高亮源码的文件快速预览](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**快速预览** — 无需离开页面即可打开任意文件：渲染后的 markdown、高亮源码、图片、媒体和 PDF |
+| ![仓库行上的文件上下文菜单](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**文件上下文菜单** — 右键单击文件或文件夹即可打开、下载、复制内容、链接、路径或名称，并展开或折叠文件夹 | ![提交列表中的 Conventional Commit 徽章](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**提交徽章** — Conventional Commit 的类型和作用域在提交列表、提交页面和最新提交块中显示为彩色标记 |
+| ![议题列表中的作者头像](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**议题头像** — 作者头像回到议题和拉取请求列表的每一行 | ![原地翻译成德语的 README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**翻译** — 原地翻译 README、评论、提交或标题，链接、代码和图片保持原有标记 |
+
+![仓库侧栏中的相似仓库面板](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
+
+**相似仓库** — 侧栏面板按共同的话题、语言和星标推荐与你正在阅读的仓库相近的公开仓库。
 
 ## 功能
 
@@ -407,47 +420,6 @@ Conventional Commits 风格的提交标题会把 `type(scope):` 前缀显示为�
 | `similarRepos.results` | `5` | 每页结果数（3–20） |
 | `similarRepos.cacheHours` | `24` | 缓存时间（小时，0 表示禁用缓存） |
 
-## 画廊的构建方式
-
-画廊是一个小型框架，外加每个图片来源一个 source，因此新增来源永远不会改动画廊
-本身：
-
-| 文件 | 作用 |
-|------|------|
-| `src/ui/viewer.js` | 灯箱：`openViewer({ images, index, loop, thumbnails, download, minZoom, maxZoom, resolveImage, labels, onClose })`，以及 `closeViewer()` / `isViewerOpen()`。自成一体，可被任何功能复用。 |
-| `src/gallery/sources.js` | 来源注册表：`registerSource`、`listSources`。 |
-| `src/gallery/collect.js` | 收集：规范化、过滤（徽章/表情/小图标）、去重、数量上限。 |
-| `src/gallery/index.js` | 接线：一个捕获阶段的点击监听器、生成的鼠标指针样式表、用于下载按钮的委托悬停监听器和设置监听器。 |
-| `src/gallery/sources/markdown.js` | Markdown 来源：容器、图片查找、原始大小解析。 |
-
-由于可见提示是由注册表生成的 CSS，点击处理是一个遍历实时 DOM 的委托监听器，
-画廊在 GitHub 的客户端导航和 React 重新渲染后仍能工作，无需扫描循环，也无需逐图
-记录状态。
-
-### 添加来源
-
-```js
-import { registerSource } from '../sources.js';
-
-registerSource({
-  id: 'mySurface',            // also the settings switch key (gallery.sources.mySurface)
-  labelKey: 'source.mySurface',
-  hintKey: 'source.mySurfaceDesc',
-  containerSelector: '.my-surface',   // one container = one gallery set
-  cursorSelector: '.my-surface img',  // gets cursor: zoom-in while enabled
-  collect(container) {
-    // return [{ node, src, alt?, title?, href? }]
-  },
-  resolveFull(item) {
-    // return the best full-size URL for item, or '' when unknown
-  },
-});
-```
-
-然后同时在四处添加开关：来源模块及其 import、`src/core/constants.js` 中的
-`DEFAULT_GALLERY.sources.<id>`，以及**全部十个** `src/i18n/locales/*.js` 文件中的
-`source.<id>` / `source.<id>Desc` 键。设置面板会自动从注册表读取新来源。
-
 ## 开发
 
 需要 Node.js 22（见 `.nvmrc`）。
@@ -467,6 +439,26 @@ npm test                   # Node test runner (unit tests)
 [CONTRIBUTING.md](CONTRIBUTING.md)，模块图和数据流见
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，改动任何可见元素前请先读
 [DESIGN.md](DESIGN.md)。
+
+## 参与贡献
+
+欢迎贡献。请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解安装、约定和拉取请求检查清单；任务清单在 [TODO.md](TODO.md) 中。
+
+## 安全
+
+请私下报告漏洞——参见 [SECURITY.md](SECURITY.md)。不要为安全问题创建公开议题。
+
+## 更多 Plus 脚本
+
+同样的思路——一个设置面板、同样的外观——用于其他网站。
+
+| 脚本 | 功能 | 安装 |
+| --- | --- |--- |
+| [Steam Plus](https://github.com/NemoKing1210/steam-plus) | 为 Steam 商店和社区提供翻译和设置面板。 | [Install](https://raw.githubusercontent.com/NemoKing1210/steam-plus/main/steam-plus.user.js) |
+| [X Plus](https://github.com/NemoKing1210/x-plus) | 为 X 提供翻译、媒体下载和界面精简。 | [Install](https://raw.githubusercontent.com/NemoKing1210/x-plus/main/x-plus.user.js) |
+| [GitHub Plus](https://github.com/NemoKing1210/github-plus) | 为 GitHub 提供设置面板、命令面板和文件列表改进。 | [Install](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js) |
+| [Letterboxd Plus](https://github.com/NemoKing1210/letterboxd-plus) | 外部影片评分和界面改进。 | [Install](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js) |
+| [Backloggd Plus](https://github.com/NemoKing1210/backloggd-plus) | 额外的游戏信息和更丰富的界面。 | [Install](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js) |
 
 ## 许可证
 

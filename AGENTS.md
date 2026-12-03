@@ -2412,6 +2412,7 @@ npm run verify:artifacts   # fail if dist/ and root artifacts differ
 npm run ci                 # build + verify (CI gate, also in GitHub Actions)
 npm run icons:build        # regenerate iconSet.generated.js from the package
 npm test                   # Node test runner (all unit and DOM suites)
+npm run test:site          # the website's suites (same as --prefix site test)
 ```
 
 Build facts agents need to know:
@@ -2489,10 +2490,14 @@ Site facts agents need to know:
   new glyph is a new key there rather than an inline `<svg>` in a template.
   Attribution lives in `THIRD_PARTY_LICENSES`.
 - `.github/workflows/pages.yml` builds the site and deploys `site/_site` to
-  GitHub Pages; `ci.yml` runs `npm --prefix site test` and the site build
-  after the userscript gate. GitHub Pages must be set to **GitHub Actions**
-  as its source in the repository settings (a one-time manual step, not
-  something a workflow can switch on).
+  GitHub Pages on a push to `main` under `site/`, the READMEs, the changelog,
+  the screenshots, the locale metadata or `package.json`. `ci.yml` runs the
+  userscript gate and the site's `npm --prefix site test` (which builds
+  `_site`) as two independent jobs, so a broken site cannot block the
+  userscript artifact and vice versa. Both workflows use the Node version in
+  `.nvmrc` and cache `site/package-lock.json` for the site job. GitHub Pages
+  must be set to **GitHub Actions** as its source in the repository settings
+  (a one-time manual step, not something a workflow can switch on).
 - `site/node_modules/`, `site/_site/` and `site/src/assets/screenshots/` are
   gitignored. `site/src/assets/favicon.svg` and the locale JSON files are
   committed.

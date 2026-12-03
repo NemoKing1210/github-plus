@@ -1,15 +1,30 @@
-<!-- gp:readme -->
 # GitHub Plus
+
+<!-- gp:readme -->
+<p align="center">
+
+<img src="https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="GitHub Plus">
+
+</p>
+
+<p align="center">
+
+[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-nemoking1210.github.io-1f6feb?style=for-the-badge&labelColor=0d1117)](https://nemoking1210.github.io/github-plus/)
+[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/version-0.36.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+
+</p>
+
+<p align="center">
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Polski](README.pl.md)
 
-**ウェブサイト：** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10 言語のスクリーンショット、ドキュメント、変更履歴。
+</p>
+<!-- /gp:readme -->
 
-[![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
-[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
-[![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+**ウェブサイト：** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10 言語のスクリーンショット、ドキュメント、変更履歴。
 
 GitHub を改善するユーザースクリプトです。充実した設定パネル、`Ctrl/⌘+K` の
 コマンドパレット、レンダリングされた Markdown の画像ギャラリー、GitHub が
@@ -19,7 +34,7 @@ blame 風の経過日数カラー、リポジトリ一覧のフォルダー展�
 用のコンテキスト メニュー、任意のファイルのクイックプレビュー、Conventional
 Commits のコミット バッジ、ページ内テキストの翻訳、サイドバーの類似リポジトリ パネル、Issue とプルリクエスト一覧の作成者アバターを提供します。
 
-> **ステータス:** 初期段階（`0.36.0`）。インスタント検索付きの設定パネル（一般 ·
+> **ステータス:** 初期段階（`0.36.1`）。インスタント検索付きの設定パネル（一般 ·
 > ギャラリー · ファイル · Issue · コミット · 翻訳 · パレット · 発見 · バックアップ · このアプリについて）、
 > `Ctrl/⌘+K` のコマンドパレット、Markdown 画像ギャラリー、カラー ファイル アイコン、
 > blame 風の経過日数カラー、フォルダーの展開、ファイルサイズとダウンロード
@@ -29,27 +44,6 @@ Commits のコミット バッジ、ページ内テキストの翻訳、サイ�
 
 > スクリプトの `@updateURL` / `@downloadURL` は GitHub の `main` を指している
 > ため、下のインストール URL は常に最新ビルドにつながります。
-
-<!-- /gp:readme -->
-
-## スクリーンショット
-
-実際の GitHub ページで動くユーザースクリプトです。
-
-![「ファイル」ページを開いた設定パネル](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
-
-**設定パネル** — 10 ページの設定、下書きベースの保存、すべてのラベルを対象にした即時検索。
-
-| | |
-|---|---|
-| ![アイコン、経過時間の色、サイズ、展開されたフォルダーを備えたリポジトリのファイル一覧](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**ファイルブラウザー** — 色付きアイコン、blame 風の経過時間カラー、ワンクリックでダウンロードできるサイズ、一覧内でのフォルダー展開、各行のプレビューボタン | ![README 上で開いた全画面画像ビューアー](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**画像ギャラリー** — markdown の画像をセット全体とともに全画面で開き、サムネイル、ズーム、パン、回転を利用できます |
-| ![リポジトリをスコープにしたコマンドパレット](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**コマンドパレット** — `Ctrl/⌘+K` でリポジトリをスコープにしたパレットを開きます。ページ、ファイル、イシュー、コマンド、お気に入り、最近使った項目 | ![ハイライトされたソースを表示するファイルのクイックプレビュー](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**クイックプレビュー** — ページを離れずに任意のファイルを開けます。レンダリングされた markdown、ハイライトされたソース、画像、メディア、PDF |
-| ![リポジトリの行で開いたファイルのコンテキストメニュー](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**ファイルのコンテキストメニュー** — ファイルやフォルダーを右クリックして開く、ダウンロード、内容・リンク・パス・名前のコピー、フォルダーの展開・折りたたみ | ![コミット一覧の Conventional Commit バッジ](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**コミットバッジ** — Conventional Commit のタイプとスコープが、コミット一覧、コミットページ、最新コミットのブロックで色付きのトークンになります |
-| ![イシュー一覧の作成者アバター](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**作成者アバター** — イシューとプルリクエストの一覧のすべての行に作成者のアバターが戻ります | ![その場でドイツ語に翻訳された README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**翻訳** — README、コメント、コミット、タイトルをその場で翻訳し、リンク・コード・画像は元のマークアップを保ちます |
-
-![リポジトリのサイドバーにある類似リポジトリパネル](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
-
-**類似リポジトリ** — サイドバーのパネルが、共通のトピック・言語・スターに基づいて、閲覧中のリポジトリに近い公開リポジトリを提案します。
 
 ## クイック インストール
 
@@ -90,6 +84,25 @@ https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user
 メンテナー向けのリリース手順:
 [docs/DEVELOPMENT.md § Releasing](docs/DEVELOPMENT.md#releasing) を参照して
 ください。
+
+## スクリーンショット
+
+実際の GitHub ページで動作する、本物のユーザースクリプト。
+
+![「ファイル」ページを開いた設定パネル](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/settings-panel.png)
+
+**設定パネル** — 10 ページの設定、下書きベースの保存、すべてのラベルを対象にした即時検索。
+
+| | |
+|---|---|
+| ![アイコン、経過時間の色、サイズ、展開されたフォルダーを備えたリポジトリのファイル一覧](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/file-browser.png)<br>**ファイルブラウザー** — 色付きアイコン、blame 風の経過時間カラー、ワンクリックでダウンロードできるサイズ、一覧内でのフォルダー展開、各行のプレビューボタン | ![README 上で開いた全画面画像ビューアー](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/image-gallery.png)<br>**画像ギャラリー** — markdown の画像をセット全体とともに全画面で開き、サムネイル、ズーム、パン、回転を利用できます |
+| ![リポジトリをスコープにしたコマンドパレット](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/command-palette.png)<br>**コマンドパレット** — `Ctrl/⌘+K` でリポジトリをスコープにしたパレットを開きます。ページ、ファイル、イシュー、コマンド、お気に入り、最近使った項目 | ![ハイライトされたソースを表示するファイルのクイックプレビュー](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/quick-preview.png)<br>**クイックプレビュー** — ページを離れずに任意のファイルを開けます。レンダリングされた markdown、ハイライトされたソース、画像、メディア、PDF |
+| ![リポジトリの行で開いたファイルのコンテキストメニュー](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/context-menu.png)<br>**ファイルのコンテキストメニュー** — ファイルやフォルダーを右クリックして開く、ダウンロード、内容・リンク・パス・名前のコピー、フォルダーの展開・折りたたみ | ![コミット一覧の Conventional Commit バッジ](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/commit-badges.png)<br>**コミットバッジ** — Conventional Commit のタイプとスコープが、コミット一覧、コミットページ、最新コミットのブロックで色付きのトークンになります |
+| ![イシュー一覧の作成者アバター](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/issue-avatars.png)<br>**作成者アバター** — イシューとプルリクエストの一覧のすべての行に作成者のアバターが戻ります | ![その場でドイツ語に翻訳された README](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/translation.png)<br>**翻訳** — README、コメント、コミット、タイトルをその場で翻訳し、リンク・コード・画像は元のマークアップを保ちます |
+
+![リポジトリのサイドバーにある類似リポジトリパネル](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/docs/screenshots/similar-repositories.png)
+
+**類似リポジトリ** — サイドバーのパネルが、共通のトピック・言語・スターに基づいて、閲覧中のリポジトリに近い公開リポジトリを提案します。
 
 ## 機能
 
@@ -487,49 +500,6 @@ Issue とプルリクエストの一覧に並ぶ各行の作成者に、アバ�
 | `similarRepos.results` | `5` | ページあたりの結果数（3–20） |
 | `similarRepos.cacheHours` | `24` | キャッシュ期間（時間、0 で無効） |
 
-## ギャラリーの仕組み
-
-ギャラリーは小さなフレームワークと、画像が存在する場所ごとの 1 つのソースで構成
-されているため、場所を追加してもギャラリー自体には触れません:
-
-| ファイル | 役割 |
-|------|------|
-| `src/ui/viewer.js` | ライトボックス: `openViewer({ images, index, loop, thumbnails, download, minZoom, maxZoom, resolveImage, labels, onClose })` と `closeViewer()` / `isViewerOpen()`。自己完結しており、どの機能からも再利用できます。 |
-| `src/gallery/sources.js` | ソース レジストリ: `registerSource`、`listSources`。 |
-| `src/gallery/collect.js` | 収集: 正規化、フィルタリング（バッジ/絵文字/小さいアイコン）、重複排除、上限。 |
-| `src/gallery/index.js` | 配線: キャプチャ フェーズのクリック リスナー 1 つ、生成されるカーソル スタイルシート、ダウンロード ボタン用の委譲ホバー リスナー、設定リスナー。 |
-| `src/gallery/sources/markdown.js` | Markdown ソース: コンテナー、画像検索、原寸解決。 |
-
-アフォーダンスはレジストリから生成された CSS で、クリック処理は生きた DOM を
-たどる 1 つの委譲リスナーなので、ギャラリーはスキャン ループや画像ごとの状態管理
-なしで、GitHub のクライアント側ナビゲーションや React の再レンダリング後も動作
-します。
-
-### ソースを追加する
-
-```js
-import { registerSource } from '../sources.js';
-
-registerSource({
-  id: 'mySurface',            // also the settings switch key (gallery.sources.mySurface)
-  labelKey: 'source.mySurface',
-  hintKey: 'source.mySurfaceDesc',
-  containerSelector: '.my-surface',   // one container = one gallery set
-  cursorSelector: '.my-surface img',  // gets cursor: zoom-in while enabled
-  collect(container) {
-    // return [{ node, src, alt?, title?, href? }]
-  },
-  resolveFull(item) {
-    // return the best full-size URL for item, or '' when unknown
-  },
-});
-```
-
-次に 4 か所を同時に更新します: ソース モジュールとその import、
-`src/core/constants.js` の `DEFAULT_GALLERY.sources.<id>`、そして **10 個すべての**
-`src/i18n/locales/*.js` の `source.<id>` / `source.<id>Desc` キーです。設定パネルは
-レジストリから新しいソースを自動的に取得します。
-
 ## 開発
 
 Node.js 22 が必要です（`.nvmrc` を参照）。
@@ -550,6 +520,26 @@ npm test                   # Node test runner (unit tests)
 [CONTRIBUTING.md](CONTRIBUTING.md)、モジュール マップとデータ フローは
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)、見える要素に触れる前に
 [DESIGN.md](DESIGN.md) を参照してください。
+
+## コントリビューション
+
+コントリビューションを歓迎します。セットアップ、規約、プルリクエストのチェックリストは [CONTRIBUTING.md](CONTRIBUTING.md) を、タスクは [TODO.md](TODO.md) をご覧ください。
+
+## セキュリティ
+
+脆弱性は非公開で報告してください — [SECURITY.md](SECURITY.md) を参照。セキュリティの問題を公開 Issue にしないでください。
+
+## その他の Plus スクリプト
+
+同じアプローチ — 1 つの設定パネルと同じ外観 — を他のサイトにも。
+
+| スクリプト | できること | インストール |
+| --- | --- |--- |
+| [Steam Plus](https://github.com/NemoKing1210/steam-plus) | Steam ストアとコミュニティ向けの翻訳と設定パネル。 | [Install](https://raw.githubusercontent.com/NemoKing1210/steam-plus/main/steam-plus.user.js) |
+| [X Plus](https://github.com/NemoKing1210/x-plus) | X 向けの翻訳、メディアのダウンロード、インターフェースの整理。 | [Install](https://raw.githubusercontent.com/NemoKing1210/x-plus/main/x-plus.user.js) |
+| [GitHub Plus](https://github.com/NemoKing1210/github-plus) | GitHub 向けの設定パネル、コマンドパレット、ファイル一覧の改善。 | [Install](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js) |
+| [Letterboxd Plus](https://github.com/NemoKing1210/letterboxd-plus) | 外部の映画評価とインターフェースの改善。 | [Install](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js) |
+| [Backloggd Plus](https://github.com/NemoKing1210/backloggd-plus) | ゲーム情報の追加と、より充実したインターフェース。 | [Install](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js) |
 
 ## ライセンス
 
