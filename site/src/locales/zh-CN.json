@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "name": "简体中文",
+    "title": "GitHub Plus: 改进 GitHub 的用户脚本",
+    "description": "为 GitHub 打造的用户脚本：设置面板、Ctrl+K 命令面板、渲染后 Markdown 的图片画廊、彩色文件图标、可展开的文件夹、文件大小与下载、快速文件预览、提交徽章、页面翻译和相似仓库。"
+  },
+  "ui": {
+    "docs": "文档",
+    "install": "安装",
+    "github": "GitHub",
+    "language": "语言",
+    "nav": "分区",
+    "links": "链接",
+    "skipToContent": "跳到内容",
+    "backHome": "返回首页",
+    "onThisPage": "本页目录",
+    "copyUrl": "复制网址",
+    "copied": "已复制",
+    "version": "版本",
+    "license": "许可证",
+    "changelog": "更新日志",
+    "issues": "议题",
+    "menu": "菜单",
+    "menuClose": "关闭菜单",
+    "theme": "主题",
+    "themeAuto": "自动",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "screenshots": "截图",
+    "features": "功能",
+    "installNow": "安装用户脚本",
+    "readDocs": "阅读文档",
+    "search": "搜索文档",
+    "noResults": "没有匹配的分节",
+    "skipHint": "按 Esc 关闭",
+    "released": "版本说明",
+    "latest": "最新",
+    "upcoming": "未发布",
+    "viewChangelog": "在 GitHub 查看完整日志",
+    "notFoundTitle": "页面未找到",
+    "notFoundText": "你查找的页面不存在。请从下方选择一种语言。",
+    "toc": "目录",
+    "writtenIn": "本页面的语言",
+    "more": "更多 Plus 脚本",
+    "installFor": "安装",
+    "close": "关闭",
+    "clearSearch": "清除搜索",
+    "searchCount": "{n} / {total} 个章节"
+  },
+  "landing": {
+    "hero": {
+      "title": "GitHub，补上你总觉得缺的细节。",
+      "lead": "十三项独立功能，统一在一个设置面板里。",
+      "install": "安装用户脚本",
+      "docs": "阅读文档",
+      "managers": "兼容 Tampermonkey、Violentmonkey 和 ScriptCat。",
+      "disclaimer": "GitHub Plus 是独立的用户脚本，与 GitHub, Inc. 无关。"
+    },
+    "features": {
+      "title": "它添加了什么",
+      "lead": "完整的设置面板、命令面板、Markdown 图片画廊、彩色文件图标、原地展开文件夹、文件大小与下载、快速文件预览、提交徽章、页面翻译和相似仓库。 按需开启，其余保持不变。",
+      "learnMore": "了解更多",
+      "cards": {
+        "gallery": {
+          "title": "Markdown 图片画廊",
+          "desc": "点击 README、议题或评论中的任意图片，即可连同整个图集全屏打开，支持缩略图、缩放、平移和旋转。",
+          "anchor": "image-gallery"
+        },
+        "fileBrowser": {
+          "title": "一眼就能读懂的文件浏览器",
+          "desc": "彩色文件与文件夹图标、blame 风格年龄颜色、列表内展开文件夹、可一键下载的大小，以及每行的预览按钮。",
+          "anchor": "expandable-folders"
+        },
+        "palette": {
+          "title": "一个快捷键触手可及",
+          "desc": "Ctrl+K 打开限定在当前仓库的命令面板：页面、文件、文件夹、打开的议题和拉取请求、命令、收藏和最近访问。",
+          "anchor": "command-palette"
+        },
+        "translation": {
+          "title": "原地翻译",
+          "desc": "翻译 README、评论、提交或标题，同时保留其标记：支持 Google、DeepL、Microsoft、Yandex、OpenAI 或 LibreTranslate。",
+          "anchor": "translation"
+        },
+        "preview": {
+          "title": "不离开页面预览任意文件",
+          "desc": "渲染后的 Markdown、高亮源码、图片、媒体和 PDF 都能在弹窗中打开，入口是眼睛按钮、右键菜单或长按。",
+          "anchor": "quick-file-preview"
+        },
+        "menu": {
+          "title": "真正的文件右键菜单",
+          "desc": "右键点击文件或文件夹即可打开、下载、复制内容、链接、路径或名称，并在原处展开或收起文件夹。",
+          "anchor": "file-and-folder-context-menu"
+        },
+        "commitBadges": {
+          "title": "Conventional Commit 徽章",
+          "desc": "Conventional Commit 的类型和作用域在提交列表、提交页面和最新提交块中显示为同一个彩色标记。",
+          "anchor": "commit-badges"
+        },
+        "sizes": {
+          "title": "大小、年龄和下载",
+          "desc": "每个列出的文件都会显示大小、下载按钮和按 GitHub 自身 blame 色阶着色的最后提交日期。",
+          "anchor": "file-sizes-and-downloads"
+        },
+        "avatars": {
+          "title": "议题列表中的头像",
+          "desc": "作者头像回到议题和拉取请求列表的每一行，紧挨着登录名和作者筛选器。",
+          "anchor": "author-avatars"
+        },
+        "similar": {
+          "title": "相似仓库",
+          "desc": "侧栏面板推荐与你正在阅读的仓库相近的公开仓库，按共同话题、语言和星标排序。",
+          "anchor": "similar-repositories"
+        },
+        "settingsPanel": {
+          "title": "一个设置面板",
+          "desc": "十一个分页、对每个标签的即时搜索、草稿式保存和经过校验的备份，全部采用 GitHub 自身主题。",
+          "anchor": "settings-panel"
+        },
+        "icons": {
+          "title": "彩色文件图标",
+          "desc": "Material Icon Theme 的图形符号取代 GitHub 单一的灰色文件与文件夹图标，覆盖所有列出文件的地方。",
+          "anchor": "file-icons"
+        },
+        "ages": {
+          "title": "blame 风格的年龄着色",
+          "desc": "每个文件和文件夹的最后提交日期按十级色阶着色，一眼就能读懂。",
+          "anchor": "file-ages"
+        }
+      }
+    },
+    "shots": {
+      "title": "快速浏览",
+      "lead": "在真实登录的 GitHub 会话中、安装好用户脚本后截取。",
+      "panelAlt": "打开“文件”页的设置面板",
+      "panelCaption": "一个面板涵盖所有功能，并带即时搜索",
+      "browserAlt": "带有彩色图标、年龄颜色、大小和已展开文件夹的仓库列表",
+      "browserCaption": "图标、年龄、大小、下载和文件夹都就位",
+      "galleryAlt": "在 README 上打开的全屏图片查看器",
+      "galleryCaption": "每张 Markdown 图片都能连同整个图集打开",
+      "paletteAlt": "限定在当前仓库的命令面板",
+      "paletteCaption": "Ctrl+K 覆盖页面、文件、议题和命令",
+      "previewAlt": "显示高亮源码的快速预览",
+      "previewCaption": "任意文件，无需离开页面即可查看",
+      "menuAlt": "在仓库行上打开的文件右键菜单",
+      "menuCaption": "从同一个菜单打开、下载、复制和展开",
+      "commitsAlt": "提交列表中的 Conventional Commit 徽章",
+      "commitsCaption": "类型和作用域合成一个彩色标记",
+      "avatarsAlt": "议题列表中的作者头像",
+      "avatarsCaption": "每个登录名旁边都有头像",
+      "translationAlt": "原地翻译成德语的 README",
+      "translationCaption": "标记不变，正文已翻译",
+      "similarAlt": "仓库侧栏中的相似仓库面板",
+      "similarCaption": "与你阅读的仓库相近的公开仓库",
+      "panelTag": "设置",
+      "browserTag": "文件",
+      "galleryTag": "画廊",
+      "paletteTag": "面板",
+      "previewTag": "预览",
+      "menuTag": "菜单",
+      "commitsTag": "提交",
+      "avatarsTag": "议题",
+      "translationTag": "翻译",
+      "similarTag": "发现",
+      "hint": "点击任意图片查看原始尺寸。",
+      "close": "关闭"
+    },
+    "install": {
+      "title": "一分钟安装",
+      "lead": "你需要一个用户脚本管理器。如果已经有了，直接跳到第 2 步。",
+      "step1Title": "安装用户脚本管理器",
+      "step1Desc": "Tampermonkey、Violentmonkey 或 ScriptCat，任意一个都可以。",
+      "step2Title": "添加 GitHub Plus",
+      "step2Desc": "点击“安装”并在管理器中确认。脚本会从 main 分支自动更新。",
+      "step3Title": "打开 GitHub",
+      "step3Desc": "访问任意 github.com 页面。改进已经生效；从头像菜单或命令面板打开设置。",
+      "managersTitle": "通过网址安装",
+      "managerColumn": "管理器",
+      "whereColumn": "位置",
+      "rawLabel": "用户脚本直链",
+      "autoUpdate": "已安装的脚本会从 main 分支检查更新。",
+      "tampermonkey": "控制台 → 实用工具 → 通过网址安装",
+      "violentmonkey": "控制台 → + → 通过网址安装",
+      "scriptcat": "使用直链通过网址安装",
+      "manual": "新建脚本并粘贴直链文件",
+      "manualManager": "手动"
+    },
+    "footer": {
+      "tagline": "为 GitHub 提供的设置面板、命令面板、画廊和文件浏览器。",
+      "disclaimer": "与 GitHub, Inc. 无关。"
+    },
+    "family": {
+      "title": "更多 Plus 脚本",
+      "lead": "同样的思路（一个设置面板、同样的外观）用于其他网站。",
+      "install": "安装",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "为 X (x.com) 提供翻译、媒体下载、界面净化和外观定制。"
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "为 Steam 商店和社区提供翻译和设置面板。"
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "隐藏杂乱内容并改进 YouTube 播放器。"
+        },
+        "letterboxd-plus": {
+          "name": "Letterboxd Plus",
+          "desc": "为 Letterboxd 提供外部影评和界面改进。"
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "为 Backloggd 提供额外的游戏信息和更丰富的界面。"
+        }
+      }
+    }
+  },
+  "changelog": {
+    "title": "更新日志",
+    "hint": "所有改动按时间倒序排列；同一个文件随每次发布更新。",
+    "empty": "没有未发布的改动。"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "name": "日本語",
+    "title": "GitHub Plus: GitHub を改善するユーザースクリプト",
+    "description": "GitHub 向けのユーザースクリプト。設定パネル、Ctrl+K コマンドパレット、レンダリングされた Markdown の画像ギャラリー、カラー ファイル アイコン、フォルダーの展開、ファイルサイズとダウンロード、クイック プレビュー、コミット バッジ、ページ翻訳、類似リポジトリ。"
+  },
+  "ui": {
+    "docs": "ドキュメント",
+    "install": "インストール",
+    "github": "GitHub",
+    "language": "言語",
+    "nav": "セクション",
+    "links": "リンク",
+    "skipToContent": "コンテンツへ移動",
+    "backHome": "ホームへ戻る",
+    "onThisPage": "このページの内容",
+    "copyUrl": "URL をコピー",
+    "copied": "コピーしました",
+    "version": "バージョン",
+    "license": "ライセンス",
+    "changelog": "変更履歴",
+    "issues": "イシュー",
+    "menu": "メニュー",
+    "menuClose": "メニューを閉じる",
+    "theme": "テーマ",
+    "themeAuto": "自動",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "screenshots": "スクリーンショット",
+    "features": "機能",
+    "installNow": "ユーザースクリプトをインストール",
+    "readDocs": "ドキュメントを読む",
+    "search": "ドキュメントを検索",
+    "noResults": "一致するセクションがありません",
+    "skipHint": "Esc で閉じます",
+    "released": "リリースノート",
+    "latest": "最新",
+    "upcoming": "未リリース",
+    "viewChangelog": "GitHub で完全な履歴を見る",
+    "notFoundTitle": "ページが見つかりません",
+    "notFoundText": "お探しのページは存在しません。下の言語から選んでください。",
+    "toc": "目次",
+    "writtenIn": "このページの言語",
+    "more": "その他の Plus スクリプト",
+    "installFor": "インストール",
+    "close": "閉じる",
+    "clearSearch": "検索をクリア",
+    "searchCount": "{total} セクション中 {n} 件"
+  },
+  "landing": {
+    "hero": {
+      "title": "GitHub に、いつも足りない細部を。",
+      "lead": "13 の独立した機能を、ひとつの設定パネルに。",
+      "install": "ユーザースクリプトをインストール",
+      "docs": "ドキュメントを読む",
+      "managers": "Tampermonkey、Violentmonkey、ScriptCat で動作します。",
+      "disclaimer": "GitHub Plus は独立したユーザースクリプトです。GitHub, Inc. とは無関係です。"
+    },
+    "features": {
+      "title": "追加されるもの",
+      "lead": "充実した設定パネル、コマンドパレット、Markdown 画像ギャラリー、カラー ファイル アイコン、その場でのフォルダー展開、サイズとダウンロード、クイック プレビュー、コミット バッジ、翻訳、類似リポジトリ。 必要なものだけを有効にし、残りはそのままに。",
+      "learnMore": "詳しく見る",
+      "cards": {
+        "gallery": {
+          "title": "Markdown の画像ギャラリー",
+          "desc": "README、イシュー、コメントの画像をクリックすると、セット全体とともに全画面で開きます。サムネイル、ズーム、パン、回転に対応。",
+          "anchor": "image-gallery"
+        },
+        "fileBrowser": {
+          "title": "ひと目で読めるファイルブラウザー",
+          "desc": "カラー ファイル／フォルダー アイコン、blame 風の経過時間カラー、その場でのフォルダー展開、ワンクリック ダウンロード付きサイズ、各行のプレビュー ボタン。",
+          "anchor": "expandable-folders"
+        },
+        "palette": {
+          "title": "ひとかけのキーですべてに",
+          "desc": "Ctrl+K でリポジトリをスコープにしたパレットを開きます。ページ、ファイル、フォルダー、開いているイシューとプルリクエスト、コマンド、お気に入り、最近使った項目。",
+          "anchor": "command-palette"
+        },
+        "translation": {
+          "title": "その場で翻訳",
+          "desc": "README、コメント、コミット、タイトルをマークアップを保ったまま翻訳します。Google、DeepL、Microsoft、Yandex、OpenAI、LibreTranslate に対応。",
+          "anchor": "translation"
+        },
+        "preview": {
+          "title": "離れずにファイルを閲覧",
+          "desc": "レンダリングされた Markdown、ハイライトされたソース、画像、メディア、PDF をモーダルで表示。目玉ボタン、コンテキスト メニュー、長押しで開きます。",
+          "anchor": "quick-file-preview"
+        },
+        "menu": {
+          "title": "本物のファイル コンテキスト メニュー",
+          "desc": "ファイルやフォルダーを右クリックして開く、ダウンロード、内容・リンク・パス・名前のコピー、その場でフォルダーを展開・折りたたみ。",
+          "anchor": "file-and-folder-context-menu"
+        },
+        "commitBadges": {
+          "title": "Conventional Commit バッジ",
+          "desc": "Conventional Commit のタイプとスコープが、コミット一覧、コミットページ、最新コミットのブロックで 1 つのカラー トークンになります。",
+          "anchor": "commit-badges"
+        },
+        "sizes": {
+          "title": "サイズ、経過時間、ダウンロード",
+          "desc": "一覧のすべてのファイルにサイズ、ダウンロード ボタン、GitHub 自身の blame スケールで色付けされた最終コミット日が付きます。",
+          "anchor": "file-sizes-and-downloads"
+        },
+        "avatars": {
+          "title": "イシュー一覧のアバター",
+          "desc": "作成者のアバターが、ログイン名と作成者フィルターの隣に、イシューとプルリクエストの一覧のすべての行へ戻ります。",
+          "anchor": "author-avatars"
+        },
+        "similar": {
+          "title": "類似リポジトリ",
+          "desc": "サイドバーのパネルが、閲覧中のリポジトリに近い公開リポジトリを、共通のトピック・言語・スターで並べて提案します。",
+          "anchor": "similar-repositories"
+        },
+        "settingsPanel": {
+          "title": "1 つの設定パネル",
+          "desc": "11 ページ、すべてのラベルを対象にした即時検索、下書きベースの保存、検証済みのバックアップ。すべて GitHub 自身のテーマで。",
+          "anchor": "settings-panel"
+        },
+        "icons": {
+          "title": "カラー ファイル アイコン",
+          "desc": "Material Icon Theme のグリフが、GitHub がファイルを一覧するあらゆる場所で、単一のグレーのファイル／フォルダー アイコンを置き換えます。",
+          "anchor": "file-icons"
+        },
+        "ages": {
+          "title": "blame 風の経過時間カラー",
+          "desc": "すべてのファイルとフォルダーの最終コミット日を、ひと目で読める 10 段階のスケールで色付けします。",
+          "anchor": "file-ages"
+        }
+      }
+    },
+    "shots": {
+      "title": "ちょっと見てみる",
+      "lead": "ユーザースクリプトを入れた、実際にサインインした GitHub セッションで撮影しました。",
+      "panelAlt": "「ファイル」ページを開いた設定パネル",
+      "panelCaption": "すべての機能を 1 つのパネルで、即時検索付き",
+      "browserAlt": "カラー アイコン、経過時間カラー、サイズ、展開されたフォルダーを備えたリポジトリ一覧",
+      "browserCaption": "アイコン、経過時間、サイズ、ダウンロード、フォルダーがその場に",
+      "galleryAlt": "README 上で開いた全画面画像ビューアー",
+      "galleryCaption": "どの Markdown 画像もセット全体とともに開く",
+      "paletteAlt": "リポジトリをスコープにしたコマンドパレット",
+      "paletteCaption": "Ctrl+K でページ、ファイル、イシュー、コマンドを",
+      "previewAlt": "ハイライトされたソースを表示するクイック プレビュー",
+      "previewCaption": "ページを離れずに任意のファイルを",
+      "menuAlt": "リポジトリ行で開いたファイル コンテキスト メニュー",
+      "menuCaption": "1 つのメニューから開く、ダウンロード、コピー、展開",
+      "commitsAlt": "コミット一覧の Conventional Commit バッジ",
+      "commitsCaption": "タイプとスコープを 1 つのカラー トークンに",
+      "avatarsAlt": "イシュー一覧の作成者アバター",
+      "avatarsCaption": "どのログイン名の隣にも顔が",
+      "translationAlt": "その場でドイツ語に翻訳された README",
+      "translationCaption": "マークアップはそのまま、本文は翻訳",
+      "similarAlt": "サイドバーの類似リポジトリ パネル",
+      "similarCaption": "読んでいるリポジトリに近い公開リポジトリ",
+      "panelTag": "設定",
+      "browserTag": "ファイル",
+      "galleryTag": "ギャラリー",
+      "paletteTag": "パレット",
+      "previewTag": "プレビュー",
+      "menuTag": "メニュー",
+      "commitsTag": "コミット",
+      "avatarsTag": "イシュー",
+      "translationTag": "翻訳",
+      "similarTag": "発見",
+      "hint": "画像をクリックすると原寸で表示されます。",
+      "close": "閉じる"
+    },
+    "install": {
+      "title": "1 分でインストール",
+      "lead": "ユーザースクリプト マネージャーが必要です。すでにある場合は手順 2 へ。",
+      "step1Title": "ユーザースクリプト マネージャーを入れる",
+      "step1Desc": "Tampermonkey、Violentmonkey、ScriptCat のどれでも動きます。",
+      "step2Title": "GitHub Plus を追加",
+      "step2Desc": "「インストール」を押してマネージャーで確認します。スクリプトは main ブランチから自動更新されます。",
+      "step3Title": "GitHub を開く",
+      "step3Desc": "任意の github.com ページへ。改善はすでに有効です。アバター メニューかパレットから設定を開けます。",
+      "managersTitle": "URL からインストール",
+      "managerColumn": "マネージャー",
+      "whereColumn": "場所",
+      "rawLabel": "ユーザースクリプトの直リンク",
+      "autoUpdate": "インストール済みのスクリプトは main ブランチから更新を確認します。",
+      "tampermonkey": "ダッシュボード → ユーティリティ → URL からインストール",
+      "violentmonkey": "ダッシュボード → + → URL からインストール",
+      "scriptcat": "直リンクで URL からインストール",
+      "manual": "新しいスクリプトを作成して直リンクのファイルを貼り付け",
+      "manualManager": "手動"
+    },
+    "footer": {
+      "tagline": "GitHub のための設定パネル、パレット、ギャラリー、ファイル ブラウザー。",
+      "disclaimer": "GitHub, Inc. とは無関係です。"
+    },
+    "family": {
+      "title": "その他の Plus スクリプト",
+      "lead": "同じ考え方（1 つの設定パネル、同じ見た目）を他のサイトに。",
+      "install": "インストール",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "X (x.com) に翻訳、メディア ダウンロード、整理、外観を追加。"
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "Steam ストアとコミュニティに翻訳と設定パネルを。"
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "YouTube の雑多な要素を隠し、プレーヤーを改善。"
+        },
+        "letterboxd-plus": {
+          "name": "Letterboxd Plus",
+          "desc": "Letterboxd に外部の映画評価とインターフェース改善を。"
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "Backloggd に追加のゲーム情報と豊かなインターフェースを。"
+        }
+      }
+    }
+  },
+  "changelog": {
+    "title": "変更履歴",
+    "hint": "すべての変更を新しい順に。同じファイルが毎回のリリースに付属します。",
+    "empty": "未リリースの変更はありません。"
+  }
+}

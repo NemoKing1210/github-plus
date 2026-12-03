@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "name": "한국어",
+    "title": "GitHub Plus: GitHub을 개선하는 사용자 스크립트",
+    "description": "GitHub용 사용자 스크립트: 설정 패널, Ctrl+K 명령 팔레트, 렌더링된 Markdown 이미지 갤러리, 컬러 파일 아이콘, 폴더 펼치기, 파일 크기와 다운로드, 빠른 미리보기, 커밋 배지, 페이지 번역, 유사한 리포지토리."
+  },
+  "ui": {
+    "docs": "문서",
+    "install": "설치",
+    "github": "GitHub",
+    "language": "언어",
+    "nav": "섹션",
+    "links": "링크",
+    "skipToContent": "콘텐츠로 이동",
+    "backHome": "홈으로",
+    "onThisPage": "이 페이지에서",
+    "copyUrl": "URL 복사",
+    "copied": "복사됨",
+    "version": "버전",
+    "license": "라이선스",
+    "changelog": "변경 기록",
+    "issues": "이슈",
+    "menu": "메뉴",
+    "menuClose": "메뉴 닫기",
+    "theme": "테마",
+    "themeAuto": "자동",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "screenshots": "스크린샷",
+    "features": "기능",
+    "installNow": "사용자 스크립트 설치",
+    "readDocs": "문서 읽기",
+    "search": "문서 검색",
+    "noResults": "일치하는 섹션이 없습니다",
+    "skipHint": "Esc를 눌러 닫기",
+    "released": "릴리스 노트",
+    "latest": "최신",
+    "upcoming": "미릴리스",
+    "viewChangelog": "GitHub에서 전체 기록 보기",
+    "notFoundTitle": "페이지를 찾을 수 없습니다",
+    "notFoundText": "찾으시는 페이지가 없습니다. 아래 언어 중 하나를 선택하세요.",
+    "toc": "목차",
+    "writtenIn": "이 페이지의 언어",
+    "more": "더 많은 Plus 스크립트",
+    "installFor": "설치",
+    "close": "닫기",
+    "clearSearch": "검색 지우기",
+    "searchCount": "전체 {total}개 중 {n}개 섹션"
+  },
+  "landing": {
+    "hero": {
+      "title": "늘 아쉬웠던 디테일까지 담은 GitHub.",
+      "lead": "13개의 독립 기능을 하나의 설정 패널에.",
+      "install": "사용자 스크립트 설치",
+      "docs": "문서 읽기",
+      "managers": "Tampermonkey, Violentmonkey, ScriptCat에서 작동합니다.",
+      "disclaimer": "GitHub Plus는 독립적인 사용자 스크립트입니다. GitHub, Inc.와 관련이 없습니다."
+    },
+    "features": {
+      "title": "무엇을 더하나",
+      "lead": "완전한 설정 패널, 명령 팔레트, Markdown 이미지 갤러리, 컬러 파일 아이콘, 폴더 펼치기, 크기와 다운로드, 빠른 미리보기, 커밋 배지, 번역, 유사한 리포지토리. 필요한 것만 켜고 나머지는 그대로 두세요.",
+      "learnMore": "자세히",
+      "cards": {
+        "gallery": {
+          "title": "Markdown 이미지 갤러리",
+          "desc": "README, 이슈, 댓글의 이미지를 클릭하면 전체 세트와 함께 전체 화면으로 열립니다. 썸네일, 확대, 이동, 회전을 지원합니다.",
+          "anchor": "image-gallery"
+        },
+        "fileBrowser": {
+          "title": "한눈에 읽히는 파일 브라우저",
+          "desc": "컬러 파일·폴더 아이콘, blame 스타일 나이 색상, 목록 안에서 폴더 펼치기, 클릭 한 번 다운로드가 붙은 크기, 모든 행의 미리보기 버튼.",
+          "anchor": "expandable-folders"
+        },
+        "palette": {
+          "title": "단 한 번의 단축키로 모든 것",
+          "desc": "Ctrl+K는 리포지토리에 맞춘 팔레트를 엽니다. 페이지, 파일, 폴더, 열린 이슈와 풀 리퀘스트, 명령, 즐겨찾기, 최근 항목.",
+          "anchor": "command-palette"
+        },
+        "translation": {
+          "title": "그 자리에서 번역",
+          "desc": "README, 댓글, 커밋, 제목을 마크업을 잃지 않고 번역합니다. Google, DeepL, Microsoft, Yandex, OpenAI, LibreTranslate 지원.",
+          "anchor": "translation"
+        },
+        "preview": {
+          "title": "페이지를 떠나지 않고 미리보기",
+          "desc": "렌더링된 Markdown, 강조 표시된 소스, 이미지, 미디어, PDF를 모달로 엽니다. 눈 아이콘, 컨텍스트 메뉴, 길게 누르기로 열 수 있습니다.",
+          "anchor": "quick-file-preview"
+        },
+        "menu": {
+          "title": "진짜 파일 컨텍스트 메뉴",
+          "desc": "파일이나 폴더를 마우스 오른쪽 버튼으로 클릭해 열기, 다운로드, 내용·링크·경로·이름 복사, 그리고 제자리에서 폴더 펼치기·접기.",
+          "anchor": "file-and-folder-context-menu"
+        },
+        "commitBadges": {
+          "title": "Conventional Commit 배지",
+          "desc": "Conventional Commit의 타입과 스코프가 커밋 목록, 커밋 페이지, 최신 커밋 블록에서 하나의 컬러 토큰이 됩니다.",
+          "anchor": "commit-badges"
+        },
+        "sizes": {
+          "title": "크기, 나이, 다운로드",
+          "desc": "목록의 모든 파일에 크기, 다운로드 버튼, 그리고 GitHub 자체 blame 스케일로 색칠된 마지막 커밋 날짜가 붙습니다.",
+          "anchor": "file-sizes-and-downloads"
+        },
+        "avatars": {
+          "title": "이슈 목록의 아바타",
+          "desc": "작성자 아바타가 로그인 이름과 작성자 필터 옆으로, 이슈와 풀 리퀘스트 목록의 모든 행에 돌아옵니다.",
+          "anchor": "author-avatars"
+        },
+        "similar": {
+          "title": "유사한 리포지토리",
+          "desc": "사이드바 패널이 읽고 있는 리포지토리에 가까운 공개 리포지토리를 공통 토픽, 언어, 스타 순으로 추천합니다.",
+          "anchor": "similar-repositories"
+        },
+        "settingsPanel": {
+          "title": "하나의 설정 패널",
+          "desc": "열한 페이지, 모든 라벨에 대한 즉시 검색, 초안 기반 저장, 검증된 백업, 모두 GitHub 자체 테마로.",
+          "anchor": "settings-panel"
+        },
+        "icons": {
+          "title": "컬러 파일 아이콘",
+          "desc": "Material Icon Theme 글리프가 GitHub가 파일을 나열하는 모든 곳에서 단일 회색 파일·폴더 아이콘을 대체합니다.",
+          "anchor": "file-icons"
+        },
+        "ages": {
+          "title": "blame 스타일 나이",
+          "desc": "모든 파일과 폴더의 마지막 커밋 날짜가 한눈에 읽히는 10단계 스케일로 염색됩니다.",
+          "anchor": "file-ages"
+        }
+      }
+    },
+    "shots": {
+      "title": "잠깐 살펴보기",
+      "lead": "사용자 스크립트가 설치된 실제 로그인 GitHub 세션에서 캡처했습니다.",
+      "panelAlt": "“파일” 페이지가 열린 설정 패널",
+      "panelCaption": "모든 기능을 한 패널에서, 즉시 검색과 함께",
+      "browserAlt": "컬러 아이콘, 나이 색상, 크기, 펼쳐진 폴더가 있는 리포지토리 목록",
+      "browserCaption": "아이콘, 나이, 크기, 다운로드, 폴더가 제자리에",
+      "galleryAlt": "README 위에 열린 전체 화면 이미지 뷰어",
+      "galleryCaption": "모든 Markdown 이미지가 전체 세트와 함께 열립니다",
+      "paletteAlt": "리포지토리에 맞춘 명령 팔레트",
+      "paletteCaption": "Ctrl+K로 페이지, 파일, 이슈, 명령을",
+      "previewAlt": "강조 표시된 소스를 보여주는 빠른 미리보기",
+      "previewCaption": "페이지를 떠나지 않고 어떤 파일이든",
+      "menuAlt": "리포지토리 행에서 열린 파일 컨텍스트 메뉴",
+      "menuCaption": "하나의 메뉴에서 열기, 다운로드, 복사, 펼치기",
+      "commitsAlt": "커밋 목록의 Conventional Commit 배지",
+      "commitsCaption": "타입과 스코프를 하나의 컬러 토큰으로",
+      "avatarsAlt": "이슈 목록의 작성자 아바타",
+      "avatarsCaption": "모든 로그인 이름 옆에 얼굴이",
+      "translationAlt": "그 자리에서 독일어로 번역된 README",
+      "translationCaption": "마크업은 그대로, 본문은 번역",
+      "similarAlt": "사이드바의 유사한 리포지토리 패널",
+      "similarCaption": "읽고 있는 리포지토리에 가까운 공개 리포지토리",
+      "panelTag": "설정",
+      "browserTag": "파일",
+      "galleryTag": "갤러리",
+      "paletteTag": "팔레트",
+      "previewTag": "미리보기",
+      "menuTag": "메뉴",
+      "commitsTag": "커밋",
+      "avatarsTag": "이슈",
+      "translationTag": "번역",
+      "similarTag": "발견",
+      "hint": "이미지를 클릭하면 원래 크기로 볼 수 있습니다.",
+      "close": "닫기"
+    },
+    "install": {
+      "title": "1분 설치",
+      "lead": "사용자 스크립트 관리자가 필요합니다. 이미 있다면 2단계로 건너뛰세요.",
+      "step1Title": "사용자 스크립트 관리자 설치",
+      "step1Desc": "Tampermonkey, Violentmonkey, ScriptCat 중 아무거나 됩니다.",
+      "step2Title": "GitHub Plus 추가",
+      "step2Desc": "설치를 누르고 관리자에서 확인하세요. 스크립트는 main 브랜치에서 스스로 업데이트됩니다.",
+      "step3Title": "GitHub 열기",
+      "step3Desc": "아무 github.com 페이지로 이동하세요. 개선 사항은 이미 켜져 있습니다. 아바타 메뉴나 팔레트에서 패널을 여세요.",
+      "managersTitle": "URL로 설치",
+      "managerColumn": "관리자",
+      "whereColumn": "위치",
+      "rawLabel": "사용자 스크립트 직접 URL",
+      "autoUpdate": "설치된 스크립트는 main 브랜치에서 업데이트를 확인합니다.",
+      "tampermonkey": "대시보드 → 유틸리티 → URL로 설치",
+      "violentmonkey": "대시보드 → + → URL로 설치",
+      "scriptcat": "직접 URL로 URL에서 설치",
+      "manual": "새 스크립트를 만들고 직접 파일을 붙여넣기",
+      "manualManager": "수동"
+    },
+    "footer": {
+      "tagline": "GitHub를 위한 설정 패널, 팔레트, 갤러리, 파일 브라우저.",
+      "disclaimer": "GitHub, Inc.와 관련이 없습니다."
+    },
+    "family": {
+      "title": "더 많은 Plus 스크립트",
+      "lead": "같은 접근(하나의 설정 패널, 같은 모습)을 다른 사이트에.",
+      "install": "설치",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "X(x.com)를 위한 번역, 미디어 다운로드, 정리, 외관 설정."
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "Steam 스토어와 커뮤니티를 위한 번역과 설정 패널."
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "YouTube의 잡동사니를 숨기고 플레이어를 개선."
+        },
+        "letterboxd-plus": {
+          "name": "Letterboxd Plus",
+          "desc": "Letterboxd를 위한 외부 영화 평점과 인터페이스 개선."
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "Backloggd를 위한 추가 게임 정보와 더 풍부한 인터페이스."
+        }
+      }
+    }
+  },
+  "changelog": {
+    "title": "변경 기록",
+    "hint": "모든 변경 사항을 최신순으로. 같은 파일이 매 릴리스와 함께 제공됩니다.",
+    "empty": "미릴리스 변경이 없습니다."
+  }
+}

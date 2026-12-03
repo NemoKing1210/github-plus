@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "name": "Français",
+    "title": "GitHub Plus: un userscript qui améliore GitHub",
+    "description": "Un userscript pour GitHub : panneau de réglages, palette de commandes Ctrl+K, galerie d'images pour le markdown rendu, icônes de fichiers en couleur, dossiers dépliables, tailles et téléchargements, aperçu rapide, badges de commit, traduction sur la page et dépôts similaires."
+  },
+  "ui": {
+    "docs": "Documentation",
+    "install": "Installer",
+    "github": "GitHub",
+    "language": "Langue",
+    "nav": "Sections",
+    "links": "Liens",
+    "skipToContent": "Aller au contenu",
+    "backHome": "Retour à l'accueil",
+    "onThisPage": "Sur cette page",
+    "copyUrl": "Copier l'URL",
+    "copied": "Copié",
+    "version": "Version",
+    "license": "Licence",
+    "changelog": "Journal des modifications",
+    "issues": "Tickets",
+    "menu": "Menu",
+    "menuClose": "Fermer le menu",
+    "theme": "Thème",
+    "themeAuto": "Auto",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "screenshots": "Captures",
+    "features": "Fonctionnalités",
+    "installNow": "Installer le userscript",
+    "readDocs": "Lire la documentation",
+    "search": "Rechercher dans la documentation",
+    "noResults": "Aucune section correspondante",
+    "skipHint": "Appuyez sur Échap pour fermer",
+    "released": "Notes de version",
+    "latest": "Dernière",
+    "upcoming": "Non publié",
+    "viewChangelog": "Journal complet sur GitHub",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "La page que vous cherchez n'existe pas. Essayez une des langues ci-dessous.",
+    "toc": "Sommaire",
+    "writtenIn": "Cette page en",
+    "more": "Autres scripts Plus",
+    "installFor": "Installer",
+    "close": "Fermer",
+    "clearSearch": "Effacer la recherche",
+    "searchCount": "{n} sections sur {total}"
+  },
+  "landing": {
+    "hero": {
+      "title": "GitHub, avec les détails qui manquent toujours.",
+      "lead": "Treize fonctions indépendantes derrière un seul panneau.",
+      "install": "Installer le userscript",
+      "docs": "Lire la documentation",
+      "managers": "Fonctionne avec Tampermonkey, Violentmonkey et ScriptCat.",
+      "disclaimer": "GitHub Plus est un userscript indépendant. Sans affiliation avec GitHub, Inc."
+    },
+    "features": {
+      "title": "Ce qu’il ajoute",
+      "lead": "Un panneau de réglages, une palette de commandes, une galerie d’images markdown, des icônes de fichiers en couleur, des dossiers dépliables, des tailles et des téléchargements, un aperçu rapide, des badges de commit, la traduction et des dépôts similaires. Activez ce dont vous avez besoin et laissez le reste tranquille.",
+      "learnMore": "En savoir plus",
+      "cards": {
+        "gallery": {
+          "title": "Une galerie d’images pour le markdown",
+          "desc": "Cliquez sur une image d’un README, d’un ticket ou d’un commentaire : elle s’ouvre en plein écran avec toute la série, les miniatures, le zoom, le déplacement et la rotation.",
+          "anchor": "image-gallery"
+        },
+        "fileBrowser": {
+          "title": "Un explorateur de fichiers qui se lit d’un coup d’œil",
+          "desc": "Icônes de fichiers et de dossiers en couleur, couleurs d’âge façon blame, dossiers dépliables sur place, tailles avec téléchargement en un clic et bouton d’aperçu sur chaque ligne.",
+          "anchor": "expandable-folders"
+        },
+        "palette": {
+          "title": "Tout à une combinaison de touches",
+          "desc": "Ctrl+K ouvre une palette limitée au dépôt : pages, fichiers, dossiers, tickets et pull requests ouverts, commandes, favoris et récents.",
+          "anchor": "command-palette"
+        },
+        "translation": {
+          "title": "Traduire sur place",
+          "desc": "Traduisez un README, un commentaire, un commit ou un titre sans perdre son balisage, via Google, DeepL, Microsoft, Yandex, OpenAI ou LibreTranslate.",
+          "anchor": "translation"
+        },
+        "preview": {
+          "title": "Voir n’importe quel fichier sans partir",
+          "desc": "Markdown rendu, code surligné, images, médias et PDF dans une fenêtre modale, ouverte par un bouton œil, le menu contextuel ou un appui long.",
+          "anchor": "quick-file-preview"
+        },
+        "menu": {
+          "title": "Un vrai menu contextuel de fichiers",
+          "desc": "Cliquez droit sur un fichier ou un dossier pour l’ouvrir, le télécharger, copier son contenu, son lien, son chemin ou son nom, et plier ou déplier le dossier sur place.",
+          "anchor": "file-and-folder-context-menu"
+        },
+        "commitBadges": {
+          "title": "Badges de Conventional Commits",
+          "desc": "Le type et la portée d’un Conventional Commit deviennent un seul jeton coloré dans la liste des commits, sur la page du commit et dans le bloc du dernier commit.",
+          "anchor": "commit-badges"
+        },
+        "sizes": {
+          "title": "Tailles, âge et téléchargements",
+          "desc": "Chaque fichier listé reçoit sa taille, un bouton de téléchargement et la date du dernier commit colorée selon l’échelle blame de GitHub.",
+          "anchor": "file-sizes-and-downloads"
+        },
+        "avatars": {
+          "title": "Avatars dans les listes de tickets",
+          "desc": "L’avatar de l’auteur revient sur chaque ligne des listes de tickets et de pull requests, à côté du login et du filtre par auteur.",
+          "anchor": "author-avatars"
+        },
+        "similar": {
+          "title": "Dépôts similaires",
+          "desc": "Un panneau latéral recommande des dépôts publics proches de celui que vous lisez, classés par thèmes, langue et étoiles partagés.",
+          "anchor": "similar-repositories"
+        },
+        "settingsPanel": {
+          "title": "Un seul panneau de réglages",
+          "desc": "Onze pages, recherche instantanée sur chaque libellé, enregistrement par brouillon et sauvegarde validée, dans le thème de GitHub.",
+          "anchor": "settings-panel"
+        },
+        "icons": {
+          "title": "Icônes de fichiers en couleur",
+          "desc": "Les glyphes de Material Icon Theme remplacent l’unique icône grise de fichier et de dossier partout où GitHub liste des fichiers.",
+          "anchor": "file-icons"
+        },
+        "ages": {
+          "title": "Âge des fichiers façon blame",
+          "desc": "La date du dernier commit de chaque fichier et dossier est teintée sur une échelle de dix pas qui se lit d’un coup d’œil.",
+          "anchor": "file-ages"
+        }
+      }
+    },
+    "shots": {
+      "title": "Un coup d’œil",
+      "lead": "Capturé dans une vraie session GitHub connectée, avec le userscript installé.",
+      "panelAlt": "Le panneau de réglages avec la page Fichiers ouverte",
+      "panelCaption": "Un panneau pour chaque fonctionnalité, avec recherche instantanée",
+      "browserAlt": "Une liste de dépôt avec icônes en couleur, couleurs d’âge, tailles et dossiers dépliés",
+      "browserCaption": "Icônes, âge, tailles, téléchargements et dossiers sur place",
+      "galleryAlt": "La visionneuse d’images plein écran ouverte sur un README",
+      "galleryCaption": "Chaque image markdown s’ouvre avec toute sa série",
+      "paletteAlt": "La palette de commandes limitée à un dépôt",
+      "paletteCaption": "Ctrl+K sur les pages, fichiers, tickets et commandes",
+      "previewAlt": "Un aperçu rapide montrant du code surligné",
+      "previewCaption": "N’importe quel fichier, vu sans quitter la page",
+      "menuAlt": "Le menu contextuel de fichier ouvert sur une ligne",
+      "menuCaption": "Ouvrir, télécharger, copier et déplier depuis un menu",
+      "commitsAlt": "Badges de Conventional Commit dans la liste",
+      "commitsCaption": "Types et portées en un jeton coloré",
+      "avatarsAlt": "Avatars des auteurs dans la liste de tickets",
+      "avatarsCaption": "Un visage à côté de chaque login",
+      "translationAlt": "Un README traduit en allemand sur place",
+      "translationCaption": "Balisage intact, prose traduite",
+      "similarAlt": "Le panneau des dépôts similaires dans la barre latérale",
+      "similarCaption": "Des dépôts publics proches de celui que vous lisez",
+      "panelTag": "Réglages",
+      "browserTag": "Fichiers",
+      "galleryTag": "Galerie",
+      "paletteTag": "Palette",
+      "previewTag": "Aperçu",
+      "menuTag": "Menu",
+      "commitsTag": "Commits",
+      "avatarsTag": "Tickets",
+      "translationTag": "Traduction",
+      "similarTag": "Découverte",
+      "hint": "Cliquez sur une image pour la voir en pleine taille.",
+      "close": "Fermer"
+    },
+    "install": {
+      "title": "Installer en une minute",
+      "lead": "Il vous faut un gestionnaire de userscripts. Si vous en avez déjà un, passez à l’étape 2.",
+      "step1Title": "Installez un gestionnaire de userscripts",
+      "step1Desc": "Tampermonkey, Violentmonkey ou ScriptCat : n’importe lequel fonctionne.",
+      "step2Title": "Ajoutez GitHub Plus",
+      "step2Desc": "Appuyez sur Installer et confirmez dans votre gestionnaire. Le script se met à jour seul depuis la branche main.",
+      "step3Title": "Ouvrez GitHub",
+      "step3Desc": "Allez sur n’importe quelle page github.com. Les améliorations sont déjà actives ; ouvrez le panneau depuis le menu de votre avatar ou la palette.",
+      "managersTitle": "Installer depuis une URL",
+      "managerColumn": "Gestionnaire",
+      "whereColumn": "Où",
+      "rawLabel": "URL directe du userscript",
+      "autoUpdate": "Le script installé vérifie les mises à jour depuis la branche main.",
+      "tampermonkey": "Tableau de bord → Utilitaires → Installer depuis une URL",
+      "violentmonkey": "Tableau de bord → + → Installer depuis une URL",
+      "scriptcat": "Installer depuis une URL avec l’URL directe",
+      "manual": "Créez un script et collez le fichier direct",
+      "manualManager": "Manuel"
+    },
+    "footer": {
+      "tagline": "Panneau de réglages, palette, galerie et explorateur de fichiers pour GitHub.",
+      "disclaimer": "Sans affiliation avec GitHub, Inc."
+    },
+    "family": {
+      "title": "Autres scripts Plus",
+      "lead": "La même approche (un panneau de réglages, le même look) pour d’autres sites.",
+      "install": "Installer",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "Traduction, téléchargement de médias, nettoyage et apparence pour X (x.com)."
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "Traduction et panneau de réglages pour le Steam Store et la Community."
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "Masque l’encombrement et améliore le lecteur sur YouTube."
+        },
+        "letterboxd-plus": {
+          "name": "Letterboxd Plus",
+          "desc": "Notes externes de films et améliorations d’interface pour Letterboxd."
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "Des informations de jeu en plus et une interface plus riche pour Backloggd."
+        }
+      }
+    }
+  },
+  "changelog": {
+    "title": "Journal des modifications",
+    "hint": "Tous les changements, récents d’abord. Le fichier suit chaque version.",
+    "empty": "Aucune modification non publiée."
+  }
+}

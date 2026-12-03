@@ -1,0 +1,12 @@
+{% set t = locales[locale] %}
+{% from "partials/icons.njk" import icon %}
+<details class="theme-picker">
+  <summary aria-label="{{ t.ui.theme }}" aria-haspopup="menu">
+    {{ icon('theme') }}
+  </summary>
+  <ul class="theme-picker__menu" role="menu">
+    <li><button type="button" role="menuitemradio" data-theme-option value="auto" aria-checked="false">{{ icon('themeAuto') }}<span>{{ t.ui.themeAuto }}</span>{{ icon('check') }}</button></li>
+    <li><button type="button" role="menuitemradio" data-theme-option value="light" aria-checked="false">{{ icon('themeLight') }}<span>{{ t.ui.themeLight }}</span>{{ icon('check') }}</button></li>
+    <li><button type="button" role="menuitemradio" data-theme-option value="dark" aria-checked="false">{{ icon('themeDark') }}<span>{{ t.ui.themeDark }}</span>{{ icon('check') }}</button></li>
+  </ul>
+</details>

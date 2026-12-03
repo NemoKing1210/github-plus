@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+pageType: changelog
+pagination:
+  data: site.locales
+  size: 1
+  alias: locale
+permalink: "/{{ locale }}/changelog/index.html"
+---
+{% set t = locales[locale] %}
+<div class="container changelog-page">
+  <header class="changelog-page__head">
+    <h1>{{ t.changelog.title }}</h1>
+    <p class="changelog-page__hint">{{ t.changelog.hint }}</p>
+  </header>
+  <div class="changelog-list">
+    {% for release in updates.releases %}
+    <section class="release{% if loop.first %} release--latest{% endif %}">
+      <header class="release__head">
+        <h2 class="release__version">
+          <a href="{{ site.changelogAnchor }}{{ release.anchor }}">v{{ release.version }}</a>
+        </h2>
+        {% if loop.first %}<span class="release__tag">{{ t.ui.latest }}</span>{% endif %}
+        <time class="release__date" datetime="{{ release.date }}" data-date="{{ release.date }}">{{ release.date }}</time>
+      </header>
+      {% for group in release.groups %}
+      <div class="release__group">
+        <p class="release__group-title">{{ group.title }}</p>
+        <ul class="release__items">
+          {% for item in group.items %}
+          <li class="release__item">{{ item | safe }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  <a class="changelog-page__link" href="{{ site.changelogUrl }}">{{ t.ui.viewChangelog }}</a>
+</div>

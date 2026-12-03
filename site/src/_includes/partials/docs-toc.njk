@@ -1,0 +1,34 @@
+{% set t = locales[locale] %}
+{% from "partials/icons.njk" import icon %}
+<nav class="docs-toc" data-docs-toc data-search-count="{{ t.ui.searchCount }}" aria-label="{{ t.ui.onThisPage }}">
+  <div class="docs-toc__head">
+    <p class="docs-toc__title">{{ t.ui.toc }}</p>
+    <button class="docs-toc__toggle" type="button" data-docs-toc-toggle aria-expanded="true" aria-controls="docs-toc-list">
+      <span>{{ t.ui.toc }}</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+  <div class="docs-search">
+    <span class="docs-search__icon" aria-hidden="true">{{ icon('search') }}</span>
+    <input type="search" data-docs-filter placeholder="{{ t.ui.search }}" aria-label="{{ t.ui.search }}" autocomplete="off" spellcheck="false">
+    <button class="docs-search__clear" type="button" data-docs-filter-clear aria-label="{{ t.ui.clearSearch }}" hidden>{{ icon('close') }}</button>
+    <kbd class="docs-search__key" aria-hidden="true">/</kbd>
+  </div>
+  <p class="docs-search__meta" data-docs-count hidden></p>
+  <p class="docs-search__empty" data-docs-empty hidden>{{ t.ui.noResults }}</p>
+  <div class="docs-toc__progress" aria-hidden="true"><span data-docs-progress></span></div>
+  <ul class="docs-toc__list" id="docs-toc-list">
+    {% for section in doc.toc %}
+    <li class="docs-toc__section" data-docs-group>
+      <a class="docs-toc__link" href="#{{ section.id }}" data-docs-section="{{ section.id }}">{{ section.text }}</a>
+      {% if section.children.length %}
+      <ul class="docs-toc__children">
+        {% for child in section.children %}
+        <li><a class="docs-toc__link" href="#{{ child.id }}" data-docs-section="{{ child.id }}">{{ child.text }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

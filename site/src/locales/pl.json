@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "name": "Polski",
+    "title": "GitHub Plus: userskrypt, który ulepsza GitHub",
+    "description": "Userskrypt dla GitHuba: panel ustawień, paleta poleceń Ctrl+K, galeria obrazów dla renderowanego Markdownu, kolorowe ikony plików, rozwijane foldery, rozmiary i pobieranie, szybki podgląd, odznaki commitów, tłumaczenie na stronie i podobne repozytoria."
+  },
+  "ui": {
+    "docs": "Dokumentacja",
+    "install": "Zainstaluj",
+    "github": "GitHub",
+    "language": "Język",
+    "nav": "Sekcje",
+    "links": "Linki",
+    "skipToContent": "Przejdź do treści",
+    "backHome": "Powrót do strony głównej",
+    "onThisPage": "Na tej stronie",
+    "copyUrl": "Kopiuj URL",
+    "copied": "Skopiowano",
+    "version": "Wersja",
+    "license": "Licencja",
+    "changelog": "Historia zmian",
+    "issues": "Issues",
+    "menu": "Menu",
+    "menuClose": "Zamknij menu",
+    "theme": "Motyw",
+    "themeAuto": "Auto",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "screenshots": "Zrzuty ekranu",
+    "features": "Funkcje",
+    "installNow": "Zainstaluj userskrypt",
+    "readDocs": "Czytaj dokumentację",
+    "search": "Szukaj w dokumentacji",
+    "noResults": "Brak pasującej sekcji",
+    "skipHint": "Naciśnij Esc, aby zamknąć",
+    "released": "Informacje o wydaniu",
+    "latest": "Najnowsze",
+    "upcoming": "Nieopublikowane",
+    "viewChangelog": "Pełna historia na GitHubie",
+    "notFoundTitle": "Nie znaleziono strony",
+    "notFoundText": "Szukana strona nie istnieje. Wybierz jeden z języków poniżej.",
+    "toc": "Spis treści",
+    "writtenIn": "Ta strona w",
+    "more": "Więcej skryptów Plus",
+    "installFor": "Zainstaluj",
+    "close": "Zamknij",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "searchCount": "{n} z {total} sekcji"
+  },
+  "landing": {
+    "hero": {
+      "title": "GitHub z detalami, których zawsze brakuje.",
+      "lead": "Trzynaście niezależnych funkcji w jednym panelu ustawień.",
+      "install": "Zainstaluj userskrypt",
+      "docs": "Czytaj dokumentację",
+      "managers": "Działa z Tampermonkey, Violentmonkey i ScriptCat.",
+      "disclaimer": "GitHub Plus to niezależny userskrypt. Nie jest powiązany z GitHub, Inc."
+    },
+    "features": {
+      "title": "Co dodaje",
+      "lead": "Pełny panel ustawień, paleta poleceń, galeria obrazów Markdownu, kolorowe ikony plików, rozwijanie folderów, rozmiary i pobieranie, szybki podgląd, odznaki commitów, tłumaczenie i podobne repozytoria. Włącz to, czego potrzebujesz, a resztę zostaw w spokoju.",
+      "learnMore": "Dowiedz się więcej",
+      "cards": {
+        "gallery": {
+          "title": "Galeria obrazów dla Markdownu",
+          "desc": "Kliknij dowolny obraz w README, issues lub komentarzu, a otworzy się pełnoekranowo z całym zestawem, miniaturami, powiększeniem, przesuwaniem i obrotem.",
+          "anchor": "image-gallery"
+        },
+        "fileBrowser": {
+          "title": "Przeglądarka plików czytana jednym spojrzeniem",
+          "desc": "Kolorowe ikony plików i folderów, kolory wieku w stylu blame, rozwijanie folderów w miejscu, rozmiary z pobieraniem jednym kliknięciem i przycisk podglądu w każdym wierszu.",
+          "anchor": "expandable-folders"
+        },
+        "palette": {
+          "title": "Wszystko pod jednym skrótem",
+          "desc": "Ctrl+K otwiera paletę ograniczoną do repozytorium: strony, pliki, foldery, otwarte issues i pull requesty, polecenia, ulubione i ostatnie.",
+          "anchor": "command-palette"
+        },
+        "translation": {
+          "title": "Tłumaczenie w miejscu",
+          "desc": "Tłumacz README, komentarz, commit lub tytuł bez utraty znaczników, przez Google, DeepL, Microsoft, Yandex, OpenAI lub LibreTranslate.",
+          "anchor": "translation"
+        },
+        "preview": {
+          "title": "Podgląd każdego pliku bez wychodzenia",
+          "desc": "Wyrenderowany Markdown, podświetlony kod, obrazy, multimedia i PDF w modalu: przyciskiem oka, menu kontekstowym lub długim przytrzymaniem.",
+          "anchor": "quick-file-preview"
+        },
+        "menu": {
+          "title": "Prawdziwe menu kontekstowe plików",
+          "desc": "Kliknij prawym przyciskiem plik lub folder, aby go otworzyć, pobrać, skopiować zawartość, link, ścieżkę lub nazwę oraz rozwinąć bądź zwinąć folder w miejscu.",
+          "anchor": "file-and-folder-context-menu"
+        },
+        "commitBadges": {
+          "title": "Odznaki Conventional Commits",
+          "desc": "Typ i zakres Conventional Commit stają się jednym kolorowym znacznikiem na liście commitów, stronie commita i w bloku ostatniego commita.",
+          "anchor": "commit-badges"
+        },
+        "sizes": {
+          "title": "Rozmiary, wiek i pobieranie",
+          "desc": "Każdy plik na liście otrzymuje rozmiar, przycisk pobierania i datę ostatniego commita pokolorowaną według skali blame GitHuba.",
+          "anchor": "file-sizes-and-downloads"
+        },
+        "avatars": {
+          "title": "Awatary na listach issues",
+          "desc": "Awatara autora wraca do każdego wiersza list issues i pull requestów, obok loginu i filtra autora.",
+          "anchor": "author-avatars"
+        },
+        "similar": {
+          "title": "Podobne repozytoria",
+          "desc": "Panel boczny poleca publiczne repozytoria bliskie temu, które czytasz, uszeregowane według wspólnych tematów, języka i gwiazdek.",
+          "anchor": "similar-repositories"
+        },
+        "settingsPanel": {
+          "title": "Jeden panel ustawień",
+          "desc": "Jedenaście stron, natychmiastowe wyszukiwanie po wszystkich etykietach, zapis ze szkicu i zweryfikowana kopia zapasowa, w motywie samego GitHuba.",
+          "anchor": "settings-panel"
+        },
+        "icons": {
+          "title": "Kolorowe ikony plików",
+          "desc": "Glyfy Material Icon Theme zastępują jedną szarą ikonę pliku i folderu tam, gdzie GitHub wyświetla pliki.",
+          "anchor": "file-icons"
+        },
+        "ages": {
+          "title": "Wiek plików w stylu blame",
+          "desc": "Data ostatniego commita każdego pliku i folderu jest barwiona na dziesięciostopniowej skali, którą czyta się jednym spojrzeniem.",
+          "anchor": "file-ages"
+        }
+      }
+    },
+    "shots": {
+      "title": "Rzut oka",
+      "lead": "Zrobione w prawdziwej, zalogowanej sesji GitHub z zainstalowanym userskryptem.",
+      "panelAlt": "Panel ustawień z otwartą stroną „Pliki”",
+      "panelCaption": "Jeden panel do wszystkich funkcji, z natychmiastowym wyszukiwaniem",
+      "browserAlt": "Lista repozytorium z kolorowymi ikonami, kolorami wieku, rozmiarami i rozwiniętymi folderami",
+      "browserCaption": "Ikony, wiek, rozmiary, pobieranie i foldery w miejscu",
+      "galleryAlt": "Pełnoekranowa przeglądarka obrazów nad README",
+      "galleryCaption": "Każdy obraz Markdownu otwiera się z całym zestawem",
+      "paletteAlt": "Paleta poleceń ograniczona do repozytorium",
+      "paletteCaption": "Ctrl+K przez strony, pliki, issues i polecenia",
+      "previewAlt": "Szybki podgląd z podświetlonym kodem",
+      "previewCaption": "Dowolny plik, obejrzany bez opuszczania strony",
+      "menuAlt": "Menu kontekstowe pliku otwarte w wierszu repozytorium",
+      "menuCaption": "Otwarte, pobierz, kopiuj i rozwiń z jednego menu",
+      "commitsAlt": "Odznaki Conventional Commit na liście commitów",
+      "commitsCaption": "Typy i zakresy jako jeden kolorowy znacznik",
+      "avatarsAlt": "Awatary autorów na liście issues",
+      "avatarsCaption": "Twarz obok każdego loginu",
+      "translationAlt": "README przetłumaczony na niemiecki w miejscu",
+      "translationCaption": "Znaczniki nietknięte, treść przetłumaczona",
+      "similarAlt": "Panel podobnych repozytoriów w pasku bocznym",
+      "similarCaption": "Publiczne repozytoria bliskie czytanemu",
+      "panelTag": "Ustawienia",
+      "browserTag": "Pliki",
+      "galleryTag": "Galeria",
+      "paletteTag": "Paleta",
+      "previewTag": "Podgląd",
+      "menuTag": "Menu",
+      "commitsTag": "Commity",
+      "avatarsTag": "Issues",
+      "translationTag": "Tłumaczenie",
+      "similarTag": "Odkrywanie",
+      "hint": "Kliknij dowolny obraz, aby zobaczyć go w pełnym rozmiarze.",
+      "close": "Zamknij"
+    },
+    "install": {
+      "title": "Zainstaluj w minutę",
+      "lead": "Potrzebujesz menedżera userskryptów. Jeśli już go masz, przejdź do kroku 2.",
+      "step1Title": "Zainstaluj menedżer userskryptów",
+      "step1Desc": "Tampermonkey, Violentmonkey lub ScriptCat: każdy się nada.",
+      "step2Title": "Dodaj GitHub Plus",
+      "step2Desc": "Naciśnij Zainstaluj i potwierdź w menedżerze. Skrypt aktualizuje się sam z gałęzi main.",
+      "step3Title": "Otwórz GitHub",
+      "step3Desc": "Wejdź na dowolną stronę github.com. Ulepszenia są już włączone; otwórz panel z menu awatara lub palety.",
+      "managersTitle": "Zainstaluj z URL",
+      "managerColumn": "Menedżer",
+      "whereColumn": "Gdzie",
+      "rawLabel": "Bezpośredni URL userskryptu",
+      "autoUpdate": "Zainstalowany skrypt sprawdza aktualizacje w gałęzi main.",
+      "tampermonkey": "Panel → Narzędzia → Zainstaluj z URL",
+      "violentmonkey": "Panel → + → Zainstaluj z URL",
+      "scriptcat": "Zainstaluj z URL z bezpośrednim adresem",
+      "manual": "Utwórz nowy skrypt i wklej bezpośredni plik",
+      "manualManager": "Ręcznie"
+    },
+    "footer": {
+      "tagline": "Panel ustawień, paleta, galeria i przeglądarka plików dla GitHuba.",
+      "disclaimer": "Niepowiązany z GitHub, Inc."
+    },
+    "family": {
+      "title": "Więcej skryptów Plus",
+      "lead": "To samo podejście (jeden panel ustawień, ten sam wygląd) dla innych stron.",
+      "install": "Zainstaluj",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "Tłumaczenie, pobieranie multimediów, porządki i wygląd dla X (x.com)."
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "Tłumaczenie i panel ustawień dla Steam Store i Community."
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "Ukrywa chaos i ulepsza odtwarzacz na YouTube."
+        },
+        "letterboxd-plus": {
+          "name": "Letterboxd Plus",
+          "desc": "Zewnętrzne oceny filmów i usprawnienia interfejsu dla Letterboxd."
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "Dodatkowe informacje o grach i bogatszy interfejs dla Backloggd."
+        }
+      }
+    }
+  },
+  "changelog": {
+    "title": "Historia zmian",
+    "hint": "Wszystkie zmiany od najnowszych. Ten sam plik towarzyszy każdemu wydaniu.",
+    "empty": "Brak nieopublikowanych zmian."
+  }
+}

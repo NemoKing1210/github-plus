@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "name": "English",
+    "title": "GitHub Plus: a userscript that improves GitHub",
+    "description": "A userscript for GitHub: a settings panel, a Ctrl+K command palette, an image gallery for rendered markdown, colored file icons, expandable folders, file sizes and downloads, a quick file preview, commit badges, on-page translation and similar repositories."
+  },
+  "ui": {
+    "docs": "Documentation",
+    "install": "Install",
+    "github": "GitHub",
+    "language": "Language",
+    "nav": "Main",
+    "links": "Links",
+    "skipToContent": "Skip to content",
+    "backHome": "Back to home",
+    "onThisPage": "On this page",
+    "copyUrl": "Copy URL",
+    "copied": "Copied",
+    "version": "Version",
+    "license": "License",
+    "changelog": "Changelog",
+    "issues": "Issues",
+    "menu": "Menu",
+    "menuClose": "Close menu",
+    "theme": "Theme",
+    "themeAuto": "Auto",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "screenshots": "Screenshots",
+    "features": "Features",
+    "installNow": "Install userscript",
+    "readDocs": "Read the documentation",
+    "search": "Search the documentation",
+    "noResults": "No matching section",
+    "skipHint": "Press Esc to close",
+    "released": "Release notes",
+    "latest": "Latest",
+    "upcoming": "Unreleased",
+    "viewChangelog": "Full changelog on GitHub",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you were looking for does not exist. Try one of the languages below.",
+    "toc": "Contents",
+    "writtenIn": "This page in",
+    "more": "More Plus scripts",
+    "installFor": "Install",
+    "close": "Close",
+    "clearSearch": "Clear search",
+    "searchCount": "{n} of {total} sections"
+  },
+  "landing": {
+    "hero": {
+      "title": "GitHub, with the details you keep missing.",
+      "lead": "Thirteen independent features behind one settings panel.",
+      "install": "Install userscript",
+      "docs": "Read the documentation",
+      "managers": "Works with Tampermonkey, Violentmonkey and ScriptCat.",
+      "disclaimer": "GitHub Plus is an independent userscript. Not affiliated with GitHub, Inc."
+    },
+    "features": {
+      "title": "What it adds",
+      "lead": "A full settings panel, a command palette, a markdown image gallery, colored file icons, live folder expansion, sizes and downloads, a quick file preview, commit badges, translation and similar repositories. Turn on what you need, leave the rest alone.",
+      "learnMore": "Learn more",
+      "cards": {
+        "gallery": {
+          "title": "An image gallery for markdown",
+          "desc": "Click any image in a README, issue or comment and it opens fullscreen with the whole set, thumbnails, zoom, pan and rotation.",
+          "anchor": "image-gallery"
+        },
+        "fileBrowser": {
+          "title": "A file browser that reads at a glance",
+          "desc": "Colored file and folder icons, blame-style age colors, expandable folders in place, sizes with one-click downloads and a preview button in every row.",
+          "anchor": "expandable-folders"
+        },
+        "palette": {
+          "title": "Everything a keystroke away",
+          "desc": "Ctrl+K opens a palette scoped to the repository: pages, files, folders, open issues and pull requests, commands, favorites and recents.",
+          "anchor": "command-palette"
+        },
+        "translation": {
+          "title": "Translate in place",
+          "desc": "Translate a README, comment, commit or title without losing its markup, through Google, DeepL, Microsoft, Yandex, OpenAI or LibreTranslate.",
+          "anchor": "translation"
+        },
+        "preview": {
+          "title": "Preview any file without leaving",
+          "desc": "Rendered markdown, highlighted source, images, media and PDFs in a modal, opened by an eye button, the context menu or a long press.",
+          "anchor": "quick-file-preview"
+        },
+        "menu": {
+          "title": "A real file context menu",
+          "desc": "Right-click a file or folder to open, download, copy its contents, link, path or name, and expand or collapse a folder in place.",
+          "anchor": "file-and-folder-context-menu"
+        },
+        "commitBadges": {
+          "title": "Conventional Commit badges",
+          "desc": "The type and scope of a Conventional Commit become one colored token on the commit list, the commit page and the latest-commit block.",
+          "anchor": "commit-badges"
+        },
+        "sizes": {
+          "title": "Sizes, ages and downloads",
+          "desc": "Every listed file gets its size, a download button and a last-commit date colored on GitHub’s own blame scale.",
+          "anchor": "file-sizes-and-downloads"
+        },
+        "avatars": {
+          "title": "Avatars in issue lists",
+          "desc": "The author’s avatar returns to every row of the issue and pull-request lists, beside the login and the author filter.",
+          "anchor": "author-avatars"
+        },
+        "similar": {
+          "title": "Similar repositories",
+          "desc": "A sidebar panel recommends public repositories close to the one you are reading, ranked by shared topics, language and stars.",
+          "anchor": "similar-repositories"
+        },
+        "settingsPanel": {
+          "title": "One settings panel",
+          "desc": "Eleven pages, instant search over every label, draft-based saving and a validated backup, all in GitHub’s own theme.",
+          "anchor": "settings-panel"
+        },
+        "icons": {
+          "title": "Colored file icons",
+          "desc": "Material Icon Theme glyphs replace GitHub’s single grey file and folder icon everywhere GitHub lists files.",
+          "anchor": "file-icons"
+        },
+        "ages": {
+          "title": "Blame-style file ages",
+          "desc": "The last-commit date of every file and folder is tinted on a ten-step scale that reads at a glance.",
+          "anchor": "file-ages"
+        }
+      }
+    },
+    "shots": {
+      "title": "A quick look",
+      "lead": "Captured in a real, signed-in GitHub session with the userscript installed.",
+      "panelAlt": "The settings panel with the Files page open",
+      "panelCaption": "One panel for every feature, with instant search",
+      "browserAlt": "A repository listing with colored icons, age colors, sizes and expanded folders",
+      "browserCaption": "Icons, ages, sizes, downloads and folders in place",
+      "galleryAlt": "The fullscreen image viewer open over a README",
+      "galleryCaption": "Every markdown image opens with its whole set",
+      "paletteAlt": "The command palette scoped to a repository",
+      "paletteCaption": "Ctrl+K over pages, files, issues and commands",
+      "previewAlt": "A quick preview showing highlighted source",
+      "previewCaption": "Any file, previewed without leaving the page",
+      "menuAlt": "The file context menu open on a repository row",
+      "menuCaption": "Open, download, copy and expand from one menu",
+      "commitsAlt": "Conventional Commit badges in the commit list",
+      "commitsCaption": "Types and scopes as one colored token",
+      "avatarsAlt": "Author avatars in the issue list",
+      "avatarsCaption": "A face beside every login",
+      "translationAlt": "A README translated to German in place",
+      "translationCaption": "Markup kept, prose translated",
+      "similarAlt": "The similar repositories panel in a repository sidebar",
+      "similarCaption": "Public repositories close to the one you read",
+      "panelTag": "Settings",
+      "browserTag": "Files",
+      "galleryTag": "Gallery",
+      "paletteTag": "Palette",
+      "previewTag": "Preview",
+      "menuTag": "Menu",
+      "commitsTag": "Commits",
+      "avatarsTag": "Issues",
+      "translationTag": "Translation",
+      "similarTag": "Discovery",
+      "hint": "Click any image to see it full size.",
+      "close": "Close"
+    },
+    "install": {
+      "title": "Install in a minute",
+      "lead": "You need a userscript manager. If you already have one, skip to step 2.",
+      "step1Title": "Install a userscript manager",
+      "step1Desc": "Tampermonkey, Violentmonkey or ScriptCat: any of them works.",
+      "step2Title": "Add GitHub Plus",
+      "step2Desc": "Press Install and confirm in your manager. The script updates itself from the main branch.",
+      "step3Title": "Open GitHub",
+      "step3Desc": "Go to any github.com page. The improvements are already on; open the panel from your avatar menu or the palette.",
+      "managersTitle": "Install from URL",
+      "managerColumn": "Manager",
+      "whereColumn": "Where",
+      "rawLabel": "Raw userscript URL",
+      "autoUpdate": "The installed script checks for updates from the main branch.",
+      "tampermonkey": "Dashboard → Utilities → Install from URL",
+      "violentmonkey": "Dashboard → + → Install from URL",
+      "scriptcat": "Install from URL with the raw URL",
+      "manual": "Create a new script and paste the raw file",
+      "manualManager": "Manual"
+    },
+    "footer": {
+      "tagline": "A settings panel, a palette, a gallery and a file browser for GitHub.",
+      "disclaimer": "Not affiliated with GitHub, Inc."
+    },
+    "family": {
+      "title": "More Plus scripts",
+      "lead": "The same approach (one settings panel, the same look) for other sites.",
+      "install": "Install",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "Translation, media download, clean-ups and appearance for X (x.com)."
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "Translation and a settings panel for the Steam Store and Community."
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "Hides the clutter and improves the player on YouTube."
+        },
+        "letterboxd-plus": {
+          "name": "Letterboxd Plus",
+          "desc": "External film ratings and interface improvements for Letterboxd."
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "Extra game information and a richer interface for Backloggd."
+        }
+      }
+    }
+  },
+  "changelog": {
+    "title": "Changelog",
+    "hint": "Every change, newest first. The same file ships with each release.",
+    "empty": "No unreleased changes."
+  }
+}
