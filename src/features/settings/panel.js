@@ -1,36 +1,49 @@
-import { SCRIPT_NAME, getDefaults } from '../../core/constants.js';
+import { PREF_RAIL_KEY, SCRIPT_NAME, getDefaults } from '../../core/constants.js';
 import { emit } from '../../core/bus.js';
+import { readNumberPref, writeNumberPref } from '../../core/prefs.js';
 import { getSettings, normalizeImportedSettings, saveSettings } from '../../core/settings.js';
 import { Codes, createLogger } from '../../core/logger/index.js';
 import { configureLocale, t } from '../../i18n/index.js';
 import { el, toArray } from '../../utils/dom.js';
-import { lockPageScroll, unlockPageScroll } from '../../utils/scrollLock.js';
 import { showToast } from '../../ui/toast.js';
 import { isFilePreviewOpen } from '../../ui/filePreview.js';
 import { isViewerOpen } from '../../ui/viewer.js';
 import { createButton, getIconSvg } from './controls.js';
 import { confirmDialog } from './confirm.js';
+import {
+  RAIL_DEFAULT, RAIL_MAX, RAIL_MIN,
+  clampRailWidth, railCompact, railShift, railWidth,
+} from './rail.js';
 
 const log = createLogger('settings');
 
 /**
  * Settings panel shell.
  *
+ * The panel is a full-height rail docked to the right edge: opening it shifts
+ * the page aside (by the rail width plus a gap) and leaves it interactive,
+ * instead of covering it with a scrim. The rail's width is drag-resizable and
+ * remembered; below `RAIL_FULL_WIDTH` there is no room for both, so it takes
+ * the whole viewport and the page stays put.
+ *
  * Pages are registered through `registerPage`; each one renders into a
  * container and edits the panel draft (`getDraft()`), so nothing is persisted
  * until the footer Save. A grouped sidebar lists the pages and keeps one of
- * them open at all times. The header search indexes the rendered rows and
- * fields of every page, shows matches grouped by page and jumps to the chosen
- * setting. Reset refills the draft with the defaults, Cancel, Escape and the
- * overlay click discard it. The overlay is rebuilt on every open, so its
- * labels always follow the current interface language, and it is removed once
- * its exit animation has played.
+ * them open at all times; the open page's icon, title and description sit in a
+ * fixed band above the scrolling body. The header search indexes the rendered
+ * rows and fields of every page, shows matches grouped by page and jumps to the
+ * chosen setting. Reset refills the draft with the defaults; Cancel and Escape
+ * discard it. The rail is rebuilt on every open, so its labels always follow
+ * the current interface language, and it is removed once its exit animation
+ * has played.
  */
 const PANEL_ID = 'gp-settings-panel';
 const SEARCH_ID = 'gp-settings-search';
 const SPOT_ATTR = 'data-gp-spot';
-/** Matches the `gp-overlay-out` / `gp-panel-out` duration in app.css. */
-const CLOSE_MS = 140;
+/** Matches the `gp-rail-out` duration and the page-padding transition in app.css. */
+const CLOSE_MS = 240;
+/** Debounce for the viewport-resize recompute. */
+const RESIZE_DEBOUNCE_MS = 80;
 /** How long a jumped-to setting stays highlighted, ms. */
 const SPOTLIGHT_MS = 1600;
 const NAV_GROUPS = [
@@ -51,6 +64,10 @@ let spotlightTimer = null;
 let openerFocus = null;
 let searchQuery = '';
 let searchIndex = new Map();
+/** The width the visitor asked for; a clamped viewport never overwrites it. */
+let wantedWidth = RAIL_DEFAULT;
+/** The installed `resize` handler plus its pending debounce, while open. */
+let resizeWatch = null;
 
 export function getScriptVersion() {
   try {
@@ -131,7 +148,6 @@ function buildNav() {
 
 function syncNav(overlay, counts = null) {
   const searching = !!searchQuery;
-  overlay.classList.toggle('is-searching', searching);
   toArray(overlay.querySelectorAll('.gp-nav-item')).forEach((item) => {
     const active = !searching && item.dataset.page === activePageId;
     item.classList.toggle('is-active', active);
@@ -145,10 +161,9 @@ function syncNav(overlay, counts = null) {
   });
 }
 
-function buildPageView(id) {
-  const page = pages.get(id);
-  const view = el('div', 'gp-panel__page');
-  const head = el('div', 'gp-page__head');
+/** The open page's header, rendered once into the fixed band above the body. */
+function renderPageHead(host, page) {
+  host.textContent = '';
   const icon = el('span', 'gp-page__icon');
   if (page) icon.innerHTML = getIconSvg(page.icon);
   const heading = el('div', 'gp-page__heading');
@@ -156,10 +171,16 @@ function buildPageView(id) {
     el('h3', 'gp-page__title', page ? t(page.labelKey) : ''),
     el('p', 'gp-page__desc', page?.descKey ? t(page.descKey) : ''),
   );
-  head.append(icon, heading);
+  host.append(icon, heading);
+}
+
+/** The page body only; the head lives in its own band outside the scroll area. */
+function buildPageView(id) {
+  const page = pages.get(id);
+  const view = el('div', 'gp-panel__page');
   const body = el('div', 'gp-page');
-  view.append(head, body);
   if (page) page.render(body);
+  view.appendChild(body);
   return view;
 }
 
@@ -196,15 +217,20 @@ function renderCurrentView({ keepScroll = false } = {}) {
   const overlay = ensurePanel();
   const body = overlay.querySelector('.gp-panel__body');
   if (!body) return;
+  const searchHost = overlay.querySelector('.gp-page__head');
+  const searching = !!searchQuery;
+  overlay.classList.toggle('is-searching', searching);
   const top = keepScroll ? body.scrollTop : 0;
   clearTimeout(spotlightTimer);
   body.textContent = '';
-  if (searchQuery) {
+  if (searching) {
+    if (searchHost) renderPageHead(searchHost, null);
     const tokens = tokenize(searchQuery);
     const groups = collectSearchGroups(tokens);
     body.appendChild(buildSearchView(groups, tokens));
     syncNav(overlay, resultCounts(groups));
   } else {
+    if (searchHost) renderPageHead(searchHost, pages.get(activePageId));
     const view = buildPageView(activePageId);
     body.appendChild(view);
     indexPage(activePageId, view);
@@ -498,26 +524,30 @@ function ensurePanel() {
   const existing = document.getElementById(PANEL_ID);
   if (existing) return existing;
 
-  const overlay = el('div', 'gp-panel-overlay');
+  const overlay = el('div', 'gp-settings-dock');
   overlay.id = PANEL_ID;
-  overlay.addEventListener('click', (event) => {
-    if (event.target === overlay) closePanel();
-  });
+
+  const handle = el('div', 'gp-settings-dock__handle');
+  handle.tabIndex = 0;
+  handle.setAttribute('role', 'separator');
+  handle.setAttribute('aria-orientation', 'vertical');
+  handle.setAttribute('aria-label', t('panel.resize'));
+  handle.setAttribute('aria-valuemin', String(RAIL_MIN));
+  handle.title = t('panel.resize');
+  bindRailResizer(handle);
 
   const panel = el('div', 'gp-panel');
   panel.tabIndex = -1;
-  panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-modal', 'true');
-  panel.setAttribute('aria-label', SCRIPT_NAME);
+  panel.setAttribute('role', 'complementary');
+  panel.setAttribute('aria-labelledby', 'gp-panel-title');
 
   const header = el('header', 'gp-panel__header');
   const brand = el('div', 'gp-panel__brand');
   const titleRow = el('div', 'gp-panel__title-row');
-  titleRow.append(
-    el('h2', 'gp-panel__title', SCRIPT_NAME),
-    el('span', 'gp-panel__version', `v${getScriptVersion()}`),
-  );
-  brand.append(titleRow, el('p', 'gp-panel__subtitle', t('panel.subtitle')));
+  const title = el('h2', 'gp-panel__title', SCRIPT_NAME);
+  title.id = 'gp-panel-title';
+  titleRow.append(title, el('span', 'gp-panel__version', `v${getScriptVersion()}`));
+  brand.append(titleRow);
   const close = el('button', 'gp-panel__close');
   close.type = 'button';
   close.innerHTML = getIconSvg('close');
@@ -529,8 +559,10 @@ function ensurePanel() {
   const body = el('div', 'gp-panel__body');
   body.addEventListener('input', updateDirty);
   body.addEventListener('change', updateDirty);
+  const content = el('div', 'gp-panel__content');
+  content.append(el('header', 'gp-page__head'), body);
   const main = el('div', 'gp-panel__main');
-  main.append(buildNav(), body);
+  main.append(buildNav(), content);
 
   const footer = el('footer', 'gp-panel__footer');
   const note = el('p', 'gp-panel__footer-note');
@@ -549,7 +581,7 @@ function ensurePanel() {
   footer.append(note, reset, cancel, save);
 
   panel.append(header, main, footer);
-  overlay.appendChild(panel);
+  overlay.append(handle, panel);
   document.body.appendChild(overlay);
   return overlay;
 }
@@ -557,6 +589,116 @@ function ensurePanel() {
 function isTypingTarget(node) {
   if (!(node instanceof HTMLElement)) return false;
   return node.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(node.tagName);
+}
+
+/** The rail's geometry: CSS variables, compact class and handle ARIA. */
+function applyRailGeometry(wanted, viewport) {
+  const width = railWidth(wanted, viewport);
+  const shift = railShift(width, viewport);
+  document.documentElement.style.setProperty('--gp-rail-width', `${width}px`);
+  document.documentElement.style.setProperty('--gp-rail-shift', `${shift}px`);
+  const root = document.getElementById(PANEL_ID);
+  root?.classList.toggle('is-compact', railCompact(width));
+  const handle = root?.querySelector('.gp-settings-dock__handle');
+  if (!handle) return;
+  handle.setAttribute('aria-valuemin', String(RAIL_MIN));
+  handle.setAttribute('aria-valuemax', String(clampRailWidth(RAIL_MAX, viewport)));
+  handle.setAttribute('aria-valuenow', String(clampRailWidth(wanted, viewport)));
+}
+
+/**
+ * The wanted width is clamped to the rail's own bounds only: a temporarily
+ * narrow window must never overwrite the width the visitor chose.
+ */
+function stepRailWidth(delta) {
+  wantedWidth = Math.min(RAIL_MAX, Math.max(RAIL_MIN, wantedWidth + delta));
+  applyRailGeometry(wantedWidth, window.innerWidth);
+  writeNumberPref(PREF_RAIL_KEY, wantedWidth);
+}
+
+function bindRailResizer(handle) {
+  let pointerId = null;
+  let frame = null;
+  let pending = null;
+
+  const flush = () => {
+    frame = null;
+    if (pending === null) return;
+    wantedWidth = pending;
+    pending = null;
+    applyRailGeometry(wantedWidth, window.innerWidth);
+  };
+
+  const finish = (event) => {
+    if (pointerId === null || event.pointerId !== pointerId) return;
+    pointerId = null;
+    if (frame !== null) {
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
+    flush();
+    document.documentElement.classList.remove('gp-settings-resizing');
+    writeNumberPref(PREF_RAIL_KEY, wantedWidth);
+  };
+
+  handle.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    pointerId = event.pointerId;
+    handle.setPointerCapture?.(event.pointerId);
+    document.documentElement.classList.add('gp-settings-resizing');
+  });
+
+  handle.addEventListener('pointermove', (event) => {
+    if (pointerId === null || event.pointerId !== pointerId) return;
+    const raw = Math.round(window.innerWidth - event.clientX);
+    pending = Math.min(RAIL_MAX, Math.max(RAIL_MIN, raw));
+    if (typeof requestAnimationFrame !== 'function') {
+      flush();
+      return;
+    }
+    if (frame === null) frame = requestAnimationFrame(flush);
+  });
+
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((type) => {
+    handle.addEventListener(type, finish);
+  });
+
+  handle.addEventListener('keydown', (event) => {
+    const step = event.shiftKey ? 48 : 16;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepRailWidth(step);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepRailWidth(-step);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      stepRailWidth(RAIL_MIN - wantedWidth);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      stepRailWidth(RAIL_MAX - wantedWidth);
+    }
+  });
+}
+
+/** Debounced recompute on viewport resize; never persists the width. */
+function watchViewportResize() {
+  unwatchViewportResize();
+  const watch = { timer: null };
+  watch.onResize = () => {
+    clearTimeout(watch.timer);
+    watch.timer = setTimeout(() => applyRailGeometry(wantedWidth, window.innerWidth), RESIZE_DEBOUNCE_MS);
+  };
+  window.addEventListener('resize', watch.onResize);
+  resizeWatch = watch;
+}
+
+function unwatchViewportResize() {
+  if (!resizeWatch) return;
+  clearTimeout(resizeWatch.timer);
+  window.removeEventListener('resize', resizeWatch.onResize);
+  resizeWatch = null;
 }
 
 function installPanelKeys() {
@@ -569,6 +711,9 @@ function installPanelKeys() {
     if (document.querySelector('.gp-confirm-overlay')) return;
     if (isViewerOpen()) return;
     if (isFilePreviewOpen()) return;
+    // The page behind the rail is live: its `/`, Ctrl/⌘+K and Escape stay its own.
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('.gp-settings-dock')) return;
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       document.getElementById(SEARCH_ID)?.focus();
@@ -605,9 +750,12 @@ function openPanel() {
   panelOpen = true;
   searchQuery = '';
   searchIndex = new Map();
+  wantedWidth = readNumberPref(PREF_RAIL_KEY, RAIL_DEFAULT);
   const overlay = ensurePanel();
   renderCurrentView();
-  lockPageScroll();
+  applyRailGeometry(wantedWidth, window.innerWidth);
+  document.documentElement.classList.add('gp-settings-docked');
+  watchViewportResize();
   overlay.querySelector('.gp-panel')?.focus?.();
 }
 
@@ -616,7 +764,10 @@ function closePanel() {
   panelOpen = false;
   draft = null;
   clearTimeout(spotlightTimer);
-  unlockPageScroll();
+  unwatchViewportResize();
+  document.documentElement.classList.remove('gp-settings-docked');
+  document.documentElement.style.removeProperty('--gp-rail-width');
+  document.documentElement.style.removeProperty('--gp-rail-shift');
   const overlay = document.getElementById(PANEL_ID);
   if (overlay) {
     overlay.classList.add('is-closing');
