@@ -13,3 +13,4 @@ site/_site/
 site/.cache/
 site/src/assets/screenshots/
 site/.hallmark-lint/
+site/dev.log

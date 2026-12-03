@@ -103,13 +103,32 @@ test('install steps, managers table and raw URL are on every landing page', () =
 
 test('every inline glyph carries the sized icon class', () => {
   // The SVG macro emits 16px only through `.icon`; a bare <svg class="icon">
-  // without a size rule falls back to its intrinsic 17px viewBox and can
-  // stretch inside a flex row (the download arrow once filled the button).
+  // without a size rule falls back to its intrinsic 24px Heroicons viewBox and
+  // can stretch inside a flex row (the download arrow once filled the button).
   for (const code of SUPPORTED_LOCALES) {
     const html = read(join(out, code, 'index.html'));
     const icons = html.match(/<svg class="icon"/g) || [];
     assert.ok(icons.length >= 20, `${code}: icon glyphs rendered`);
     assert.ok(!/<svg class="icon[^"]*"[^>]*style=/i.test(html), `${code}: no inline size overrides`);
+    assert.ok(!/viewBox="0 0 17 17"/.test(html), `${code}: no glyph from the old hand-drawn set`);
+    assert.ok(!/<svg [^>]*viewBox="0 0 24 24"[^>]*stroke-width="2"/.test(html), `${code}: every glyph uses the Heroicons 1.5 stroke`);
+  }
+});
+
+test('the site glyphs come from Heroicons', () => {
+  const macro = read(join(siteRoot, 'src', '_includes', 'partials', 'icons.njk'));
+  assert.match(macro, /viewBox="0 0 24 24"/, 'Heroicons 24px grid');
+  assert.match(macro, /stroke-width="1.5"/, 'Heroicons outline stroke');
+  // Spot-check a few path bodies copied from the package so a rename of a key
+  // cannot silently swap in a glyph from another set.
+  for (const path of [
+    'M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3', // arrow-right
+    'm4.5 12.75 6 6 9-13.5', // check
+    'M6 18 18 6M6 6l12 12', // x-mark
+    'm21 21-5.197-5.197', // magnifying-glass
+    'M21.752 15.002', // moon
+  ]) {
+    assert.ok(macro.includes(path), `Heroicons path present: ${path}`);
   }
 });
 

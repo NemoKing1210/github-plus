@@ -1364,6 +1364,17 @@
     cursor: pointer;
   }
 
+  .docs-toc__chevron {
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+    transition: transform var(--velocity) var(--ease);
+  }
+
+  .docs-toc__toggle[aria-expanded="false"] .docs-toc__chevron {
+    transform: rotate(-90deg);
+  }
+
   .docs-search {
     position: relative;
     display: flex;
@@ -1451,8 +1462,8 @@
   }
 
   .docs-search__clear svg {
-    inline-size: 11px;
-    block-size: 11px;
+    inline-size: 12px;
+    block-size: 12px;
   }
 
   .docs-search__clear:focus-visible {
