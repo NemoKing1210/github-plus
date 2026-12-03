@@ -4,6 +4,9 @@ export const AUTHOR_URL = 'https://github.com/NemoKing1210';
 export const REPO_URL = 'https://github.com/NemoKing1210/github-plus';
 export const SETTINGS_KEY = 'gp_settings_v1';
 
+/** UI preference (not a setting): the docked settings rail's remembered width. */
+export const PREF_RAIL_KEY = 'gp_panel_rail_v1';
+
 /** Max images collected into one gallery; huge markdown files are truncated. */
 export const GALLERY_MAX_IMAGES = 500;
 
