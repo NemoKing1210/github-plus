@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Polski**
 
+**Witryna:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — zrzuty ekranu, dokumentacja i dziennik zmian w dziesięciu językach.
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 Userskrypt ulepszający GitHub: pełny panel ustawień, paleta poleceń pod
 `Ctrl/⌘+K`, galeria obrazów dla renderowanego Markdownu, kolorowe ikony plików
@@ -16,7 +20,7 @@ plików i folderów, szybki podgląd dowolnego pliku, odznaki Conventional Commi
 tłumaczenie treści na stronie, panel podobnych repozytoriów na pasku bocznym
 oraz awatary autorów na listach zgłoszeń i pull requestów.
 
-> **Status:** wczesny etap (`0.34.1`). Panel ustawień z natychmiastowym
+> **Status:** wczesny etap (`0.36.0`). Panel ustawień z natychmiastowym
 > wyszukiwaniem (Ogólne · Galeria · Pliki · Zgłoszenia · Commity · Tłumaczenie · Paleta · Odkrywanie · Kopia
 > zapasowa · Informacje), paleta poleceń pod `Ctrl/⌘+K`, galeria obrazów
 > Markdownu, kolorowe ikony plików, kolory wieku w stylu blame, rozwijane foldery,
@@ -28,6 +32,8 @@ oraz awatary autorów na listach zgłoszeń i pull requestów.
 
 > Dyrektywy `@updateURL` / `@downloadURL` skryptu wskazują na `main` w GitHubie —
 > link instalacyjny poniżej zawsze prowadzi do najnowszej kompilacji.
+
+<!-- /gp:readme -->
 
 ## Zrzuty ekranu
 
@@ -89,6 +95,8 @@ Kroki wydania dla opiekunów: zobacz
 
 ## Funkcje
 
+Każda funkcja poniżej ma własny przełącznik w panelu ustawień: włącz to, czego potrzebujesz, a resztę zostaw w spokoju.
+
 ### Galeria obrazów dla Markdownu
 
 Każdy renderowany kontener Markdownu w GitHubie to jeden zestaw galerii:
@@ -143,7 +151,7 @@ wyglądają identycznie, dopóki nie przeczytasz nazwy. GitHub Plus je koloruje:
 Ikony to wyselekcjonowany podzbiór
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
 (MIT); informacja o autorstwie znajduje się w
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+[third-party license notes](THIRD_PARTY_LICENSES).
 
 ### Wiek plików
 
@@ -440,9 +448,12 @@ repozytoria** z projektami bliskimi temu, który czytasz:
 
 Otwórz go wierszem **Ustawienia GitHub Plus** w menu awatara (tuż pod własnym
 **Settings** GitHuba), poleceniem ustawień palety lub poleceniem menu menedżera
-userskryptów. Zmiany są wersją roboczą: nic nie zostaje zapisane, dopóki nie
-klikniesz **Zapisz**; **Anuluj**, kliknięcie w tło i `Escape` odrzucają wersję
-roboczą; **Przywróć domyślne** najpierw prosi o potwierdzenie.
+userskryptów. Otwiera się jako panel zadokowany przy prawej krawędzi, więc strona pozostaje
+widoczna i użyteczna obok; przeciągnij lewą krawędź (albo użyj na niej klawiszy
+strzałek), aby zmienić szerokość, a poniżej 1100 px szerokości okna zajmuje cały
+widok. Zmiany są wersją roboczą: nic nie zostaje zapisane, dopóki nie klikniesz
+**Zapisz**; **Anuluj**, przycisk zamykania i `Escape` odrzucają wersję roboczą;
+**Przywróć domyślne** najpierw prosi o potwierdzenie.
 
 ## Ustawienia
 
@@ -575,6 +586,6 @@ widocznego elementu przeczytaj [DESIGN.md](DESIGN.md).
 [MIT](LICENSE).
 
 Dołączone ikony plików pochodzą z Material Icon Theme (MIT); zobacz
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+[third-party license notes](THIRD_PARTY_LICENSES).
 
 Niezależny projekt, niepowiązany z GitHub, Inc.

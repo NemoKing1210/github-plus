@@ -72,57 +72,7 @@ the only context.
 
 ## In progress
 
-- [ ] **T-010 · Redesign the settings panel as a docked right rail** — `settings`,
-  `ui`, `P1`
-  - **Context:** `src/features/settings/panel.js` opens the settings as a
-    centered modal (`#gp-settings-panel`, a `.gp-panel-overlay` with a frosted
-    scrim, `aria-modal`, an overlay-click close and a `lockPageScroll()`), sized
-    `min(900px, 100%) × min(86vh, 720px)` by `src/styles/app.css`. The author's
-    sibling project [youtube-plus](https://github.com/NemoKing1210/youtube-plus)
-    opens its settings as a full-height rail docked to the right edge, so the
-    page stays visible and usable while settings are open; GitHub Plus should
-    match that shape. Design: `docs/superpowers/specs/2026-12-03-settings-dock-design.md`,
-    plan: `docs/superpowers/plans/2026-12-03-settings-dock.md`.
-  - **Plan:** 1) `src/features/settings/rail.js` — pure geometry
-    (`railWidth`, `railShift`, `railMode`, `clampRailWidth`, `railCompact`;
-    360/560/760 clamp, 16 px gap, 720 px page minimum, sheet below 1100 px view,
-    compact nav below 520 px rail) with `test/settingsRail.test.js`. 2)
-    `src/core/prefs.js` + `PREF_RAIL_KEY` in `core/constants.js` — the wanted
-    width persists under `gp_panel_rail_v1`, never in `gp_settings_v1`. 3)
-    `panel.js` builds `.gp-settings-dock` (root, drag/keyboard handle, rail as
-    `role="complementary"`), moves the page head into a fixed band above the
-    scrolling body, applies `--gp-rail-width` / `--gp-rail-shift` on `<html>`,
-    drops the scrim and the scroll lock, and scopes its key handlers to focus
-    inside the dock. 4) Rename `.gp-panel-overlay` → `.gp-settings-dock` in
-    `utils/dom.js` `isOwnUi()`, the palette's overlay guard and its test
-    fixtures. 5) `app.css`: dock and sheet rules, compact nav, `gp-rail-in/out`,
-    a toast offset while docked, the reduced-motion list. 6) `panel.resize` in
-    all ten locales. 7) DESIGN.md, AGENTS.md, CHANGELOG, 0.36.0, the READMEs.
-  - **Scope:** the settings panel's shell and the files that name it
-    (`isOwnUi`, the palette guard, DESIGN.md, AGENTS.md, READMEs). Out of scope:
-    live preview of settings while the panel is open (stays draft-until-Save),
-    the confirm dialog, the viewer, the preview and the palette, the panel pages
-    and their controls, and the `site/` project.
-  - **Done when:** the settings open as a full-height rail on the right; the
-    page beside it stays interactive and is shifted by the rail width plus
-    16 px; the rail drags between 360 and 760 px and remembers the width across
-    reloads; below 1100 px of window width the rail is a full-viewport sheet
-    with no page shift; the open page's icon/title/description sit in a fixed
-    band above the scrolling body; Save/Cancel/Reset/search/Escape behave as
-    before, with Escape and `/` outside the dock reaching GitHub; no scrim,
-    `aria-modal` or page scroll lock remains.
-  - **Verify:** `test/settingsRail.test.js`, `test/prefs.test.js`,
-    `test/settingsDock.test.js`; the palette fixtures and hotkey test;
-    `npm test`, `npm run build`, `npm run ci`. Live: a repository page, an
-    issue, the dashboard and a search page; drag and keyboard resize + reload;
-    1099/1100 px windows; Save toast beside the rail; Reset above it; light,
-    dark and dimmed themes; a soft navigation while the rail is open.
-  - **Risks / open questions:** `html.gp-settings-docked body { padding-right }`
-    must not create horizontal overflow on a page with a `min-width` section —
-    falls back to `overflow-x: clip` on `<html>` if a live page resists. The
-    toast offset must not drag `top-left`/`bottom-left` toasts off their corner.
-    The screenshot `docs/screenshots/settings-panel.png` needs a manual refresh
-    (this repo has no capture script).
+_Nothing is in progress._
 
 ## Next up
 
@@ -177,6 +127,30 @@ an agreed place in the architecture and a priority._
 Newest first. Record the shipped version and date, for example
 `- [x] **T-003 · …** — shipped in 0.33.0 (2026-11-22)`. Remove entries older
 than the last two releases; `CHANGELOG.md` is the authoritative history.
+
+- [x] **T-010 · Redesign the settings panel as a docked right rail** — shipped in
+  0.36.0 (2026-12-03). The settings open as a full-height rail docked to the
+  right edge instead of a centered modal: `.gp-settings-dock` is a fixed
+  click-through layer holding the rail (`role="complementary"`) and a
+  drag/keyboard resize handle; `html.gp-settings-docked` shifts the page by
+  `--gp-rail-shift` (= rail width + 16 px) so it stays visible and usable, with
+  no scrim, no `aria-modal` and no page scroll lock. Width 360–760 px, clamped
+  to `viewport - 736`, persisted under `gp_panel_rail_v1` through the new
+  `core/prefs.js` (never in `gp_settings_v1` or a backup); below 1100 px of
+  viewport the rail is a full-width sheet with no page shift, and below 520 px
+  of rail width `is-compact` collapses the nav to an icon column. The open
+  page's icon, title and description moved into a fixed `.gp-page__head` band
+  above the scrolling body; panel keys (`/`, `Ctrl`/`⌘+K`, `Escape`) act only
+  while focus is inside the dock, so the live page keeps GitHub's own shortcuts.
+  Toasts that anchor right offset beside the rail. Pure geometry in
+  `features/settings/rail.js` (`test/settingsRail.test.js`, 9 tests), store in
+  `core/prefs.js` (`test/prefs.test.js`, 4) and the lifecycle in
+  `test/settingsDock.test.js` (9). `.gp-panel-overlay` was renamed to
+  `.gp-settings-dock` in `isOwnUi()`, the palette's overlay guard and its
+  fixtures; `panel.resize` was added to all ten locales; DESIGN.md and
+  AGENTS.md describe the dock.
+  Still manual: `docs/screenshots/settings-panel.png` needs a fresh capture of
+  the docked rail (this repo has no capture script).
 
 - [x] **T-009 · Add a project website and update the READMEs** — shipped in
   0.35.0 (2026-12-03). `site/` is an Eleventy 3 build (own dependencies and

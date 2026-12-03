@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Polski](README.pl.md)
 
+**웹사이트:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10개 언어의 스크린샷, 문서, 변경 기록.
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 GitHub를 개선하는 사용자 스크립트입니다. 완전한 설정 패널, `Ctrl/⌘+K` 명령 팔레트,
 렌더링된 Markdown용 이미지 갤러리, GitHub가 파일을 나열하는 모든 곳의 컬러 파일
@@ -14,7 +18,7 @@ GitHub를 개선하는 사용자 스크립트입니다. 완전한 설정 패널,
 컨텍스트 메뉴, 모든 파일의 빠른 미리보기, Conventional Commits 커밋 배지, 페이지
 번역, 사이드바의 유사한 리포지토리 패널, 이슈 및 끌어오기 요청 목록의 작성자 아바타를 제공합니다.
 
-> **상태:** 초기(`0.34.1`). 즉시 검색이 있는 설정 패널(일반 · 갤러리 · 파일 · 이슈 · 커밋 ·
+> **상태:** 초기(`0.36.0`). 즉시 검색이 있는 설정 패널(일반 · 갤러리 · 파일 · 이슈 · 커밋 ·
 > 번역 · 팔레트 · 탐색 · 백업 · 정보), `Ctrl/⌘+K` 명령 팔레트, Markdown 이미지 갤러리,
 > 컬러 파일 아이콘, blame 스타일 나이 색상, 폴더 펼치기, 다운로드 버튼이 있는
 > 파일 크기, 파일
@@ -23,6 +27,8 @@ GitHub를 개선하는 사용자 스크립트입니다. 완전한 설정 패널,
 
 > 스크립트의 `@updateURL` / `@downloadURL`은 GitHub의 `main`을 가리키므로 아래
 > 설치 URL은 항상 최신 빌드로 연결됩니다.
+
+<!-- /gp:readme -->
 
 ## 스크린샷
 
@@ -84,6 +90,8 @@ https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user
 
 ## 기능
 
+아래의 각 기능은 설정 패널에 자체 스위치가 있습니다. 필요한 것만 켜고 나머지는 그대로 두세요.
+
 ### Markdown 이미지 갤러리
 
 GitHub에서 렌더링된 모든 Markdown 컨테이너가 하나의 갤러리 세트입니다:
@@ -131,7 +139,7 @@ GitHub는 모든 파일과 폴더를 같은 회색 글리프로 그리므로 이
 
 아이콘은 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
 (MIT)의 엄선된 부분 집합입니다. 저작자 표시는
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES)에 있습니다.
+[third-party license notes](THIRD_PARTY_LICENSES)에 있습니다.
 
 ### 파일 나이
 
@@ -388,9 +396,11 @@ GitHub 어느 페이지에서든 `Ctrl/⌘+K`를 누르면 그곳에서 하는 �
 ### 설정 패널
 
 아바타 메뉴의 **GitHub Plus 설정** 행(GitHub 자체 **Settings** 바로 아래), 팔레트의
-설정 명령, 또는 사용자 스크립트 관리자의 메뉴 명령으로 엽니다. 변경
-사항은 초안입니다: **저장**을 누르기 전에는 아무것도 기록되지 않습니다. **취소**,
-배경 클릭, `Escape`는 초안을 버리고, **기본값으로 재설정**은 먼저 확인을 요청합니다.
+설정 명령, 또는 사용자 스크립트 관리자의 메뉴 명령으로 엽니다. 오른쪽 가장자리에 도킹된 레일로 열려 페이지가 옆에서 그대로 보이고 사용할 수
+있습니다. 왼쪽 가장자리를 끌거나 그 가장자리에서 화살표 키를 누르면 너비가 바뀌며,
+창 너비가 1100 px 미만이면 전체 화면을 차지합니다. 변경 사항은 초안입니다:
+**저장**을 누르기 전에는 아무것도 기록되지 않습니다. **취소**, 닫기 버튼,
+`Escape`는 초안을 버리고, **기본값으로 재설정**은 먼저 확인을 요청합니다.
 
 ## 설정
 
@@ -521,6 +531,6 @@ npm test                   # Node test runner (unit tests)
 [MIT](LICENSE).
 
 포함된 파일 아이콘은 Material Icon Theme(MIT)에서 가져왔습니다.
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES)를 참고하세요.
+[third-party license notes](THIRD_PARTY_LICENSES)를 참고하세요.
 
 GitHub, Inc.와 무관한 독립 프로젝트입니다.

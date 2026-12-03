@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **Português (Brasil)** · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
+**Site:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — capturas, documentação e registro de alterações nos dez idiomas.
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 Um userscript que melhora o GitHub com um painel de configurações completo, uma
 paleta de comandos com `Ctrl/⌘+K`, uma galeria de imagens para markdown
@@ -16,7 +20,7 @@ rápida de qualquer arquivo, emblemas de Conventional Commits, tradução do
 conteúdo da página, um painel de repositórios semelhantes na barra lateral e
 avatares dos autores nas listas de issues e pull requests.
 
-> **Status:** inicial (`0.34.1`). Painel de configurações com busca instantânea
+> **Status:** inicial (`0.36.0`). Painel de configurações com busca instantânea
 > (Geral · Galeria · Arquivos · Issues · Commits · Tradução · Paleta · Descoberta · Backup · Sobre),
 > uma paleta de comandos com `Ctrl/⌘+K`, a galeria de imagens de markdown, ícones
 > de arquivo coloridos, idades coloridas no estilo blame, pastas expansíveis,
@@ -27,6 +31,8 @@ avatares dos autores nas listas de issues e pull requests.
 
 > As diretivas `@updateURL` / `@downloadURL` do script apontam para `main` no
 > GitHub — a URL de instalação abaixo sempre leva à compilação mais recente.
+
+<!-- /gp:readme -->
 
 ## Capturas de tela
 
@@ -89,6 +95,8 @@ Passos de release para mantenedores: veja
 
 ## Recursos
 
+Cada recurso abaixo tem seu próprio interruptor no painel de ajustes: ative o que precisa e deixe o resto como está.
+
 ### Galeria de imagens para markdown
 
 Cada contêiner de markdown renderizado no GitHub é um conjunto da galeria:
@@ -146,7 +154,7 @@ O GitHub desenha cada arquivo e pasta com o mesmo glifo cinza, então `.ts` e
 
 Os ícones são um subconjunto curado do
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
-(MIT); a atribuição está em [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+(MIT); a atribuição está em [third-party license notes](THIRD_PARTY_LICENSES).
 
 ### Idade dos arquivos
 
@@ -448,10 +456,12 @@ Cada página de repositório público ganha na barra lateral uma seção
 
 Abra-o pela linha **Configurações do GitHub Plus** no menu do avatar (logo
 abaixo do **Settings** do GitHub), pelo comando de configurações da paleta ou
-pelo comando de menu do gerenciador de userscripts. As alterações
-são um rascunho: nada é salvo até você clicar em **Salvar**; **Cancelar**, o
-clique no fundo e `Escape` descartam o rascunho; **Restaurar padrões** pede
-confirmação antes.
+pelo comando de menu do gerenciador de userscripts. Abre como uma barra encaixada na borda direita, então a página continua
+visível e utilizável ao lado; arraste a borda esquerda (ou use as setas nela)
+para mudar a largura, e abaixo de 1100 px de largura de janela ele ocupa a tela
+inteira. As alterações são um rascunho: nada é salvo até você clicar em
+**Salvar**; **Cancelar**, o botão de fechar e `Escape` descartam o rascunho;
+**Restaurar padrões** pede confirmação antes.
 
 ## Configurações
 
@@ -584,6 +594,6 @@ dados, e [DESIGN.md](DESIGN.md) antes de tocar em qualquer elemento visível.
 [MIT](LICENSE).
 
 Os ícones de arquivo incluídos vêm do Material Icon Theme (MIT); veja
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+[third-party license notes](THIRD_PARTY_LICENSES).
 
 Um projeto independente, sem afiliação com a GitHub, Inc.

@@ -122,8 +122,9 @@ github-plus/
 ├── src/
 │   ├── main.js             # Entry: locale init, feature boot, nav overlay reset
 │   ├── core/
-│   │   ├── constants.js    # DEFAULT_SETTINGS, storage key, limits, timings
+│   │   ├── constants.js    # DEFAULT_SETTINGS, storage keys, limits, timings
 │   │   ├── settings.js     # Settings state, normalization, persistence
+│   │   ├── prefs.js        # UI preferences outside settings (rail width)
 │   │   ├── bus.js          # Minimal pub/sub (on / off / emit)
 │   │   └── logger/
 │   │       ├── index.js    # State, console output, buffer, global capture (GP-####)
@@ -147,7 +148,8 @@ github-plus/
 │   │   ├── settings/
 │   │   │   ├── index.js    # Settings entry: user-menu row, pages
 │   │   │   ├── userMenu.js # Settings row inside GitHub's user (avatar) menu
-│   │   │   ├── panel.js    # Panel shell: grouped nav, search, pages, draft, Save/Reset/Cancel
+│   │   │   ├── panel.js    # Docked rail shell: grouped nav, search, pages, draft, Save/Reset/Cancel
+│   │   │   ├── rail.js     # Pure dock geometry: mode, clamp, width, shift, compact (pure)
 │   │   │   ├── controls.js # Section / row / field / switch / select / input / button
 │   │   │   ├── confirm.js  # Promise-based confirm dialog
 │   │   │   └── tabs/
@@ -274,12 +276,45 @@ github-plus/
 │                           #   folderTree*, translate*, logger*, commandPalette* incl.
 │                           #   issues/rowMenu, headerActions, contextMenu, shortcut,
 │                           #   locales, download)
+├── site/                   # Static website (Eleventy 3): landing/docs/changelog × 10 locales
+│   ├── eleventy.config.js  # Input src/, output _site/, pathPrefix from lib/config.js
+│   ├── lib/
+│   │   ├── config.js       # BASE_PATH, SITE_ORIGIN, repo/raw/blob URLs
+│   │   ├── docs.js         # README → docs HTML, canonical ids, TOC (markdown-it)
+│   │   ├── sections.js     # README_SECTIONS: the frozen heading map every README must match
+│   │   ├── changelog.js    # CHANGELOG.md → release records + GitHub heading slugs
+│   │   └── validate.js     # Locale key parity + loadLocales
+│   ├── scripts/
+│   │   └── copy-assets.mjs # docs/screenshots → site/src/assets/screenshots/
+│   ├── src/
+│   │   ├── _data/
+│   │   │   ├── site.js     # locales, version, asset hash, URLs, OG image
+│   │   │   ├── docs.js     # One parsed README per locale
+│   │   │   ├── locales.js  # The site's own locale JSON files
+│   │   │   └── updates.js  # Parsed CHANGELOG releases
+│   │   ├── _includes/
+│   │   │   ├── layouts/base.njk     # Head metadata, hreflang, theme boot, og/twitter
+│   │   │   └── partials/            # header, footer, icons, lang/theme switchers, docs TOC
+│   │   ├── locales/        # en ru de es fr pt-BR zh-CN ja ko pl JSON (site copy)
+│   │   ├── assets/
+│   │   │   ├── tokens.css  # :root Primer tokens (light/dark) + Hallmark stamp
+│   │   │   ├── styles.css  # Landing, docs, changelog, components
+│   │   │   ├── site.js     # Lightbox, copy buttons, docs TOC/search/progress, theme, menu
+│   │   │   └── favicon.svg
+│   │   ├── index.njk       # Root redirect to the browser language
+│   │   ├── landing.njk     # Landing page, paginated over the ten locales
+│   │   ├── docs.njk        # Documentation page, one per locale
+│   │   ├── changelog.njk   # Changelog page, one per locale
+│   │   ├── 404.njk robots.njk sitemap.njk
+│   └── test/               # build, docs, changelog and locale-parity suites
 ├── dist/                   # Build output (gitignored)
 ├── github-plus.user.js     # Generated bundle (do not hand-edit)
 ├── github-plus.meta.js     # Generated metadata (do not hand-edit)
 ├── vite.config.js          # Build + ==UserScript== metadata
 ├── package.json            # Version source of truth
-└── .github/workflows/ci.yml# Build + verify gate
+├── .github/workflows/
+│   ├── ci.yml              # Userscript build + verify, then site test + build
+│   └── pages.yml           # Build site/_site and deploy it to GitHub Pages
 ```
 
 ## Module reference
@@ -742,7 +777,7 @@ without a reload. Nothing else in the feature layer touches the logger.
 
 ### `src/features/settings/` — panel
 
-- `index.js`: registers the pages and the user-menu entry, and opens the panel
+- `index.js`: registers the pages and the user-menu entry, and opens the rail
   from `GM_registerMenuCommand`. The settings panel has no header button of its
   own — the palette's header entry and its settings command are the other way
   in — so nothing here touches `ui/headerActions.js`. Every settings event and
@@ -769,32 +804,61 @@ without a reload. Nothing else in the feature layer touches the logger.
   `ActionList` ones are never copied) and the "settings differ from
   defaults" dot while any setting is customized.
 - `panel.js`: page registry (`registerPage`, each page carries a `group` of
-  `preferences` or `more`), one modal overlay (`#gp-settings-panel`), rebuilt
-  on every open (so labels follow the current language) and removed `CLOSE_MS`
-  after close, once its exit animation has played. Text-only header with
-  product name + `v` version chip (from `GM_info.script.version`) + subtitle,
-  the settings search field and close; a grouped sidebar `nav` listing the
-  registered pages (a horizontal tab strip on narrow screens; the open page is
-  marked by its raised fill, pill, bold label and accent glyph); the body
-  shows the open page under its icon well, title and description
-  (`switchPanelPage`); sticky footer with the note + Reset / Cancel / Save.
-  One page is always open — the first registered, then the last used.
+  `preferences` or `more`), one dock root (`#gp-settings-panel`,
+  `.gp-settings-dock`) rebuilt on every open (so labels follow the current
+  language) and removed `CLOSE_MS` (240 ms) after close, once the rail has
+  slid out. It is not a modal: the root is a fixed, `pointer-events: none`
+  layer holding the rail and its resize handle, the page stays live, and no
+  scroll lock is taken. The rail (`.gp-panel`) is `role="complementary"`,
+  `aria-labelledby` its title, absolute at the top right, full viewport height
+  and `var(--gp-rail-width)` wide; `openPanel` sets the geometry through
+  `rail.js` and adds `html.gp-settings-docked`, whose `body` rule shifts the
+  page by `var(--gp-rail-shift)` (rail width + 16 px gap). Text-only header
+  with product name + `v` version chip (from `GM_info.script.version`), the
+  settings search field and close; a grouped sidebar `nav` listing the
+  registered pages (a horizontal tab strip in sheet mode, an icon column
+  under `is-compact`; the open page is marked by its raised fill, pill, bold
+  label and accent glyph); a `gp-panel__content` column holding a fixed
+  `.gp-page__head` band (the open page's icon, title and description, outside
+  the scroll area) above the scrolling body (`switchPanelPage`); sticky
+  footer with the note + Reset / Cancel / Save. One page is always open — the
+  first registered, then the last used.
   The header search indexes the rendered labels, hints and section headers of
   every page (pages never opened are rendered off-screen once on first
   search), matches every whitespace-separated term, groups results by page
   with the matched text highlighted, shows per-page counts in the sidebar and
   jumps to the chosen row with a temporary `.is-spotlit`. `/` or
   `Ctrl`/`Cmd`+`K` focuses the field, and `Escape` clears a non-empty query
-  before it closes the panel. The footer note switches to `panel.unsaved`
-  while the draft differs from the stored settings (`updateDirty()`, driven by
-  `input`/`change` bubbling from the body). Pages render into the draft on
-  open, and `getDraft()` is what they mutate; nothing is persisted until Save
-  (`saveSettings` + `configureLocale` + every `settings:*` bus event). Cancel,
-  the overlay click and `Escape` discard the draft. `applyExternalSettings(next)` is the path for settings that arrive
+  before it closes the rail — but only while focus is inside the dock
+  (`installPanelKeys()` returns for anything else), so the live page keeps its
+  own `/`, `Ctrl`/`Cmd`+`K` and `Escape`. The footer note switches to
+  `panel.unsaved` while the draft differs from the stored settings
+  (`updateDirty()`, driven by `input`/`change` bubbling from the body). Pages
+  render into the draft on open, and `getDraft()` is what they mutate; nothing
+  is persisted until Save (`saveSettings` + `configureLocale` + every
+  `settings:*` bus event). Cancel, the close button and `Escape` discard the
+  draft. `applyExternalSettings(next)` is the path for settings that arrive
   from outside the panel (backup import): it persists, notifies and repaints.
-  Scroll locking is the shared counted `utils/scrollLock.js`; `installPanelKeys()`
-  ignores `Escape` while the viewer or the confirm dialog is open (both sit
-  above the panel).
+  `installPanelKeys()` ignores `Escape` while the viewer, the confirm dialog or
+  the file preview is open (all sit above the rail).
+- `rail.js`: pure dock geometry, no DOM — `RAIL_MIN` 360, `RAIL_DEFAULT` 560,
+  `RAIL_MAX` 760, `RAIL_GAP` 16, `RAIL_PAGE_MIN` 720, `RAIL_FULL_WIDTH` 1100,
+  `RAIL_COMPACT` 520; `railMode(viewport)` (`'dock'` at or above
+  `RAIL_FULL_WIDTH`, else `'sheet'`), `clampRailWidth(wanted, viewport)` (junk
+  falls back to the default, then the range is `360…min(760, viewport - 736)`),
+  `railWidth(wanted, viewport)` (the viewport in sheet mode, else the clamp),
+  `railShift(width, viewport)` (width + gap, `0` in sheet mode) and
+  `railCompact(width)` (`< 520`). Unit-tested by `test/settingsRail.test.js`.
+  `panel.js` keeps the *wanted* width in a module variable so a temporarily
+  narrow window never overwrites the width the visitor dragged to; the number
+  is persisted under `PREF_RAIL_KEY` (`gp_panel_rail_v1`) through
+  `core/prefs.js`, never in `gp_settings_v1` or a backup.
+- `rail.js` drives the resize handle: `pointerdown` captures the pointer and
+  sets `html.gp-settings-resizing`; `pointermove` clamps once per animation
+  frame; `pointerup`/`pointercancel`/`lostpointercapture` persist the wanted
+  width. The keyboard takes `ArrowLeft`/`ArrowRight` (±16, ±48 with `Shift`),
+  `Home` (minimum) and `End` (maximum). A debounced `resize` listener
+  recomputes the geometry for a new viewport without persisting.
 - `confirm.js`: promise-based `confirmDialog({ title, message, confirmLabel,
   cancelLabel, tone })` modal above the panel, used by the footer Reset.
 - `controls.js`: reusable controls — `createSection` (title + hint card,
@@ -1902,7 +1966,7 @@ select back to **Custom** on the next open.
 
 - `dom.js`: `el(tag, className, text)`, `append`, `debounce`, `eachNode`,
   `toArray`, `escapeHtml(text)`, `isOwnUi(node)` (true inside
-  `.gp-panel-overlay`, `.gp-confirm-overlay`, `.gp-toasts`, `.gp-header-btn`,
+  `.gp-settings-dock`, `.gp-confirm-overlay`, `.gp-toasts`, `.gp-header-btn`,
   `.gp-user-menu-item`, `.gp-viewer-overlay`, `.gp-preview-overlay`,
   `.gp-download-btn`, `.gp-file-meta`, `.gp-context-menu`, `.gp-hold-ring`,
   `.gp-command-overlay`, `.gp-similar`,
@@ -1955,7 +2019,8 @@ select back to **Custom** on the next open.
   lock for modal overlays (pins `<body>` under `html.gp-modal-open` with
   scrollbar compensation and scroll-position restore). A lock taken while
   another owner already pinned the page is released without touching that
-  owner's state, so the viewer and the panel never unlock each other.
+  owner's state, so two stacked modals never unlock each other. The settings
+  rail takes no lock of its own: it docks beside the page.
 
 ### `src/styles/tokens.css` + `src/styles/app.css`
 
@@ -2031,7 +2096,9 @@ probes `fullSrc` and swaps it in when it loads.
 ## End-to-end data flow (settings)
 
 user-menu row, manager menu command or the palette's settings command →
-`togglePanel(true)` → draft =
+`togglePanel(true)` → `readNumberPref(PREF_RAIL_KEY)` → `rail.js` geometry sets
+`--gp-rail-width` / `--gp-rail-shift` and `html.gp-settings-docked` shifts the
+page (no scroll lock) → draft =
 deep clone of persisted settings → page `render(container)` mutates the draft →
 footer Save → `saveSettings(draft)` → `configureLocale(language)` →
 `emit('settings:gallery' | 'settings:toasts' | 'settings:logging' |
@@ -2044,7 +2111,9 @@ stylesheet, the logger applies
 its switch, file and translate features rescan or tear down, the palette closes
 and reinstalls its hotkey, the palette entry relabels itself and the
 user-menu row updates its dot →
-success toast → panel closes and `unlockPageScroll()`.
+success toast (offset beside the rail while docked) → the rail slides out, the
+page padding animates back and `html.gp-settings-docked` is removed; the root
+is removed after `CLOSE_MS`.
 
 ## End-to-end data flow (preview)
 
@@ -2170,6 +2239,9 @@ hotkey.
 
 Stored under `gp_settings_v1` (only `getSettings()` reads, `saveSettings()`
 writes). UI language: `'auto'` (browser) or one of the ten `SUPPORTED_LOCALES`.
+The docked rail's width is **not** a setting: it is a UI preference stored
+under `gp_panel_rail_v1` through `core/prefs.js`, so it never appears in a
+backup export or an import diff.
 
 | Key | Default | Notes |
 |-----|---------|-------|
@@ -2250,6 +2322,20 @@ with English fallback.
   settings table or version change. Command blocks, setting keys, paths and
   URLs stay untranslated; the language switcher lists all ten entries with the
   current one in bold.
+- The website (`site/`) has its own ten locale files under
+  `site/src/locales/*.json` — site copy only, never userscript strings. Every
+  file carries the same key set in the same order; `site/lib/validate.js`
+  fails the build on drift, and `site/test/locales.test.js` asserts parity
+  against `SUPPORTED_LOCALES`. A new landing string goes into all ten JSON
+  files at the same position.
+- The docs pages are generated from the ten READMEs, not written by hand.
+  `site/lib/sections.js` (`README_SECTIONS`) is the frozen heading contract:
+  every localized README must carry the same 24 headings in the same order,
+  and each h2/h3 gets a canonical English id that is identical in every
+  locale. The site build throws on a missing or renamed heading (the English
+  text must match exactly), so a README edit that adds, removes or renames a
+  heading is a site-breaking change: update `README_SECTIONS` and all ten
+  READMEs in the same commit, and run `npm --prefix site test`.
 
 ## Design
 
@@ -2348,13 +2434,62 @@ Build facts agents need to know:
   hotkey and search — plus `test/http.test.js` for the shared transport,
   `test/headerActions.test.js` for the header registry, `test/contextMenu.test.js`
   for the menu layers and `test/shortcut.test.js` for shortcut parsing, and `test/listAvatars.test.js` /
-`test/listAvatarsLifecycle.test.js` for the author avatars; a
-  palette change that touches ranking or identity rules
-  belongs in one of them, not in a manual check.
+`test/listAvatarsLifecycle.test.js` for the author avatars. The settings rail
+  is covered by `test/settingsRail.test.js` (pure geometry), `test/prefs.test.js`
+  (the preference store) and `test/settingsDock.test.js` (the dock lifecycle and
+  its key scoping); a rail change belongs there, not in a manual check.
 
 After every source, style, metadata, or version change, run `npm run build` so
 the root install artifacts stay synchronized. Before finishing, run `npm run ci`
 and check diagnostics for edited files.
+
+### The website (`site/`)
+
+The site is a second build with its own dependencies and its own `npm test`:
+
+```bash
+npm --prefix site ci       # once (or after a site dependency change)
+npm --prefix site test     # builds _site, then asserts pages, docs ids, locale parity
+npm --prefix site run build# copy-assets + eleventy → site/_site
+npm --prefix site run dev  # copy-assets + eleventy --serve (pathPrefix '/')
+```
+
+Site facts agents need to know:
+
+- Eleventy 3, `markdown-it`, Nunjucks. `site/lib/config.js` owns `BASE_PATH`
+  (`/github-plus/` in a build, `/` under `--serve`, overridable with
+  `SITE_BASE_PATH`) and `SITE_ORIGIN` (overridable with `SITE_ORIGIN`, which
+  the Pages workflow sets from `actions/configure-pages`). Every internal link
+  goes through the `| url` filter so the path prefix applies.
+- The three page types are paginated over `site.locales`:
+  `landing.njk` (`/<locale>/`), `docs.njk` (`/<locale>/docs/`) and
+  `changelog.njk` (`/<locale>/changelog/`). `index.njk` is the root language
+  redirect, `404.njk` a single English page, and `robots.njk` /
+  `sitemap.njk` are generated from the same locale list.
+- Docs content comes from `site/src/_data/docs.js` → `lib/docs.js`. Relative
+  README links become GitHub blob links, raw screenshot URLs become site-local
+  `assets/screenshots/<file>` (copied from `docs/screenshots/` by
+  `scripts/copy-assets.mjs`, gitignored), and the generated header between the
+  `<!-- gp:readme -->` markers is stripped before parsing.
+- Changelog content comes from `site/src/_data/updates.js` → `lib/changelog.js`.
+  Release anchors are GitHub's own heading slugs (`0.34.1 - 2026-11-27` →
+  `#0341---2026-11-27`), so each site release links to its CHANGELOG section.
+  Bullets are transcribed but their punctuation is softened (middle dots,
+  em/en dashes → commas); `CHANGELOG.md` itself is never rewritten.
+- The site's visual system is `site/src/assets/tokens.css` — GitHub Primer
+  values, light and dark, selected by `data-theme` on `<html>` (auto follows
+  `prefers-color-scheme`). `styles.css` holds component and page CSS only and
+  every colour, face and radius comes from the tokens. A Hallmark stamp with
+  the waived/dismissed gates sits at the top of both files; keep it current
+  when the design changes.
+- `.github/workflows/pages.yml` builds the site and deploys `site/_site` to
+  GitHub Pages; `ci.yml` runs `npm --prefix site test` and the site build
+  after the userscript gate. GitHub Pages must be set to **GitHub Actions**
+  as its source in the repository settings (a one-time manual step, not
+  something a workflow can switch on).
+- `site/node_modules/`, `site/_site/` and `site/src/assets/screenshots/` are
+  gitignored. `site/src/assets/favicon.svg` and the locale JSON files are
+  committed.
 
 ## Debugging
 
@@ -2459,8 +2594,20 @@ and check diagnostics for edited files.
   owns the avatar). The row is found through
   `a[href$="/settings/profile"]` or `aria-labelledby="global-nav-user-menu-header"`;
   a menu with neither is not recognised. If the row is there but clicking it
-  leaves the menu open behind the panel, GitHub's overlay stopped closing on
+  leaves the menu open behind the rail, GitHub's overlay stopped closing on
   the dispatched `Escape`.
+- Settings rail missing or misbehaving: the rail is `.gp-settings-dock` →
+  `.gp-panel` under `#gp-settings-panel`; `html.gp-settings-docked` and the
+  inline `--gp-rail-width` / `--gp-rail-shift` properties are what move the
+  page. No page shift means the class or the variables were not set (call
+  `applyRailGeometry`'s path again on open) or the viewport is below 1100 px,
+  where the rail is a sheet by design. A rail that does not drag means the
+  handle lost its pointer capture or the pointer is not a mouse/pen; keyboard
+  resizing comes from `ArrowLeft`/`ArrowRight`/`Home`/`End` on the handle. A
+  width that resets after a reload means `writeNumberPref(PREF_RAIL_KEY, …)`
+  never ran — check `gp_panel_rail_v1` in GM storage and that the value is
+  numeric. A rail that covers content at 360 px should carry `is-compact`,
+  which collapses the nav to an icon column.
 - Quick preview not opening: check **Quick file preview** is on, and — for the
   eye button — that **Row button** is on, and — for the hold gesture — that
   **Long-press a file name** is on; the context menu entry appears regardless.

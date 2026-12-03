@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 **English** · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
+**Website:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — screenshots, documentation and the changelog in all ten languages.
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 A userscript that improves GitHub with a full settings panel, a `Ctrl/⌘+K`
 command palette, an image gallery for rendered markdown, colored file icons
@@ -17,19 +21,18 @@ Commit badges on commit subjects, on-page translation of markdown, comments and
 commits, a sidebar panel recommending similar repositories, and author avatars in
 the issue and pull-request lists.
 
-> **Status:** early (`0.34.1`). Settings panel with instant search (General ·
+> **Status:** early (`0.36.0`). Settings panel with instant search (General ·
 > Gallery · Files · Issues · Commits · Translation · Palette · Discovery · Backup · About), a
-> `Ctrl/⌘+K`
-> command palette, the markdown image gallery, colored file icons, blame-style
-> file age colors, expandable folder rows, file sizes with download buttons, a
-> file and folder context menu, a quick file preview, Conventional Commit badges,
-> and
-> on-page translation, and author avatars in issue and pull-request lists.
-> More GitHub improvements
-> planned.
+> `Ctrl/⌘+K` command palette, the markdown image gallery, colored file icons,
+> blame-style file age colors, expandable folder rows, file sizes with download
+> buttons, a file and folder context menu, a quick file preview, Conventional
+> Commit badges and on-page translation, and author avatars in issue and
+> pull-request lists. More GitHub improvements planned.
 
 > The script's `@updateURL` / `@downloadURL` point at GitHub `main` — the raw
 > install URL below is always the newest build.
+
+<!-- /gp:readme -->
 
 ## Screenshots
 
@@ -90,6 +93,8 @@ Release steps for maintainers: see [docs/DEVELOPMENT.md § Releasing](docs/DEVEL
 
 ## Features
 
+Every feature below has its own switch in the settings panel, so you can turn on what you need and leave the rest alone.
+
 ### Image gallery for markdown
 
 Every rendered markdown container on GitHub is one gallery set:
@@ -143,7 +148,7 @@ GitHub draws every file and folder with the same grey glyph, so a `.ts` and a
 
 Icons are a curated subset of
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
-(MIT); attribution is in [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+(MIT); attribution is in [third-party license notes](THIRD_PARTY_LICENSES).
 
 ### File ages
 
@@ -430,9 +435,12 @@ sidebar, recommending projects close to the one you are reading:
 
 Open it from the **GitHub Plus settings** row in your avatar menu (right under
 GitHub's own **Settings**), from the palette's settings command, or from the
-userscript manager's menu command. Changes are draft-based: nothing is
-stored until you press **Save**; **Cancel**, the overlay click and `Escape`
-discard the draft; **Reset to defaults** asks for confirmation first.
+userscript manager's menu command. It opens as a rail docked to the right edge,
+so the page stays visible and usable beside it; drag the left edge (or use the
+arrow keys on it) to resize the rail, and below 1100 px of window width it takes
+the whole viewport instead. Changes are draft-based: nothing is stored until
+you press **Save**; **Cancel**, the close button and `Escape` discard the
+draft; **Reset to defaults** asks for confirmation first.
 
 ## Settings
 
@@ -566,6 +574,6 @@ and [DESIGN.md](DESIGN.md) before touching any visible element.
 [MIT](LICENSE).
 
 Bundled file icons come from Material Icon Theme (MIT); see
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+[third-party license notes](THIRD_PARTY_LICENSES).
 
 An independent project, not affiliated with GitHub, Inc.

@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · [Русский](README.ru.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
+**Website:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — Screenshots, Dokumentation und Änderungsprotokoll in allen zehn Sprachen.
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 Ein Userscript, das GitHub verbessert: ein vollständiges Einstellungsfenster,
 eine Befehlspalette mit `Ctrl/⌘+K`, eine Bildergalerie für gerendertes Markdown,
@@ -16,7 +20,7 @@ Kontextmenü für Datei- und Ordneraktionen, eine Schnellvorschau für jede Date
 Commit-Badges nach Conventional Commits, die Übersetzung von Seiteninhalten und
 Avatare der Autorinnen und Autoren in Issue- und Pull-Request-Listen.
 
-> **Status:** früh (`0.34.1`). Einstellungsfenster mit Sofortsuche (Allgemein ·
+> **Status:** früh (`0.36.0`). Einstellungsfenster mit Sofortsuche (Allgemein ·
 > Galerie · Dateien · Issues · Commits · Übersetzung · Palette · Entdecken · Sicherung · Info), eine
 > Befehlspalette mit `Ctrl/⌘+K`, die Markdown-Bildergalerie, farbige
 > Dateisymbole, Altersfarben im Blame-Stil, aufklappbare Ordner,
@@ -29,6 +33,8 @@ Avatare der Autorinnen und Autoren in Issue- und Pull-Request-Listen.
 
 > Die `@updateURL` / `@downloadURL` des Skripts zeigen auf `main` bei GitHub —
 > die Installations-URL unten führt immer zur neuesten Version.
+
+<!-- /gp:readme -->
 
 ## Screenshots
 
@@ -91,6 +97,8 @@ Release-Schritte für Maintainer: siehe
 
 ## Funktionen
 
+Jede Funktion unten hat ihren eigenen Schalter im Einstellungsfenster: Aktiviere, was du brauchst, und lass den Rest in Ruhe.
+
 ### Bildergalerie für Markdown
 
 Jeder gerenderte Markdown-Container auf GitHub ist ein Galerie-Set:
@@ -148,7 +156,7 @@ ein:
 
 Die Symbole sind eine kuratierte Teilmenge von
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
-(MIT); die Attribution steht in [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+(MIT); die Attribution steht in [third-party license notes](THIRD_PARTY_LICENSES).
 
 ### Dateialter
 
@@ -471,9 +479,12 @@ Jede öffentliche Repository-Seite erhält in der Seitenleiste einen Abschnitt
 Öffne es über die Zeile **GitHub Plus-Einstellungen** im Avatar-Menü (direkt
 unter GitHubs eigenem Eintrag **Settings**), über den Einstellungsbefehl der
 Palette oder über den Menübefehl des Userscript-Managers.
-Änderungen sind Entwürfe: Nichts wird gespeichert, bis du **Speichern** drückst;
-**Abbrechen**, der Klick auf den Hintergrund und `Escape` verwerfen den Entwurf;
-**Auf Standard zurücksetzen** fragt vorher nach.
+Es öffnet sich als Leiste am rechten Rand, sodass die Seite daneben sichtbar
+und bedienbar bleibt; ziehe die linke Kante (oder nutze dort die Pfeiltasten),
+um die Breite zu ändern, und unter 1100 px Fensterbreite nimmt es die ganze
+Ansicht ein. Änderungen sind Entwürfe: Nichts wird gespeichert, bis du
+**Speichern** drückst; **Abbrechen**, die Schließen-Schaltfläche und `Escape`
+verwerfen den Entwurf; **Auf Standard zurücksetzen** fragt vorher nach.
 
 ## Einstellungen
 
@@ -606,6 +617,6 @@ und [DESIGN.md](DESIGN.md) vor jeder Änderung an sichtbaren Elementen.
 [MIT](LICENSE).
 
 Die gebündelten Dateisymbole stammen aus Material Icon Theme (MIT); siehe
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+[third-party license notes](THIRD_PARTY_LICENSES).
 
 Ein unabhängiges Projekt, nicht mit GitHub, Inc. verbunden.

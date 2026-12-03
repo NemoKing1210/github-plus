@@ -7,6 +7,54 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.36.0] - 2026-12-03
+
+### Changed
+
+- The settings panel is now a full-height rail docked to the right edge. The
+  page shifts aside and stays usable while settings are open; there is no
+  scrim and no scroll lock. The open page's icon, title and description sit in
+  a fixed band above the scrolling body.
+- The rail is drag-resizable (mouse and keyboard) and remembers its width
+  across reloads. Below 1100 px of window width it takes the full viewport
+  instead and the page does not shift.
+- Settings key bindings (`/`, `Ctrl`/`Cmd`+`K`, `Escape`) act only while focus
+  is inside the rail, so GitHub's own shortcuts keep working on the page beside
+  it. Toasts raised while the rail is open appear over the visible page.
+
+[0.36.0]: https://github.com/NemoKing1210/github-plus/compare/v0.35.0...v0.36.0
+
+## [0.35.0] - 2026-12-03
+
+### Added
+
+- A project website at
+  [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/),
+  built with Eleventy and styled in GitHub's own Primer design language (light
+  and dark, mobile and desktop). Every locale has a landing page with thirteen
+  feature cards and ten screenshots in a lightbox gallery, a documentation page
+  rendered from that locale's README with an instant search and a table of
+  contents, and a changelog page rendered from `CHANGELOG.md` with links back
+  to each release. The root redirects to the visitor's browser language.
+- GitHub Pages deployment through `.github/workflows/pages.yml`, and the site's
+  own build-and-test suite runs in CI next to the userscript build.
+- The documentation page's table of contents has a search field with GitHub's
+  own look: a leading magnifier, a clear button, a `/` shortcut that focuses it
+  from anywhere on the page, a live count of matched sections and `Esc` to
+  empty it. The theme choice is now a button that opens a dropdown instead of a
+  native select, and every inline icon is sized explicitly so a glyph can never
+  stretch its button. The landing page's lead feature card keeps the grid's
+  gap, and a feature card's hover underlines only its **Learn more** label
+  instead of the whole card.
+
+### Documentation
+
+- Every README now links the website from a **Website** badge and a line under
+  the language switcher, the features section opens with a short lead
+  paragraph, and the license links the attribution file by a readable name.
+
+[0.35.0]: https://github.com/NemoKing1210/github-plus/compare/v0.34.1...v0.35.0
+
 ## [0.34.1] - 2026-11-27
 
 ### Documentation

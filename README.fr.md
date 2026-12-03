@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Français** · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
+**Site web :** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — captures, documentation et journal des modifications dans les dix langues.
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 Un userscript qui améliore GitHub avec un panneau de réglages complet, une
 palette de commandes avec `Ctrl/⌘+K`, une galerie d'images pour le markdown
@@ -18,7 +22,7 @@ un aperçu rapide de tout fichier, des badges Conventional Commits, la
 traduction du contenu des pages et les avatars des auteurs dans les listes
 d’issues et de pull requests.
 
-> **Statut :** début (`0.34.1`). Panneau de réglages avec recherche instantanée
+> **Statut :** début (`0.36.0`). Panneau de réglages avec recherche instantanée
 > (Général · Galerie · Fichiers · Issues · Commits · Traduction · Palette · Découverte · Sauvegarde ·
 > À propos), une palette de commandes avec `Ctrl/⌘+K`, la galerie d'images du
 > markdown, des icônes de fichiers colorées, des couleurs d'âge façon blame, la
@@ -29,6 +33,8 @@ d’issues et de pull requests.
 
 > Les `@updateURL` / `@downloadURL` du script pointent vers `main` sur GitHub —
 > l'URL d'installation ci-dessous mène toujours à la version la plus récente.
+
+<!-- /gp:readme -->
 
 ## Captures d'écran
 
@@ -91,6 +97,8 @@ jour automatiquement.
 
 ## Fonctionnalités
 
+Chaque fonction ci-dessous a son propre réglage dans le panneau : activez ce dont vous avez besoin et laissez le reste tranquille.
+
 ### Galerie d'images pour le markdown
 
 Chaque conteneur de markdown rendu sur GitHub forme un ensemble de galerie :
@@ -148,7 +156,7 @@ GitHub dessine chaque fichier et dossier avec le même glyphe gris : `.ts` et
 
 Les icônes sont un sous-ensemble sélectionné de
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
-(MIT) ; l'attribution figure dans [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+(MIT) ; l'attribution figure dans [third-party license notes](THIRD_PARTY_LICENSES).
 
 ### Âge des fichiers
 
@@ -461,10 +469,13 @@ similaires** qui recommande des projets proches de celui que vous consultez :
 
 Ouvrez-le depuis la ligne **Paramètres GitHub Plus** du menu de l'avatar (juste
 sous **Settings** de GitHub), depuis la commande de paramètres de la palette ou
-depuis la commande de menu du gestionnaire de userscripts. Les modifications
-sont un brouillon : rien n'est enregistré tant que vous n'avez pas cliqué sur
-**Enregistrer** ; **Annuler**, le clic sur l'arrière-plan et `Échap` écartent le
-brouillon ; **Réinitialiser** demande d'abord confirmation.
+depuis la commande de menu du gestionnaire de userscripts. Il s'ouvre en rail ancré au bord droit, si bien que la page reste visible et
+utilisable à côté ; faites glisser son bord gauche (ou utilisez les flèches sur
+ce bord) pour le redimensionner, et sous 1100 px de largeur de fenêtre il occupe
+tout l'écran. Les modifications sont un brouillon : rien n'est enregistré tant
+que vous n'avez pas cliqué sur **Enregistrer** ; **Annuler**, le bouton de
+fermeture et `Échap` écartent le brouillon ; **Réinitialiser** demande d'abord
+confirmation.
 
 ## Réglages
 
@@ -598,6 +609,6 @@ les flux de données, et [DESIGN.md](DESIGN.md) avant de toucher au moindre
 [MIT](LICENSE).
 
 Les icônes de fichiers embarquées proviennent de Material Icon Theme (MIT) ;
-voir [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+voir [third-party license notes](THIRD_PARTY_LICENSES).
 
 Un projet indépendant, non affilié à GitHub, Inc.

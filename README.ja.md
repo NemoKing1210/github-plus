@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Polski](README.pl.md)
 
+**ウェブサイト：** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10 言語のスクリーンショット、ドキュメント、変更履歴。
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 GitHub を改善するユーザースクリプトです。充実した設定パネル、`Ctrl/⌘+K` の
 コマンドパレット、レンダリングされた Markdown の画像ギャラリー、GitHub が
@@ -15,7 +19,7 @@ blame 風の経過日数カラー、リポジトリ一覧のフォルダー展�
 用のコンテキスト メニュー、任意のファイルのクイックプレビュー、Conventional
 Commits のコミット バッジ、ページ内テキストの翻訳、サイドバーの類似リポジトリ パネル、Issue とプルリクエスト一覧の作成者アバターを提供します。
 
-> **ステータス:** 初期段階（`0.34.1`）。インスタント検索付きの設定パネル（一般 ·
+> **ステータス:** 初期段階（`0.36.0`）。インスタント検索付きの設定パネル（一般 ·
 > ギャラリー · ファイル · Issue · コミット · 翻訳 · パレット · 発見 · バックアップ · このアプリについて）、
 > `Ctrl/⌘+K` のコマンドパレット、Markdown 画像ギャラリー、カラー ファイル アイコン、
 > blame 風の経過日数カラー、フォルダーの展開、ファイルサイズとダウンロード
@@ -25,6 +29,8 @@ Commits のコミット バッジ、ページ内テキストの翻訳、サイ�
 
 > スクリプトの `@updateURL` / `@downloadURL` は GitHub の `main` を指している
 > ため、下のインストール URL は常に最新ビルドにつながります。
+
+<!-- /gp:readme -->
 
 ## スクリーンショット
 
@@ -87,6 +93,8 @@ https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user
 
 ## 機能
 
+以下の各機能は設定パネルに専用のスイッチがあります。必要なものだけを有効にし、残りはそのままに。
+
 ### Markdown の画像ギャラリー
 
 GitHub 上のレンダリングされた Markdown コンテナーはそれぞれ 1 つのギャラリー
@@ -139,7 +147,7 @@ GitHub はすべてのファイルとフォルダーを同じ灰色のグリフ�
 
 アイコンは [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
 （MIT）の厳選されたサブセットです。帰属表示は
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) にあります。
+[third-party license notes](THIRD_PARTY_LICENSES) にあります。
 
 ### ファイルの経過日数
 
@@ -411,9 +419,11 @@ Issue とプルリクエストの一覧に並ぶ各行の作成者に、アバ�
 
 アバター メニューの **GitHub Plus の設定** 行（GitHub 自身の **Settings** の
 すぐ下）、パレットの設定コマンド、またはユーザースクリプト マネージャーの
-メニュー コマンドから開けます。変更は下書きです: **保存** を押すまで何も保存
-されません。**キャンセル**、背景のクリック、`Escape` で下書きを破棄し、
-**デフォルトに戻す** は先に確認を求めます。
+メニュー コマンドから開けます。右端にドッキングしたレールとして開くので、ページは横で表示されたまま
+操作できます。左端をドラッグする（または左端で矢印キーを使う）と幅を変えられ、
+ウィンドウ幅が 1100 px 未満では全画面になります。変更は下書きです: **保存** を
+押すまで何も保存されません。**キャンセル**、閉じるボタン、`Escape` で下書きを
+破棄し、**デフォルトに戻す** は先に確認を求めます。
 
 ## 設定
 
@@ -546,6 +556,6 @@ npm test                   # Node test runner (unit tests)
 [MIT](LICENSE)。
 
 同梱のファイル アイコンは Material Icon Theme（MIT）由来です。詳細は
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) を参照してください。
+[third-party license notes](THIRD_PARTY_LICENSES) を参照してください。
 
 GitHub, Inc. とは無関係の独立したプロジェクトです。

@@ -59,7 +59,7 @@ export default defineConfig({
         updateURL: `${RAW_BASE}/github-plus.user.js`,
         downloadURL: `${RAW_BASE}/github-plus.user.js`,
         license: 'MIT',
-        icon: 'https://github.com/favicon.ico',
+        icon: `${RAW_BASE}/site/src/assets/favicon.svg`,
         match: ['https://github.com/*', 'https://gist.github.com/*'],
         // Translation providers and self-hosted endpoints are user-configurable.
         connect: ['*'],

@@ -50,7 +50,7 @@ Two invariants hold for every selector:
   unprefixed selector.
 - Every UI-root class that must be excluded from page scanning is listed in
   `isOwnUi()` in `src/utils/dom.js`
-  (`.gp-panel-overlay, .gp-confirm-overlay, .gp-toasts, .gp-header-btn,
+  (`.gp-settings-dock, .gp-confirm-overlay, .gp-toasts, .gp-header-btn,
   .gp-user-menu-item, .gp-viewer-overlay, .gp-preview-overlay, .gp-download-btn,
   .gp-file-meta, .gp-context-menu, .gp-hold-ring, .gp-command-overlay,
   .gp-translate-btn, .gp-translate-bar, .gp-translate-result, .gp-similar,
@@ -89,7 +89,7 @@ All `--gp-*` tokens, in declaration order.
 | `--gp-highlight` | `--bgColor-neutral-muted` | `rgba(129, 139, 152, 0.12)` | Hover/selected wash on neutral surfaces (entry button, buttons, toast actions, panel close). Translucent, so it reads as a change over both surfaces |
 | `--gp-shadow` | `--shadow-floating-medium` | `0 8px 16px -4px rgba(31, 35, 40, 0.08), 0 4px 32px -4px rgba(31, 35, 40, 0.08), 0 24px 48px -12px rgba(31, 35, 40, 0.08)` | Elevation: confirm dialog, toast, viewer status/help, download button. Resolves to GitHub's current floating-overlay shadow, which carries light and dark ramps |
 | `--gp-shadow-float` | `--shadow-floating-small` | `0 0 0 1px var(--gp-border), 0 6px 12px -3px rgba(31, 35, 40, 0.04), 0 6px 18px 0 rgba(31, 35, 40, 0.12)` | Floating menu elevation; its 1px ring is the menu's edge (no separate border). Resolves to GitHub's current overlay shadow in every theme |
-| `--gp-scrim` | `--overlay-backdrop-bgColor` | `rgba(31, 35, 40, 0.5)` | Overlay backdrop behind panel and confirm dialog |
+| `--gp-scrim` | `--overlay-backdrop-bgColor` | `rgba(31, 35, 40, 0.5)` | Overlay backdrop behind the confirm dialog (the settings rail docks beside the page instead) |
 | `--gp-focus` | `--focus-outlineColor` | `#0969da` | Focus ring color |
 | `--gp-age-1` | — | `#59636e` | Age scale 1: oldest commit, GitHub's muted grey (light theme) |
 | `--gp-age-2` | — | `#5d646a` | Age scale 2 |
@@ -190,18 +190,17 @@ Rules:
 | Border, surface/control | `1px solid var(--gp-border)` | `.gp-panel`, `.gp-card`, `.gp-searchbar`, `.gp-search__group`, `.gp-button`, `.gp-select`, `.gp-input`, `.gp-textarea`, `.gp-switch__track`, `.gp-toast`, `.gp-confirm`, `.gp-viewer__bar`, `.gp-viewer__nav`, `.gp-viewer__thumbs`, `.gp-viewer__status`, `.gp-viewer__help`, `.gp-viewer__counter` |
 | Border, divider | `1px solid var(--gp-line)` | `.gp-card__head`, `.gp-row`, `.gp-field`, chip/badge outline (`.gp-panel__version`, `.gp-badge`, search counts), `.gp-grid__cell`, `.gp-search__group-head`, `.gp-search__item`, `.gp-searchbar__kbd`, `.gp-about__row`, progress track, `.gp-viewer__sep`, `.gp-viewer__thumb`, `.gp-viewer__help-head`, `.gp-viewer__help-keys kbd` |
 | Radius, default | `var(--gp-radius)` (6px) | Control boxes (button, select, input, search field, toast action), cards, sidebar items, search groups, toasts, grid cells, viewer tools, viewer zoom pill, viewer help, header button, panel close, viewer status, viewer thumb, user-menu row (`.gp-user-menu-item__btn`), context menu |
-| Radius, large | `var(--gp-radius-lg)` (12px) | `.gp-panel`, `.gp-confirm` |
+| Radius, large | `var(--gp-radius-lg)` (12px) | `.gp-confirm` (the docked rail draws square corners, so it never looks like a floating card) |
 | Radius, pill | `999px` | `.gp-switch__track`, `.gp-panel__version`, `.gp-badge`, `.gp-nav-item__count`, `.gp-search__summary-count`, `.gp-search__group-count`, `.gp-viewer__counter` |
 | Radius, circle | `50%` | `.gp-user-menu-item__dot`, `.gp-viewer__nav`, viewer spinner |
 | Radius, inner | `4px` | `.gp-context-menu__item` — one step below its container so a hovered row never pokes out of the menu's `6px` corners |
-| Shadow, elevation | `var(--gp-shadow)` | `.gp-confirm`, `.gp-toast`, `.gp-viewer__help`, `.gp-viewer__status` (the panel has none — its frosted scrim does the lifting) |
+| Shadow, elevation | `var(--gp-shadow)` | `.gp-panel` (on its left edge, where it meets the page), `.gp-confirm`, `.gp-toast`, `.gp-viewer__help`, `.gp-viewer__status` |
 | Shadow, floating | `var(--gp-shadow-float)` | `.gp-context-menu` — Primer's floating-overlay shadow, whose 1px ring is the only edge the menu draws |
 | Shadow, ring | `0 0 0 1px var(--gp-accent)` | `.gp-viewer__thumb.is-active` |
 
-- Overlays set `box-sizing: border-box` (`.gp-panel-overlay`,
-  `.gp-confirm-overlay`, `.gp-textarea`); the stylesheet has no global
+- Overlays set `box-sizing: border-box` (`.gp-confirm-overlay`, `.gp-textarea`); the stylesheet has no global
   `box-sizing` reset and must not add one — GitHub's own page is not ours.
-- Overlay stacking order, highest last: `.gp-panel-overlay` `1000000`,
+- Overlay stacking order, highest last: `.gp-settings-dock` `1000000`,
   `.gp-confirm-overlay` `1000001`, `.gp-viewer-overlay` / `.gp-preview-overlay`
   `1000002`, `.gp-context-menu--elevated` `1000003`, `.gp-toasts` `1000004`,
   `.gp-command-overlay` `1000005`, `.gp-context-menu--palette` `1000006`.
@@ -210,15 +209,20 @@ Rules:
   because the plain context menu sits below all of them at `999998` (just
   under the page download button's `999999`) — it is an affordance over the
   page, not a modal. The palette's row menu asks for the `palette` layer for
-  the same reason. Keep new full-screen UI inside this band and document it
-  here.
+  the same reason. The settings dock sits at the modal band's bottom: the
+  confirm, viewer, preview and palette all open above it, and toasts offset
+  themselves to the rail's left while it is docked. Keep new full-screen UI
+  inside this band and document it here.
 - Modal overlays pin the page with `lockPageScroll()`:
   `html.gp-modal-open, html.gp-modal-open body { overflow: clip;
   overscroll-behavior: none }` plus `body { position: fixed }` and a
   scrollbar-width `padding-right` compensation. `clip` stops the scroll without
   turning the root into a scroll container, so the page's own sticky chrome
-  keeps working under the overlay. Locks are reference-counted, so the viewer
-  and the panel can stack without fighting.
+  keeps working under the overlay. Locks are reference-counted, so stacked modals
+  never fight. The settings rail is **not** one of them: it docks beside the
+  page, leaves it interactive, and takes no lock. Instead
+  `html.gp-settings-docked body { box-sizing: border-box; padding-right:
+  var(--gp-rail-shift) }` shifts the page by the rail width plus its 16px gap.
 
 ## 5. Typography
 
@@ -230,7 +234,6 @@ text (version/badge chips, `.gp-input--wide`, `.gp-textarea`).
 | Panel base (`.gp-panel`, `.gp-confirm`) | `14px/1.5` / `var(--gp-text)` |
 | Panel title `.gp-panel__title` | `16px` / `600` / `var(--gp-text)` |
 | Version chip `.gp-panel__version`, `.gp-badge` | `500 11px/1.6` mono / `var(--gp-text-muted)` |
-| Panel subtitle `.gp-panel__subtitle` | `12px` / `var(--gp-text-muted)` |
 | Sidebar group label `.gp-nav-group__label` | `11px` / `600` / `var(--gp-text-muted)`, sentence case, untracked |
 | Sidebar item `.gp-nav-item` | `14px/1.4` / `var(--gp-text)`; `600` while active |
 | Sidebar count `.gp-nav-item__count` | `500 11px/16px` / `var(--gp-text-muted)`, tabular |
@@ -324,22 +327,29 @@ with the `Escape` keydown GitHub's own overlay handles, then opens the panel.
 
 ### Panel shell
 
+The settings panel is a full-height rail docked to the right edge, not a modal:
+the page stays visible and interactive beside it, shifted by the rail's width
+plus a 16px gap. Below 1100 px of window width both cannot fit, so the rail
+becomes a full-viewport sheet and the page stays put (see §9).
+
 | Class | Rules |
 |---|---|
-| `.gp-panel-overlay` | `position: fixed; inset: 0; z-index: 1000000`; flex centering; `padding: 24px 16px`; `background: var(--gp-scrim)`; `backdrop-filter: blur(8px) saturate(120%)` (`-webkit-` prefixed too) so the page behind the scrim is frosted and the panel reads as a layer above it, while a manager without `backdrop-filter` support keeps the plain scrim; sets `var(--gp-font)`/`var(--gp-text)`; fades in with `gp-overlay-in`. `.is-closing` plays `gp-overlay-out` and ignores the pointer until the script removes the element; `.is-dirty` is set while the draft differs from the stored settings |
-| `.gp-panel` | Vertical flex column; `width: min(900px, 100%)`; `height: min(86vh, 720px)` (fixed, so switching pages never resizes it); `overflow: hidden`; entrance `gp-panel-in`, exit `gp-panel-out`; `var(--gp-bg-1)`; `1px var(--gp-border)`; `var(--gp-radius-lg)`; no shadow (the panel reads as a layer through the frosted scrim alone); base `14px/1.5` |
-| `.gp-panel__header` | Flex, `align-items: center`, `gap: 12px`, `padding: 14px 16px`, bottom `1px var(--gp-border)`, `var(--gp-bg-2)`. Wraps at the mobile breakpoint, where the search field takes a full row |
-| `.gp-panel__brand` | Title + subtitle column, `flex: 1 1 auto`; **structural** |
+| `.gp-settings-dock` | `position: fixed; inset: 0; z-index: 1000000`; `pointer-events: none` (the layer is transparent and click-through, so the page behind keeps working); sets `var(--gp-font)`/`var(--gp-text)`. `.is-closing` ignores the pointer until the script removes the element; `.is-dirty` is set while the draft differs from the stored settings; `.is-searching` while the header search has a query; `.is-compact` when the rail is narrower than 520 px (see below) |
+| `.gp-settings-dock__handle` | The 6 px resize grip on the rail's left edge (`right: var(--gp-rail-width)`), stretched full height, `pointer-events: auto`, `cursor: col-resize`, `touch-action: none`. Its `::after` draws a transparent 2 px line that turns `var(--gp-accent)` on hover, on keyboard focus and while dragging (`html.gp-settings-resizing` freezes the cursor and selection page-wide). Hidden in sheet mode |
+| `.gp-panel` | The rail: absolute at the top right, `width: var(--gp-rail-width, 560px)`, `height: 100vh` then `100dvh`, `pointer-events: auto`, `overflow: hidden`, `var(--gp-bg-1)`, left edge `1px var(--gp-border)`, square corners, `var(--gp-shadow)` lifting it off the page; entrance `gp-rail-in` (slide from the right), exit `gp-rail-out`; base `14px/1.5` |
+| `.gp-panel__header` | Flex, `align-items: center`, `gap: 12px`, `padding: 14px 16px`, bottom `1px var(--gp-border)`, `var(--gp-bg-2)`. Wraps when the header cannot fit, where the search field takes a full row (always so on a compact rail) |
+| `.gp-panel__brand` | Title column, `flex: 1 1 auto`; **structural** |
 | `.gp-panel__title-row` | Wrapping flex row holding title and version chip |
-| `.gp-panel__title` | `16px/600`, `var(--gp-text)` |
+| `.gp-panel__title` | `16px/600`, `var(--gp-text)`; the rail's `aria-labelledby` target |
 | `.gp-panel__version`, `.gp-badge` | Pill chip: `1px var(--gp-line)`, `999px` radius, mono `500 11px` |
-| `.gp-panel__subtitle` | `12px` muted, `margin: 4px 0 0` |
 | `.gp-panel__close` | `32×32` ghost square (`border: 1px solid transparent`), `var(--gp-radius)`, Octicons `x` glyph `16×16` |
 | `.gp-searchbar` | Header search: flex, `flex: 0 1 280px`, `height: 32px`, `padding: 0 7px 0 9px`, `gap: 6px`, `1px var(--gp-border)`, `var(--gp-radius)`, `var(--gp-bg-1)`; `:focus-within` moves the border to `var(--gp-accent)` and draws the `2px var(--gp-focus)` inset ring |
 | `.gp-searchbar__input` | Borderless, transparent, fills the field; removes WebKit's native search decorations |
 | `.gp-searchbar__kbd` | Decorative `/` chip, hidden once the input has a value (`:not(:placeholder-shown)`) |
 | `.gp-searchbar__clear` | `20×20` ghost close button, hidden until the input has a value |
-| `.gp-panel__main` | Row holding the sidebar and the body: `flex: 1 1 auto`, `min-height: 0` |
+| `.gp-panel__main` | Row holding the sidebar and the content column: `flex: 1 1 auto`, `min-height: 0` |
+| `.gp-panel__content` | The content column: vertical flex, `flex: 1 1 auto`, `min-width: 0`, `min-height: 0`; **structural** |
+| `.gp-page__head` | The fixed band above the scroll area: `flex: 0 0 auto`, `padding: 14px 16px`, bottom `1px var(--gp-line)`, `var(--gp-bg-1)`. It holds the open page's icon, title and description and never scrolls, so the page body keeps its context |
 | `.gp-panel__body` | Scroll pane: `flex: 1 1 auto`, `min-width: 0`, `overflow-y: auto`, `overscroll-behavior: contain`, `scrollbar-gutter: stable` (pages of different heights never shift the content), `padding: 20px 24px 24px` |
 | `.gp-panel__footer` | Sticky action bar: `12px 16px`, top `1px var(--gp-border)`, `var(--gp-bg-2)` |
 | `.gp-panel__footer-note` | Flex, `margin: 0 auto 0 0` (pushes actions right), `12px` muted; turns `var(--gp-text)` while the draft is dirty and reads `panel.unsaved` instead of the save hint (`aria-live="polite"`) |
@@ -354,14 +364,15 @@ darkens it to `var(--gp-border)`. The thumb therefore reads as part of the
 panel rather than as a native control.
 
 `.gp-panel [hidden] { display: none }` makes the `hidden` attribute usable on
-any panel descendant (the overlay's own rule covers the root). The overlay is
-built on every open (so labels follow the interface language) and removed
-140ms after close, once its exit animation has played. The panel is
-`role="dialog"`, `aria-modal="true"`, `aria-label` = script name, focused on
-open, and closes on `Escape`, the close button, or an overlay click; focus
-returns to the element that opened it when that element is still in the page. Footer order:
-note, Reset (`.gp-button--ghost`), Cancel (default), Save
-(`.gp-button--primary`).
+any panel descendant (the dock root's own rule covers it). The dock is built on
+every open (so labels follow the interface language) and removed 240ms after
+close, once the rail has slid out. The rail is `role="complementary"` with
+`aria-labelledby` pointing at its title — it is not a dialog: the page behind
+stays live and no focus is trapped. It is focused on open, and closes on
+`Escape` pressed inside the dock, the close button, or `Ctrl`/`Cmd`+`K` closing
+it; focus returns to the element that opened it when that element is still in
+the page. Footer order: note, Reset (`.gp-button--ghost`), Cancel (default),
+Save (`.gp-button--primary`).
 
 ### Panel sidebar and pages
 
@@ -376,7 +387,7 @@ note, Reset (`.gp-button--ghost`), Cancel (default), Save
 | `.gp-nav-item__title` | Ellipsized label |
 | `.gp-nav-item__count` | Match-count pill shown in place of the active marker while a search is active (hidden when zero, hidden in the tab strip) |
 | `.gp-panel__page` | Structural wrapper of the open page |
-| `.gp-page__head` | Page header: flex, `gap: 12px`, icon well + heading column, `margin: 0 0 18px`, `padding: 0 0 16px`, bottom `1px var(--gp-line)` |
+| `.gp-page__head` | Page header band: flex, `gap: 12px`, icon well + heading column (see the shell table; it sits outside the scrolling body) |
 | `.gp-page__icon` | `38×38` tinted well (`var(--gp-accent-soft)` / `var(--gp-accent)`), `20×20` page glyph; `34×34` at the mobile breakpoint |
 | `.gp-page__heading` | Min-width-0 column holding the title and description; **structural** |
 | `.gp-page__title` / `.gp-page__desc` | `20px/600` strong h3 / `13px` muted line (from the page's `labelKey` / `descKey`) |
@@ -1112,10 +1123,13 @@ own look and its filter behavior, and the avatar is a sibling, not a wrapper.
 | Disabled | `.gp-button[disabled]` | `opacity: 0.55`, `cursor: default` |
 | Disabled | `.gp-viewer__nav[disabled]` | `opacity: 0.5`, `cursor: default`, hover suppressed |
 | Active page | `.gp-nav-item.is-active` | Bold label, accent glyph, raised fill and left pill (bottom underline in the tab strip) |
-| Searching | `.gp-panel-overlay.is-searching` | Sidebar drops its active fill, page items show match counts, and the body shows the grouped result list |
+| Searching | `.gp-settings-dock.is-searching` | Sidebar drops its active fill, page items show match counts, and the body shows the grouped result list |
 | Search result target | `.is-spotlit` on a row, field, grid cell or card head | Tinted highlight and accent inset ring for 1.6 s after a result is chosen |
-| Dirty draft | `.gp-panel-overlay.is-dirty` | Footer note switches to "Unsaved changes" with an accent dot |
-| Closing | `.gp-panel-overlay.is-closing` | Exit animation plays, pointer ignored, element removed after 140ms |
+| Dirty draft | `.gp-settings-dock.is-dirty` | Footer note switches to "Unsaved changes" with an accent dot |
+| Closing | `.gp-settings-dock.is-closing` | The rail slides out, the page padding animates back, pointer ignored, element removed after 240ms |
+| Docked | `html.gp-settings-docked` | The page takes `padding-right: var(--gp-rail-shift)` so it sits beside the rail instead of under it; toasts that anchor right move with it |
+| Resizing | `html.gp-settings-resizing` | `col-resize` cursor and no text selection page-wide while the rail is dragged |
+| Compact rail | `.gp-settings-dock.is-compact` | The sidebar collapses to a 56 px icon column and the header search takes its own row |
 | Active thumb | `.gp-viewer__thumb.is-active` | `var(--gp-accent)` border + 1px accent ring |
 | Help open | `.gp-viewer__help:not([hidden])` | The shortcut popover is visible and the help tool reports `aria-expanded="true"`; `Escape` closes it before the viewer |
 | Broken thumb | `.gp-viewer__thumb.is-broken` | The thumbnail image is hidden and the muted `imageOff` fallback is shown |
@@ -1140,7 +1154,7 @@ own look and its filter behavior, and the avatar is a sibling, not a wrapper.
 | Palette active row | `.gp-command__row[aria-selected="true"]`, `.gp-command__row.is-active` | `var(--gp-accent-soft)` fill with an accent icon and title; the same row is mirrored to `aria-activedescendant` |
 | Palette empty | `.gp-command__empty:not([hidden])` | Centered glyph, `var(--gp-text)` title and muted hint; `[hidden]` is declared explicitly |
 | Palette closing | `.gp-command-overlay.is-closing` | The overlay fades for 120 ms with pointer events off, then the element is removed |
-| Hidden | `[hidden]` on `.gp-panel-overlay`, `.gp-viewer-overlay`, `.gp-viewer__nav`, `.gp-viewer__thumbs`, `.gp-viewer__spinner`, `.gp-viewer__status`, `.gp-viewer__help`, `.gp-viewer__counter`, `.gp-viewer__size`, or on any descendant of `.gp-panel` / `.gp-viewer` | `display: none`, declared explicitly so GitHub's own resets cannot re-show our chrome. Elements outside those scopes (e.g. `.gp-toast__message`) rely on the user-agent `[hidden]` rule |
+| Hidden | `[hidden]` on `.gp-viewer-overlay`, `.gp-viewer__nav`, `.gp-viewer__thumbs`, `.gp-viewer__spinner`, `.gp-viewer__status`, `.gp-viewer__help`, `.gp-viewer__counter`, `.gp-viewer__size`, or on any descendant of `.gp-panel` / `.gp-viewer` | `display: none`, declared explicitly so GitHub's own resets cannot re-show our chrome. Elements outside those scopes (e.g. `.gp-toast__message`) rely on the user-agent `[hidden]` rule |
 
 State classes are the only state mechanism: never add inline styles for state
 in JS (the viewer's `transform`, the toast progress duration and the hold
@@ -1157,8 +1171,9 @@ each is a per-instance value that CSS cannot know).
 | Toast entrance | `gp-toast-in` — fade + `translateX(±24px)` over `0.2s ease-out`; left placements mirror the offset |
 | Toast exit | `0.18s ease` on opacity and transform, then removal after 180ms |
 | Toast progress | `gp-toast-progress` — `scaleX(1 → 0)`, `linear`, duration set inline from the toast's own `duration`; paused on hover |
-| Panel/confirm overlay | `gp-overlay-in` fade `0.16s` (`0.14s` confirm) ease-out; panel exit `gp-overlay-out` + `gp-panel-out` `0.14s` ease-in |
-| Panel/confirm dialog | `gp-panel-in` — fade + `translateY(10px) scale(0.98)` → rest over `0.2s` (`0.18s` confirm), `cubic-bezier(0.2, 0.8, 0.2, 1)` |
+| Confirm overlay | `gp-overlay-in` fade `0.14s` ease-out |
+| Confirm dialog | `gp-panel-in` — fade + `translateY(10px) scale(0.98)` → rest over `0.18s`, `cubic-bezier(0.2, 0.8, 0.2, 1)` |
+| Settings rail | `gp-rail-in` — fade + `translateX(24px)` → rest over `240ms` `cubic-bezier(0.2, 0.8, 0.2, 1)`; exit `gp-rail-out` slides fully right over `240ms ease-in`. The page's `padding-right` transition matches that length, so the rail and the page move as one |
 | Page content | `gp-rise` — the page head and each direct child of the page (cards, hero) fade in with `translateY(6px)` over `0.24s`, staggered `0 / 40 / 80 / 120ms` |
 | Sidebar | Active pill `scaleY` `0.18s`; glyph color `0.12s`; item background and edge `0.12s` |
 | Search | Field border `0.12s`; result and clear-button hover use the same short ease |
@@ -1166,7 +1181,7 @@ each is a per-instance value that CSS cannot know).
 | Footer dirty dot | `transform: scale` `0.18s`; the dot always reserves its 8px box and 8px margin, so revealing it never reflows the note |
 | Switch knob | `0.2s` spring (`cubic-bezier(0.2, 0.8, 0.2, 1)`) on transform; a pressed knob stretches to `20px` with `scaleX(1.25)` from a fixed 16px box, never a width change |
 | Usage meter | `.gp-meter__fill` spans the track at `width: 100%` and takes `scaleX(var(--gp-meter-ratio))` (a 0…1 ratio set inline by JS) over `0.18s ease`, so the fill animates on the compositor |
-| Controls | Border/fill changes on select, input, textarea, button, panel close, source tiles and the page download button take `0.12s` |
+| Controls | Border/fill changes on select, input, textarea, button, panel close, source tiles and the page download button take `0.12s`; the resize handle's line takes `0.15s` |
 | Viewer spinner | `gp-viewer-spin` — one rotation per `0.8s`, linear, infinite |
 | Hold ring | `gp-hold-fill` — `stroke-dashoffset: 100 → 0`, linear, duration from the inline `--gp-hold-duration` (the hold time minus the appearance delay) |
 | Command palette | `gp-command-fade` on the scrim (`0.16s ease-out`) and `gp-command-in` on the card — fade + `translateY(-10px) scale(0.985)` → rest from a `50% 0` origin, `0.2s cubic-bezier(0.16, 1, 0.3, 1)`; closing fades the scrim and lifts the card `-6px` to `scale(0.99)` over `0.14s ease-in` before removal |
@@ -1197,12 +1212,20 @@ each is a per-instance value that CSS cannot know).
 
 ## 9. Responsive behaviour
 
-The panel and viewer share one breakpoint, `@media (max-width: 640px)`:
+The settings rail has its own breakpoint first: below 1100 px of window width
+the narrowest rail (360 px) plus the 16px gap plus the 720px page minimum no
+longer fit, so `@media (max-width: 1099px)` turns the dock into a sheet.
 
 | Selector | Change |
 |---|---|
-| `.gp-panel-overlay` | `padding: 0; align-items: stretch` — the panel fills the viewport |
-| `.gp-panel` | `width: 100%; height: 100%; border-radius: 0; border-left: 0; border-right: 0` — edge-to-edge sheet |
+| `.gp-settings-dock__handle` | Hidden — there is no rail edge to drag |
+| `html.gp-settings-docked body` | `padding-right: 0` — the page does not shift |
+| `.gp-panel` | `width: 100%` — the sheet covers the viewport |
+
+The sheet and viewer then share one breakpoint, `@media (max-width: 640px)`:
+
+| Selector | Change |
+|---|---|
 | `.gp-panel__header` | `flex-wrap: wrap` — brand and close share the first row |
 | `.gp-searchbar` | `order: 3; flex: 1 0 100%` — the search field takes its own full-width row |
 | `.gp-panel__main` | `flex-direction: column` — the sidebar sits above the body |
@@ -1212,7 +1235,6 @@ The panel and viewer share one breakpoint, `@media (max-width: 640px)`:
 | `.gp-nav-item.is-active` | Drops the raised fill and inset edge; the strip keeps only the underline marker |
 | `.gp-page__icon` / `svg` | `34×34` well, `18×18` glyph |
 | `.gp-panel__body` | `padding: 16px 14px 20px` |
-| `.gp-panel__subtitle` | Hidden |
 | `.gp-panel__footer` / `-note` | Wraps; the note takes its own full-width line |
 | `.gp-viewer__bar` | `gap: 6px`, `padding: 6px 8px` |
 | `.gp-viewer__title`, `.gp-viewer__size` | Hidden — the counter and the tools keep the bar compact |
@@ -1233,13 +1255,15 @@ rather than a dialog:
 
 Everything else is fluid by construction and must stay that way:
 
-- The panel is `min(900px, 100%)` wide and `min(86vh, 720px)` tall, so it
-  shrinks before the breakpoint and only changes shape at it.
+- The rail's width is a CSS variable (`--gp-rail-width`, 360…760 px), so it
+  never needs a media query of its own; only the sheet switch at 1099 px does,
+  and the compact nav below 520 px is the `is-compact` class, not a query.
 - The sources grid reflows on its own (`repeat(auto-fit, minmax(180px, 1fr))`);
   no media query is needed for new tiles. A grid whose tiles carry long labels
   takes `.gp-grid--stack` and keeps one full-width tile per row instead.
 - Toasts are `min(340px, calc(100% - 32px))` wide and pinned 16px from the
-  corner.
+  corner; while the settings rail is docked, the right-anchored placements
+  shift by `var(--gp-rail-shift)` so feedback lands over the visible page.
 - The context menu sizes between `min(208px, calc(100% - 16px))` and
   `min(320px, calc(100% - 16px))`, and its position is clamped 8px from every
   viewport edge, so it never needs a media query of its own.
@@ -1261,8 +1285,10 @@ Everything else is fluid by construction and must stay that way:
   outline without replacing it. The palette's input is the one deliberate
   exception: its row is a single flat band like GitHub's own palette field, so
   the input draws no outline and the caret marks focus.
-- **Roles.** The panel is `role="dialog"` + `aria-modal="true"`; the search
-  field wrapper is `role="search"`; the viewer is `role="dialog"` +
+- **Roles.** The settings rail is `role="complementary"` named by
+  `aria-labelledby`, since the page beside it stays usable; its resize handle is
+  a vertical `role="separator"` with `aria-valuemin`/`aria-valuemax`/`aria-valuenow`;
+  the search field wrapper is `role="search"`; the viewer is `role="dialog"` +
   `aria-modal="true"` and the element focused on open (`tabindex="-1"`); its
   shortcut popover is a nested `role="dialog"`, and the image counter is
   `aria-live="polite"`; the confirm dialog is `role="alertdialog"` +
@@ -1276,7 +1302,8 @@ Everything else is fluid by construction and must stay that way:
   pointing at the active row's id, and a visually hidden `aria-live="polite"`
   announcer for the result count.
 - **Names.** Icon-only controls carry both `title` and `aria-label`
-  (`.gp-panel__close` = `common.close`, viewer tools/nav/open/download, the
+  (the resize handle = `panel.resize`, `.gp-panel__close` = `common.close`,
+  viewer tools/nav/open/download, the
   entry button = `settings.open`, the page download button = `viewer.download`,
   the file download button = `files.downloadFile` with the filename
   interpolated, the toast close = `×`). The zoom pill is named by
@@ -1293,12 +1320,15 @@ Everything else is fluid by construction and must stay that way:
   `display: none`, so it stays focusable and its `aria-label` (or the wrapping
   row's text) names it; rows that already show the text pass it as the
   `aria-label`.
-- **Keyboard.** Panel: `Escape` closes it (`Escape` in a non-empty search
-  field clears the query first); `/` or `Ctrl`/`Cmd`+`K` focuses the search
-  field; `ArrowUp`/`ArrowDown` (`ArrowLeft`/`ArrowRight` in the tab strip)
-  switch pages from the sidebar; in search, `ArrowDown` from the field or
-  `ArrowUp`/`ArrowDown` inside the results moves through matches and `Enter`
-  opens the first one. The viewer owns `Escape` while open. Viewer: `←`/`→`
+- **Keyboard.** Panel, all bindings while focus is inside the dock (the page
+  keeps its own `/`, `Ctrl`/`Cmd`+`K` and `Escape`): `Escape` clears a non-empty
+  search first and then closes the rail; `/` or `Ctrl`/`Cmd`+`K` focuses the
+  search field; `ArrowUp`/`ArrowDown` (`ArrowLeft`/`ArrowRight` in the tab
+  strip) switch pages from the sidebar; in search, `ArrowDown` from the field
+  or `ArrowUp`/`ArrowDown` inside the results moves through matches and `Enter`
+  opens the first one. The resize handle takes `ArrowLeft`/`ArrowRight`
+  (±16 px, ±48 with `Shift`), `Home` (minimum) and `End` (maximum). The viewer
+  owns `Escape` while open. Viewer: `←`/`→`
   navigate, `Home`/`End` jump, `+`/`=`/`-` zoom, `0` resets, `r` rotates,
   `?` or `h` opens the shortcut popover (`Escape` closes it first), `Tab` and
   `Shift`+`Tab` cycle through the visible controls without leaving the viewer,
@@ -1316,7 +1346,9 @@ Everything else is fluid by construction and must stay that way:
 - **Scroll lock.** While a modal is open the page behind is pinned
   (`html.gp-modal-open` with `overflow: clip`, which stops the scroll without
   making the root a scroll container), so pointer and keyboard focus cannot
-  drift under the overlay; the lock is counted and released on close.
+  drift under the overlay; the lock is counted and released on close. The
+  settings rail is not modal: it never locks the page, and its own key
+  bindings act only while focus is inside the dock.
 - **Contrast.** Body text uses `var(--gp-text)` on `var(--gp-bg-1)` surfaces
   and `var(--gp-text)` for labels; reserve `var(--gp-text-muted)` for
   hints, descriptions and counters, never for the only copy of essential

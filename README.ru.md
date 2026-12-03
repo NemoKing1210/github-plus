@@ -1,11 +1,15 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · **Русский** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
+**Сайт:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — скриншоты, документация и список изменений на всех десяти языках.
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 Юзерскрипт, который улучшает GitHub: полная панель настроек, командная палитра
 по `Ctrl/⌘+K`, галерея изображений для отрендеренного markdown, цветные иконки
@@ -17,18 +21,18 @@ Conventional
 Commits, перевод текста прямо на странице, раздел похожих репозиториев в боковой
 панели и аватары авторов в списках задач и пул-реквестов.
 
-> **Статус:** ранняя стадия (`0.34.1`). Панель настроек с мгновенным поиском
+> **Статус:** ранняя стадия (`0.36.0`). Панель настроек с мгновенным поиском
 > (Общие · Галерея · Файлы · Задачи · Коммиты · Перевод · Палитра · Обзор · Резервная копия ·
-> О программе),
-> командная палитра по `Ctrl/⌘+K`, галерея изображений markdown, цветные иконки
+> О программе), командная палитра по `Ctrl/⌘+K`, галерея изображений markdown, цветные иконки
 > файлов, раскраска возраста в стиле blame, раскрывающиеся папки, размеры файлов
-> и кнопки скачивания,
-> контекстное меню файлов и папок, быстрый просмотр файлов, бейджи коммитов и
-> перевод на
-> странице и аватары авторов в списках задач и пул-реквестов. В планах — другие улучшения GitHub.
+> и кнопки скачивания, контекстное меню файлов и папок, быстрый просмотр файлов,
+> бейджи коммитов и перевод на странице и аватары авторов в списках задач и
+> пул-реквестов. В планах — другие улучшения GitHub.
 
 > `@updateURL` / `@downloadURL` скрипта указывают на ветку `main` в GitHub —
 > ссылка для установки ниже всегда ведёт на самую свежую сборку.
+
+<!-- /gp:readme -->
 
 ## Скриншоты
 
@@ -92,6 +96,8 @@ raw-файл в GitHub, поэтому поддерживаемые менедж
 
 ## Возможности
 
+У каждой возможности ниже есть собственный переключатель в панели настроек: включайте нужное, остальное оставьте как есть.
+
 ### Галерея изображений для markdown
 
 Каждый контейнер отрендеренного markdown на GitHub — это один набор галереи:
@@ -145,7 +151,7 @@ GitHub рисует каждый файл и папку одним и тем ж�
 
 Иконки — курируемое подмножество
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
-(MIT); атрибуция в [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+(MIT); атрибуция в [third-party license notes](THIRD_PARTY_LICENSES).
 
 ### Возраст файлов
 
@@ -439,9 +445,12 @@ pull request, комментарий, сообщения коммитов, за�
 
 Откройте её строкой **Настройки GitHub Plus** в меню аватара (сразу под
 собственным пунктом **Settings** GitHub), командой настроек в палитре или
-командой меню в менеджере юзерскриптов. Изменения черновые: ничего не сохраняется, пока
-вы не нажмёте «Сохранить»; «Отмена», клик по подложке и `Escape` отбрасывают
-черновик; «Сбросить по умолчанию» сначала просит подтверждение.
+командой меню в менеджере юзерскриптов. Панель открывается как рейка, пристыкованная справа, поэтому страница остаётся
+видимой и доступной рядом; перетащите её левый край (или используйте стрелки на
+нём), чтобы изменить ширину, а при ширине окна меньше 1100 px она занимает весь
+экран. Изменения черновые: ничего не сохраняется, пока вы не нажмёте
+«Сохранить»; «Отмена», кнопка закрытия и `Escape` отбрасывают черновик;
+«Сбросить по умолчанию» сначала просит подтверждение.
 
 ## Настройки
 
@@ -575,6 +584,6 @@ npm test                   # Node test runner (unit tests)
 [MIT](LICENSE).
 
 Встроенные иконки файлов взяты из Material Icon Theme (MIT); см.
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+[third-party license notes](THIRD_PARTY_LICENSES).
 
 Независимый проект, не связанный с GitHub, Inc.

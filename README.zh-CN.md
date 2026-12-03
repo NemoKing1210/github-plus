@@ -1,24 +1,30 @@
+<!-- gp:readme -->
 # GitHub Plus
 
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · **中文（简体）** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
+**网站：** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 十种语言的截图、文档和更新日志。
+
 [![CI](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/github-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-github--plus-0d1117?style=for-the-badge)](https://nemoking1210.github.io/github-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-1f6feb?style=for-the-badge&labelColor=0d1117)](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.1-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.36.0-green?style=for-the-badge)](https://github.com/NemoKing1210/github-plus/blob/main/CHANGELOG.md)
 
 一个改进 GitHub 的用户脚本：完整的设置面板、`Ctrl/⌘+K` 命令面板、渲染后 Markdown
 的图片画廊、GitHub 列出文件时显示的彩色文件图标、这些文件的 blame 风格年龄着色、
 可展开的文件夹、文件大小与一键下载，用于文件和文件夹操作的上下文菜单、任意文件的快速预览、Conventional
 Commits 提交徽章、页面内容的翻译，以及议题和拉取请求列表中的作者头像。
 
-> **状态：** 早期（`0.34.1`）。带即时搜索的设置面板（通用 · 画廊 · 文件 · 议题 · 提交 ·
+> **状态：** 早期（`0.36.0`）。带即时搜索的设置面板（通用 · 画廊 · 文件 · 议题 · 提交 ·
 > 翻译 · 面板 · 发现 · 备份 · 关于）、`Ctrl/⌘+K` 命令面板、Markdown 图片画廊、彩色文件
 > 图标、blame 风格的年龄着色、可展开的文件夹、带下载按钮的文件大小、文件和文件夹上下文
 > 菜单、快速文件预览、提交徽章、页面翻译，以及议题和拉取请求列表中的作者头像。计划加入更多 GitHub 改进。
 
 > 脚本的 `@updateURL` / `@downloadURL` 指向 GitHub 的 `main` 分支——下面的安装
 > 链接始终指向最新构建。
+
+<!-- /gp:readme -->
 
 ## 截图
 
@@ -80,6 +86,8 @@ https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user
 
 ## 功能
 
+下面的每项功能在设置面板中都有独立开关：按需开启，其余保持不变。
+
 ### Markdown 图片画廊
 
 GitHub 上每个渲染后的 Markdown 容器都是一个画廊集合：
@@ -121,7 +129,7 @@ GitHub 用同一个灰色字形绘制所有文件和文件夹，所以 `.ts` 和
   该功能即可恢复 GitHub 原样。
 
 图标是 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)
-（MIT）的精简子集；署名见 [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES)。
+（MIT）的精简子集；署名见 [third-party license notes](THIRD_PARTY_LICENSES)。
 
 ### 文件年龄
 
@@ -332,8 +340,9 @@ Conventional Commits 风格的提交标题会把 `type(scope):` 前缀显示为�
 ### 设置面板
 
 可从头像菜单中的 **GitHub Plus 设置** 一行（就在 GitHub 自己的 **Settings**
-下方）、命令面板的设置命令，或用户脚本管理器的菜单命令打开。修改以草稿形式存在：
-按下**保存**前不会写入任何内容；**取消**、点击遮罩和 `Escape` 会丢弃草稿；
+下方）、命令面板的设置命令，或用户脚本管理器的菜单命令打开。面板以停靠在右侧的侧栏打开，页面在旁边保持可见可用；拖动它的左边缘（或在其上
+使用方向键）可调整宽度，窗口宽度小于 1100 px 时会占满整个视图。修改以草稿形式
+存在：按下**保存**前不会写入任何内容；**取消**、关闭按钮和 `Escape` 会丢弃草稿；
 **恢复默认设置**会先请求确认。
 
 ## 设置
@@ -464,6 +473,6 @@ npm test                   # Node test runner (unit tests)
 [MIT](LICENSE)。
 
 内置文件图标来自 Material Icon Theme（MIT）；见
-[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES)。
+[third-party license notes](THIRD_PARTY_LICENSES)。
 
 独立项目，与 GitHub, Inc. 无关联。
