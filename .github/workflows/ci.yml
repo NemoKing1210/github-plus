@@ -35,6 +35,12 @@ jobs:
       - name: Build and verify artifacts
         run: npm run ci
 
+      - name: Test and build the site
+        run: |
+          npm --prefix site ci
+          npm --prefix site test
+          npm --prefix site run build
+
       - name: Upload built userscript
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

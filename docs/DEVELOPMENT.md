@@ -28,6 +28,10 @@ source is vanilla-JS ESM under `src/`; the two `github-plus.user.js` /
 | `npm run icons:build` | Regenerates `src/features/fileIcons/iconSet.generated.js` from the `material-icon-theme` dev dependency. Commit the result. |
 | `npm test` | Node test runner: `test/match.test.js` (icon matching), `test/age.test.js` (commit-age buckets), `test/fileMeta.test.js` (size formatting), `test/fileTarget.test.js` (raw-address rewrite, file-target parsing), `test/fileMenu.test.js` (copyable-content check), `test/filePreview.test.js` (preview kinds, relative-link rewriting), `test/filePreviewMarkdown.test.js` (markdown sanitizing), `test/filePreviewShell.test.js` (preview modal layering and keys) and `test/download.test.js` (download filenames); the similar-repositories feature adds `test/similarRepos.test.js` (scoring and normalization), `test/similarReposProviders.test.js` (provider response mapping), `test/similarReposSurfaces.test.js` (sidebar resolution and panel states) and `test/similarReposLifecycle.test.js` (observer, cache and navigation). |
 | `npm run preview` | `vite preview`: serves the built output locally. |
+| `npm --prefix site ci` | Installs the website's own dependencies (`@11ty/eleventy`, `markdown-it`) from `site/package-lock.json`. |
+| `npm --prefix site run dev` | Copies the screenshots, then serves the site at `http://localhost:8080/` (the dev server runs with the path prefix `/`). |
+| `npm --prefix site test` | Builds `site/_site`, then runs the site's Node test suites: generated pages per locale, docs heading ids, changelog anchors, locale parity and the root redirect. |
+| `npm --prefix site run build` | Copies `docs/screenshots/` into the site, runs Eleventy, and writes the static site to `site/_site`. |
 
 `dist/` is git-ignored, but the two root userscript files are not, so a build
 that changes them is committed together with the source change. Never hand-edit
@@ -556,6 +560,50 @@ otherwise via `localStorage`. Delete that key for a cold start:
   [../CONTRIBUTING.md](../CONTRIBUTING.md). The localized `@name` /
   `@description` metadata lives in `vite.config.js`.
 
+## The website
+
+`site/` is a separate Eleventy build that publishes the project site at
+[nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/): a landing page,
+the documentation and a changelog page in each of the ten interface languages.
+It has its own `package.json` and `package-lock.json`; the root install does
+not install it.
+
+| Piece | Source |
+|---|---|
+| Landing, docs and changelog copy | `site/src/locales/<locale>.json` (site-only strings, one file per locale) |
+| Docs pages | `README.md` / `README.<locale>.md`, parsed by `site/lib/docs.js` |
+| Changelog page | `CHANGELOG.md`, parsed by `site/lib/changelog.js` |
+| Screenshots | `docs/screenshots/`, copied by `site/scripts/copy-assets.mjs` |
+| Design tokens and styles | `site/src/assets/tokens.css` (Primer palette, light and dark), `styles.css` |
+
+The docs build enforces the README heading contract: every localized README
+must carry the same headings in the same order, each mapped to a canonical id
+by `site/lib/sections.js`. Adding, removing or renaming a heading means
+updating `README_SECTIONS` and all ten READMEs together, or the site build
+fails. The locale JSON files are validated for key parity the same way.
+
+To work on the site:
+
+```bash
+npm --prefix site ci
+npm --prefix site run dev     # http://localhost:8080/
+npm --prefix site test        # build + tests
+npm --prefix site run build   # site/_site
+```
+
+Deployment runs through `.github/workflows/pages.yml` on every push to `main`
+that touches the site, the READMEs, the changelog or the screenshots. The
+workflow builds `site/_site` and publishes it with the GitHub Pages actions;
+the repository's **Pages → Build and deployment → Source** setting must be
+**GitHub Actions** (set it once under Settings → Pages; a workflow cannot
+change this setting). The site's base path is `/github-plus/`, so the landing
+page of each language lives at `/<locale>/` under that prefix.
+
+A user-visible site change is a user-visible project change: bump the version,
+record it in `CHANGELOG.md`, and keep the version chip and the README version
+badges in sync with `package.json`. The site reads the version from
+`package.json`, so no second copy needs editing.
+
 ## Releasing
 
 1. Bump `version` in `package.json`.
@@ -567,3 +615,6 @@ otherwise via `localStorage`. Delete that key for a cold start:
    `github-plus.meta.js` with the new version.
 6. Run `npm run ci` — build plus `verify:artifacts`; it must pass before the
    commit is pushed.
+7. Run `npm --prefix site test` — it rebuilds the site and checks every
+   localized page, so a README heading edit that broke the docs pipeline
+   fails here instead of on the deploy.

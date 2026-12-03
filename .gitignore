@@ -8,3 +8,8 @@ docs/specs/
 docs/superpowers/
 anti-slop/
 .superpowers/
+site/node_modules/
+site/_site/
+site/.cache/
+site/src/assets/screenshots/
+site/.hallmark-lint/
