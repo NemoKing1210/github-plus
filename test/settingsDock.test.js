@@ -53,7 +53,8 @@ function cssVar(name) {
 }
 
 test('opening docks the rail and shifts the page', () => {
-  openAt(1400);
+  // 1800 px leaves 1064 px for the rail, so the default 720 opens unclamped.
+  openAt(1800);
   const root = document.getElementById('gp-settings-panel');
   assert.ok(root.classList.contains('gp-settings-dock'));
   assert.equal(root.querySelector('.gp-page__head').hidden, false, 'the page head is visible');
@@ -63,8 +64,8 @@ test('opening docks the rail and shifts the page', () => {
   assert.equal(root.querySelector('.gp-settings-dock__handle').getAttribute('role'), 'separator');
   assert.equal(document.documentElement.classList.contains('gp-settings-docked'), true);
   assert.equal(document.documentElement.classList.contains('gp-modal-open'), false);
-  assert.equal(cssVar('--gp-rail-width'), '560px');
-  assert.equal(cssVar('--gp-rail-shift'), '576px');
+  assert.equal(cssVar('--gp-rail-width'), '720px');
+  assert.equal(cssVar('--gp-rail-shift'), '736px');
   assert.ok(document.querySelector('.gp-panel__content .gp-page__head'), 'page head host exists');
   assert.equal(root.querySelector('.gp-panel__body .gp-page__head'), null, 'page head is out of the scrolled body');
   assert.equal(document.querySelector('.gp-page__title').textContent, 'General');
@@ -72,11 +73,11 @@ test('opening docks the rail and shifts the page', () => {
 
 test('the remembered width is used', () => {
   togglePanel(false);
-  disk.set(PREF_RAIL_KEY, '700');
-  // 1600 px leaves 864 px for the rail, so the 760 px cap binds before the page clamp.
-  openAt(1600);
-  assert.equal(cssVar('--gp-rail-width'), '700px');
-  assert.equal(cssVar('--gp-rail-shift'), '716px');
+  disk.set(PREF_RAIL_KEY, '850');
+  // 1900 px leaves 1164 px for the rail, so the 960 px cap binds before the page clamp.
+  openAt(1900);
+  assert.equal(cssVar('--gp-rail-width'), '850px');
+  assert.equal(cssVar('--gp-rail-shift'), '866px');
 });
 
 test('a clamped width is never written back', () => {

@@ -15,9 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page shifts aside and stays usable while settings are open; there is no
   scrim and no scroll lock. The open page's icon, title and description sit in
   a fixed band above the scrolling body.
-- The rail is drag-resizable (mouse and keyboard) and remembers its width
-  across reloads. Below 1100 px of window width it takes the full viewport
-  instead and the page does not shift.
+- The rail is drag-resizable (mouse and keyboard) between 360 and 960 px,
+  opens at 720 px and remembers its width across reloads. Below 1100 px of
+  window width it takes the full viewport instead and the page does not shift.
 - Settings key bindings (`/`, `Ctrl`/`Cmd`+`K`, `Escape`) act only while focus
   is inside the rail, so GitHub's own shortcuts keep working on the page beside
   it. Toasts raised while the rail is open appear over the visible page.

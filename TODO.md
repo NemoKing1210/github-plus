@@ -134,7 +134,8 @@ than the last two releases; `CHANGELOG.md` is the authoritative history.
   click-through layer holding the rail (`role="complementary"`) and a
   drag/keyboard resize handle; `html.gp-settings-docked` shifts the page by
   `--gp-rail-shift` (= rail width + 16 px) so it stays visible and usable, with
-  no scrim, no `aria-modal` and no page scroll lock. Width 360–760 px, clamped
+  no scrim, no `aria-modal` and no page scroll lock. Width 360–960 px (opening
+  at 720), clamped
   to `viewport - 736`, persisted under `gp_panel_rail_v1` through the new
   `core/prefs.js` (never in `gp_settings_v1` or a backup); below 1100 px of
   viewport the rail is a full-width sheet with no page shift, and below 520 px

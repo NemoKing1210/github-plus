@@ -336,7 +336,7 @@ becomes a full-viewport sheet and the page stays put (see §9).
 |---|---|
 | `.gp-settings-dock` | `position: fixed; inset: 0; z-index: 1000000`; `pointer-events: none` (the layer is transparent and click-through, so the page behind keeps working); sets `var(--gp-font)`/`var(--gp-text)`. `.is-closing` ignores the pointer until the script removes the element; `.is-dirty` is set while the draft differs from the stored settings; `.is-searching` while the header search has a query; `.is-compact` when the rail is narrower than 520 px (see below) |
 | `.gp-settings-dock__handle` | The 6 px resize grip on the rail's left edge (`right: var(--gp-rail-width)`), stretched full height, `pointer-events: auto`, `cursor: col-resize`, `touch-action: none`. Its `::after` draws a transparent 2 px line that turns `var(--gp-accent)` on hover, on keyboard focus and while dragging (`html.gp-settings-resizing` freezes the cursor and selection page-wide). Hidden in sheet mode |
-| `.gp-panel` | The rail: absolute at the top right, `width: var(--gp-rail-width, 560px)`, `height: 100vh` then `100dvh`, `pointer-events: auto`, `overflow: hidden`, `var(--gp-bg-1)`, left edge `1px var(--gp-border)`, square corners, `var(--gp-shadow)` lifting it off the page; entrance `gp-rail-in` (slide from the right), exit `gp-rail-out`; base `14px/1.5` |
+| `.gp-panel` | The rail: absolute at the top right, `width: var(--gp-rail-width, 720px)`, `height: 100vh` then `100dvh`, `pointer-events: auto`, `overflow: hidden`, `var(--gp-bg-1)`, left edge `1px var(--gp-border)`, square corners, `var(--gp-shadow)` lifting it off the page; entrance `gp-rail-in` (slide from the right), exit `gp-rail-out`; base `14px/1.5` |
 | `.gp-panel__header` | Flex, `align-items: center`, `gap: 12px`, `padding: 14px 16px`, bottom `1px var(--gp-border)`, `var(--gp-bg-2)`. Wraps when the header cannot fit, where the search field takes a full row (always so on a compact rail) |
 | `.gp-panel__brand` | Title column, `flex: 1 1 auto`; **structural** |
 | `.gp-panel__title-row` | Wrapping flex row holding title and version chip |
@@ -1255,7 +1255,8 @@ rather than a dialog:
 
 Everything else is fluid by construction and must stay that way:
 
-- The rail's width is a CSS variable (`--gp-rail-width`, 360…760 px), so it
+- The rail's width is a CSS variable (`--gp-rail-width`, 360…960 px, opening
+  at 720), so it
   never needs a media query of its own; only the sheet switch at 1099 px does,
   and the compact nav below 520 px is the `is-compact` class, not a query.
 - The sources grid reflows on its own (`repeat(auto-fit, minmax(180px, 1fr))`);

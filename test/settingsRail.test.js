@@ -6,16 +6,17 @@ import {
 } from '../src/features/settings/rail.js';
 
 test('clampRailWidth keeps the wanted width inside its bounds', () => {
-  assert.equal(clampRailWidth(200, 1400), RAIL_MIN);
-  // 1400 - 720 - 16 = 664 is the room the page leaves at this viewport.
-  assert.equal(clampRailWidth(760, 1400), 664);
+  assert.equal(clampRailWidth(200, 1800), RAIL_MIN);
+  // 1800 - 720 - 16 = 1064 leaves the full range; 1400 - 736 = 664 caps it.
+  assert.equal(clampRailWidth(900, 1800), 900);
+  assert.equal(clampRailWidth(900, 1400), 664);
   assert.equal(clampRailWidth(500, 1400), 500);
   assert.equal(clampRailWidth(RAIL_MAX, 2400), RAIL_MAX);
 });
 
 test('clampRailWidth falls back to the default for junk', () => {
   for (const junk of [null, undefined, '', 'abc', {}, [], NaN, Infinity]) {
-    assert.equal(clampRailWidth(junk, 1400), RAIL_DEFAULT, String(junk));
+    assert.equal(clampRailWidth(junk, 1800), RAIL_DEFAULT, String(junk));
   }
 });
 
@@ -31,6 +32,8 @@ test('railMode switches to the sheet exactly below the full-width breakpoint', (
 
 test('railWidth is the viewport in sheet mode, the clamp in dock mode', () => {
   assert.equal(railWidth(500, 2400), 500);
+  // The shipped default opens at its full width when the window has room.
+  assert.equal(railWidth(RAIL_DEFAULT, 2400), RAIL_DEFAULT);
   // 1200 - 720 - 16 = 464 is the room the page leaves at this viewport.
   assert.equal(railWidth(500, 1200), 464);
   assert.equal(railWidth(500, 900), 900);

@@ -8,9 +8,9 @@
 /** Narrowest rail the handle drags to. */
 export const RAIL_MIN = 360;
 /** Width the rail opens with until a drag remembers another one. */
-export const RAIL_DEFAULT = 560;
-/** Widest rail the handle drags to. */
-export const RAIL_MAX = 760;
+export const RAIL_DEFAULT = 720;
+/** Widest rail the handle drags to; the page room can still clamp it lower. */
+export const RAIL_MAX = 960;
 /** Free strip kept between the page content and the rail's left edge. */
 export const RAIL_GAP = 16;
 /** Room the page must keep before the rail pins the sheet layout. */

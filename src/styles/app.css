@@ -115,7 +115,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  right: var(--gp-rail-width, 560px);
+  right: var(--gp-rail-width, 720px);
   width: 6px;
   margin-right: -3px;
   pointer-events: auto;
@@ -181,7 +181,7 @@ html.gp-modal-open body {
   right: 0;
   display: flex;
   flex-direction: column;
-  width: var(--gp-rail-width, 560px);
+  width: var(--gp-rail-width, 720px);
   height: 100vh;
   height: 100dvh;
   pointer-events: auto;

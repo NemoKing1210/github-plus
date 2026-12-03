@@ -842,11 +842,11 @@ without a reload. Nothing else in the feature layer touches the logger.
   from outside the panel (backup import): it persists, notifies and repaints.
   `installPanelKeys()` ignores `Escape` while the viewer, the confirm dialog or
   the file preview is open (all sit above the rail).
-- `rail.js`: pure dock geometry, no DOM — `RAIL_MIN` 360, `RAIL_DEFAULT` 560,
-  `RAIL_MAX` 760, `RAIL_GAP` 16, `RAIL_PAGE_MIN` 720, `RAIL_FULL_WIDTH` 1100,
+- `rail.js`: pure dock geometry, no DOM — `RAIL_MIN` 360, `RAIL_DEFAULT` 720,
+  `RAIL_MAX` 960, `RAIL_GAP` 16, `RAIL_PAGE_MIN` 720, `RAIL_FULL_WIDTH` 1100,
   `RAIL_COMPACT` 520; `railMode(viewport)` (`'dock'` at or above
   `RAIL_FULL_WIDTH`, else `'sheet'`), `clampRailWidth(wanted, viewport)` (junk
-  falls back to the default, then the range is `360…min(760, viewport - 736)`),
+  falls back to the default, then the range is `360…min(960, viewport - 736)`),
   `railWidth(wanted, viewport)` (the viewport in sheet mode, else the clamp),
   `railShift(width, viewport)` (width + gap, `0` in sheet mode) and
   `railCompact(width)` (`< 520`). Unit-tested by `test/settingsRail.test.js`.
