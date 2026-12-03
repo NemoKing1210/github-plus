@@ -11,7 +11,7 @@ import {
 export { formatShortcut, isValidShortcut, normalizeShortcutValue, shortcutFromEvent };
 
 const OVERLAY_SELECTOR = [
-  '.gp-panel-overlay',
+  '.gp-settings-dock',
   '.gp-confirm-overlay',
   '.gp-viewer-overlay',
   '.gp-preview-overlay',

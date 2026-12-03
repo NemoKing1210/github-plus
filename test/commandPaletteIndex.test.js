@@ -94,7 +94,7 @@ test('a cold open starts at the page repository with its pages and files', async
 test('the palette never opens over another GitHub Plus overlay', () => {
   shell.closeCommandPalette();
   const panel = document.createElement('div');
-  panel.className = 'gp-panel-overlay';
+  panel.className = 'gp-settings-dock';
   document.body.appendChild(panel);
   palette.openPalette();
   assert.equal(shell.isCommandPaletteOpen(), false);

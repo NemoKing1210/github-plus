@@ -95,8 +95,8 @@
   display: block;
 }
 
-/* == Panel overlay ========================================================== */
-.gp-panel-overlay {
+/* == Settings dock ========================================================== */
+.gp-settings-dock {
   position: fixed;
   inset: 0;
   z-index: 1000000;
@@ -112,10 +112,10 @@
   color: var(--gp-text);
   animation: gp-overlay-in 0.16s ease-out;
 }
-.gp-panel-overlay[hidden] {
+.gp-settings-dock[hidden] {
   display: none;
 }
-.gp-panel-overlay.is-closing {
+.gp-settings-dock.is-closing {
   pointer-events: none;
   animation: gp-overlay-out 0.14s ease-in forwards;
 }
@@ -152,7 +152,7 @@ html.gp-modal-open body {
   outline: none;
   animation: gp-panel-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.gp-panel-overlay.is-closing .gp-panel {
+.gp-settings-dock.is-closing .gp-panel {
   animation: gp-panel-out 0.14s ease-in forwards;
 }
 .gp-panel__header {
@@ -381,10 +381,10 @@ html.gp-modal-open body {
   transform: scale(0);
   transition: transform 0.18s ease;
 }
-.gp-panel-overlay.is-dirty .gp-panel__dirty-dot {
+.gp-settings-dock.is-dirty .gp-panel__dirty-dot {
   transform: scale(1);
 }
-.gp-panel-overlay.is-dirty .gp-panel__footer-note {
+.gp-settings-dock.is-dirty .gp-panel__footer-note {
   color: var(--gp-text);
 }
 
@@ -1835,7 +1835,7 @@ html.gp-modal-open body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gp-panel-overlay,
+  .gp-settings-dock,
   .gp-panel,
   .gp-confirm-overlay,
   .gp-confirm,
@@ -1870,7 +1870,7 @@ html.gp-modal-open body {
 }
 
 @media (max-width: 640px) {
-  .gp-panel-overlay {
+  .gp-settings-dock {
     padding: 0;
     align-items: stretch;
   }

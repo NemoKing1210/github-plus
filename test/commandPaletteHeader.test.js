@@ -47,7 +47,7 @@ test('the palette button carries the shortcut and follows the setting', () => {
 
 test('the header button respects another open overlay', () => {
   const overlay = document.createElement('div');
-  overlay.className = 'gp-panel-overlay';
+  overlay.className = 'gp-settings-dock';
   document.body.appendChild(overlay);
   headerActionNode('palette').click();
   assert.equal(isCommandPaletteOpen(), false);

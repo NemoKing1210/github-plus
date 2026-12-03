@@ -72,6 +72,16 @@ test('another GitHub Plus overlay blocks the palette', () => {
   assert.equal(hotkey.shouldOpenPalette(event({ ctrlKey: true }), { shortcut: 'mod+k' }), true);
 });
 
+test('a docked settings rail blocks the palette', () => {
+  const dock = dom.window.document.createElement('div');
+  dock.className = 'gp-settings-dock';
+  dom.window.document.body.appendChild(dock);
+  assert.equal(hotkey.otherOverlayOpen(), true);
+  assert.equal(hotkey.shouldOpenPalette(event({ ctrlKey: true }), { shortcut: 'mod+k' }), false);
+  dock.remove();
+  assert.equal(hotkey.otherOverlayOpen(), false);
+});
+
 test('a recorded ctrl combo never fires on Meta and vice versa', () => {
   const ctrl = { key: 'k', ctrlKey: true, metaKey: false, shiftKey: false, altKey: false };
   const meta = { key: 'k', ctrlKey: false, metaKey: true, shiftKey: false, altKey: false };
