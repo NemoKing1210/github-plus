@@ -10,7 +10,7 @@
 // @name:ko            GitHub Plus
 // @name:pl            GitHub Plus
 // @namespace          https://github.com/NemoKing1210/github-plus
-// @version            0.34.1
+// @version            0.35.0
 // @author             NemoKing1210
 // @description        Improves GitHub functionality
 // @description:ru     Улучшает функционал GitHub
@@ -23,7 +23,7 @@
 // @description:ko     GitHub 기능 개선
 // @description:pl     Poprawia funkcjonalność GitHub
 // @license            MIT
-// @icon               https://github.com/favicon.ico
+// @icon               https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg
 // @homepage           https://github.com/NemoKing1210/github-plus
 // @homepageURL        https://github.com/NemoKing1210/github-plus
 // @source             https://github.com/NemoKing1210/github-plus.git
