@@ -72,7 +72,57 @@ the only context.
 
 ## In progress
 
-_No task is in progress._
+- [ ] **T-010 · Redesign the settings panel as a docked right rail** — `settings`,
+  `ui`, `P1`
+  - **Context:** `src/features/settings/panel.js` opens the settings as a
+    centered modal (`#gp-settings-panel`, a `.gp-panel-overlay` with a frosted
+    scrim, `aria-modal`, an overlay-click close and a `lockPageScroll()`), sized
+    `min(900px, 100%) × min(86vh, 720px)` by `src/styles/app.css`. The author's
+    sibling project [youtube-plus](https://github.com/NemoKing1210/youtube-plus)
+    opens its settings as a full-height rail docked to the right edge, so the
+    page stays visible and usable while settings are open; GitHub Plus should
+    match that shape. Design: `docs/superpowers/specs/2026-12-03-settings-dock-design.md`,
+    plan: `docs/superpowers/plans/2026-12-03-settings-dock.md`.
+  - **Plan:** 1) `src/features/settings/rail.js` — pure geometry
+    (`railWidth`, `railShift`, `railMode`, `clampRailWidth`, `railCompact`;
+    360/560/760 clamp, 16 px gap, 720 px page minimum, sheet below 1100 px view,
+    compact nav below 520 px rail) with `test/settingsRail.test.js`. 2)
+    `src/core/prefs.js` + `PREF_RAIL_KEY` in `core/constants.js` — the wanted
+    width persists under `gp_panel_rail_v1`, never in `gp_settings_v1`. 3)
+    `panel.js` builds `.gp-settings-dock` (root, drag/keyboard handle, rail as
+    `role="complementary"`), moves the page head into a fixed band above the
+    scrolling body, applies `--gp-rail-width` / `--gp-rail-shift` on `<html>`,
+    drops the scrim and the scroll lock, and scopes its key handlers to focus
+    inside the dock. 4) Rename `.gp-panel-overlay` → `.gp-settings-dock` in
+    `utils/dom.js` `isOwnUi()`, the palette's overlay guard and its test
+    fixtures. 5) `app.css`: dock and sheet rules, compact nav, `gp-rail-in/out`,
+    a toast offset while docked, the reduced-motion list. 6) `panel.resize` in
+    all ten locales. 7) DESIGN.md, AGENTS.md, CHANGELOG, 0.36.0, the READMEs.
+  - **Scope:** the settings panel's shell and the files that name it
+    (`isOwnUi`, the palette guard, DESIGN.md, AGENTS.md, READMEs). Out of scope:
+    live preview of settings while the panel is open (stays draft-until-Save),
+    the confirm dialog, the viewer, the preview and the palette, the panel pages
+    and their controls, and the `site/` project.
+  - **Done when:** the settings open as a full-height rail on the right; the
+    page beside it stays interactive and is shifted by the rail width plus
+    16 px; the rail drags between 360 and 760 px and remembers the width across
+    reloads; below 1100 px of window width the rail is a full-viewport sheet
+    with no page shift; the open page's icon/title/description sit in a fixed
+    band above the scrolling body; Save/Cancel/Reset/search/Escape behave as
+    before, with Escape and `/` outside the dock reaching GitHub; no scrim,
+    `aria-modal` or page scroll lock remains.
+  - **Verify:** `test/settingsRail.test.js`, `test/prefs.test.js`,
+    `test/settingsDock.test.js`; the palette fixtures and hotkey test;
+    `npm test`, `npm run build`, `npm run ci`. Live: a repository page, an
+    issue, the dashboard and a search page; drag and keyboard resize + reload;
+    1099/1100 px windows; Save toast beside the rail; Reset above it; light,
+    dark and dimmed themes; a soft navigation while the rail is open.
+  - **Risks / open questions:** `html.gp-settings-docked body { padding-right }`
+    must not create horizontal overflow on a page with a `min-width` section —
+    falls back to `overflow-x: clip` on `<html>` if a live page resists. The
+    toast offset must not drag `top-left`/`bottom-left` toasts off their corner.
+    The screenshot `docs/screenshots/settings-panel.png` needs a manual refresh
+    (this repo has no capture script).
 
 ## Next up
 
@@ -127,6 +177,24 @@ an agreed place in the architecture and a priority._
 Newest first. Record the shipped version and date, for example
 `- [x] **T-003 · …** — shipped in 0.33.0 (2026-11-22)`. Remove entries older
 than the last two releases; `CHANGELOG.md` is the authoritative history.
+
+- [x] **T-009 · Add a project website and update the READMEs** — shipped in
+  0.35.0 (2026-12-03). `site/` is an Eleventy 3 build (own dependencies and
+  lockfile) that publishes `https://nemoking1210.github.io/github-plus/` in
+  all ten locales: a landing page (hero with the real listing screenshot,
+  thirteen feature cards, ten screenshots in a lightbox gallery, install
+  steps, the managers table, the raw install URL with a copy button and the
+  sibling scripts), a documentation page rendered from each localized README
+  (canonical heading ids, TOC, instant search, section progress) and a
+  changelog page rendered from `CHANGELOG.md` with GitHub heading anchors.
+  The root redirects to the browser language. The design is GitHub Primer
+  (canvas, borders, 6px controls, accent blue, light and dark, theme switch),
+  not the x-plus palette. `site/lib/sections.js` freezes the README heading
+  contract and the site's 35 tests run in CI; `pages.yml` deploys
+  `site/_site`. All ten READMEs gained the Website badge and line and the
+  version bump; `AGENTS.md` and `docs/DEVELOPMENT.md` document the site.
+  Remaining manual step: set **Pages → Source: GitHub Actions** in the
+  repository settings (not possible from code).
 
 - [x] **T-007 · Add a Screenshots section to the READMEs** — shipped in 0.34.1
   (2026-11-27). Ten captures of the userscript on live GitHub pages live under
