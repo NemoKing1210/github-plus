@@ -56,6 +56,7 @@ test('opening docks the rail and shifts the page', () => {
   openAt(1400);
   const root = document.getElementById('gp-settings-panel');
   assert.ok(root.classList.contains('gp-settings-dock'));
+  assert.equal(root.querySelector('.gp-page__head').hidden, false, 'the page head is visible');
   const rail = root.querySelector('.gp-panel');
   assert.equal(rail.getAttribute('role'), 'complementary');
   assert.equal(rail.hasAttribute('aria-modal'), false);
@@ -135,8 +136,27 @@ test('a narrow rail collapses the nav through the compact class', () => {
   assert.equal(document.getElementById('gp-settings-panel').classList.contains('is-compact'), true);
   togglePanel(false);
   disk.set(PREF_RAIL_KEY, '700');
-  openAt(1400);
+  openAt(1600);
   assert.equal(document.getElementById('gp-settings-panel').classList.contains('is-compact'), false);
+});
+
+test('a narrow sheet keeps the labelled tab strip', () => {
+  togglePanel(false);
+  // Sheet mode has no rail edge to drag, so the width it reports is the viewport.
+  openAt(900);
+  assert.equal(document.getElementById('gp-settings-panel').classList.contains('is-compact'), false);
+});
+
+test('searching hides the page head band', () => {
+  togglePanel(false);
+  openAt(1400);
+  const input = document.getElementById('gp-settings-search');
+  input.value = 'files';
+  input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(document.querySelector('.gp-page__head').hidden, true);
+  input.value = '';
+  input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(document.querySelector('.gp-page__head').hidden, false);
 });
 
 test('panel keys act only while focus is inside the dock', () => {

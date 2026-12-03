@@ -12,7 +12,7 @@ import { createButton, getIconSvg } from './controls.js';
 import { confirmDialog } from './confirm.js';
 import {
   RAIL_DEFAULT, RAIL_MAX, RAIL_MIN,
-  clampRailWidth, railCompact, railShift, railWidth,
+  clampRailWidth, railCompact, railMode, railShift, railWidth,
 } from './rail.js';
 
 const log = createLogger('settings');
@@ -220,6 +220,7 @@ function renderCurrentView({ keepScroll = false } = {}) {
   const searchHost = overlay.querySelector('.gp-page__head');
   const searching = !!searchQuery;
   overlay.classList.toggle('is-searching', searching);
+  if (searchHost) searchHost.hidden = searching;
   const top = keepScroll ? body.scrollTop : 0;
   clearTimeout(spotlightTimer);
   body.textContent = '';
@@ -598,7 +599,9 @@ function applyRailGeometry(wanted, viewport) {
   document.documentElement.style.setProperty('--gp-rail-width', `${width}px`);
   document.documentElement.style.setProperty('--gp-rail-shift', `${shift}px`);
   const root = document.getElementById(PANEL_ID);
-  root?.classList.toggle('is-compact', railCompact(width));
+  // The compact nav is a dock-mode measure: in sheet mode the width is the
+  // viewport, and a phone-width sheet still wants its labelled tab strip.
+  root?.classList.toggle('is-compact', railMode(viewport) === 'dock' && railCompact(width));
   const handle = root?.querySelector('.gp-settings-dock__handle');
   if (!handle) return;
   handle.setAttribute('aria-valuemin', String(RAIL_MIN));
@@ -766,12 +769,16 @@ function closePanel() {
   clearTimeout(spotlightTimer);
   unwatchViewportResize();
   document.documentElement.classList.remove('gp-settings-docked');
-  document.documentElement.style.removeProperty('--gp-rail-width');
   document.documentElement.style.removeProperty('--gp-rail-shift');
   const overlay = document.getElementById(PANEL_ID);
   if (overlay) {
     overlay.classList.add('is-closing');
-    closeTimer = setTimeout(() => overlay.remove(), CLOSE_MS);
+    // The rail keeps its width for the slide-out; the variable is dropped with
+    // the root, never mid-animation (that would snap the rail narrower).
+    closeTimer = setTimeout(() => {
+      overlay.remove();
+      document.documentElement.style.removeProperty('--gp-rail-width');
+    }, CLOSE_MS);
   }
   if (openerFocus?.isConnected) openerFocus.focus();
   openerFocus = null;

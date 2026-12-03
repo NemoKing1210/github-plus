@@ -106,7 +106,9 @@
   font-family: var(--gp-font);
   color: var(--gp-text);
 }
-.gp-settings-dock.is-closing {
+.gp-settings-dock.is-closing,
+.gp-settings-dock.is-closing .gp-panel,
+.gp-settings-dock.is-closing .gp-settings-dock__handle {
   pointer-events: none;
 }
 .gp-settings-dock__handle {
