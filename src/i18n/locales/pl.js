@@ -4,6 +4,7 @@ export default {
   'settings.open': 'Ustawienia GitHub Plus',
   'panel.subtitle': 'Galeria obrazów Markdown · interfejs · kopia zapasowa',
   'panel.unsaved': 'Niezapisane zmiany',
+  'panel.resize': 'Zmień szerokość panelu ustawień',
   'search.placeholder': 'Szukaj ustawień…',
   'search.label': 'Szukaj ustawień',
   'search.clear': 'Wyczyść wyszukiwanie',

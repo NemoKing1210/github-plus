@@ -4,6 +4,7 @@ export default {
   'settings.open': 'Paramètres GitHub Plus',
   'panel.subtitle': 'Galerie d’images Markdown · interface · sauvegarde',
   'panel.unsaved': 'Modifications non enregistrées',
+  'panel.resize': 'Redimensionner le panneau de paramètres',
   'search.placeholder': 'Rechercher des paramètres…',
   'search.label': 'Rechercher des paramètres',
   'search.clear': 'Effacer la recherche',

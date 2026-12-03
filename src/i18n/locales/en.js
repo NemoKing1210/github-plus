@@ -4,6 +4,7 @@ export default {
   'settings.open': 'GitHub Plus settings',
   'panel.subtitle': 'Markdown image gallery · interface · backup',
   'panel.unsaved': 'Unsaved changes',
+  'panel.resize': 'Resize the settings panel',
   'search.placeholder': 'Search settings…',
   'search.label': 'Search settings',
   'search.clear': 'Clear search',

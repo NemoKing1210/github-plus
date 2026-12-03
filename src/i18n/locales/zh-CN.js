@@ -4,6 +4,7 @@ export default {
   'settings.open': 'GitHub Plus 设置',
   'panel.subtitle': 'Markdown 图片画廊 · 界面 · 备份',
   'panel.unsaved': '有未保存的更改',
+  'panel.resize': '调整设置面板宽度',
   'search.placeholder': '搜索设置…',
   'search.label': '搜索设置',
   'search.clear': '清除搜索',

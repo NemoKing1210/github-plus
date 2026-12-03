@@ -4,6 +4,7 @@ export default {
   'settings.open': 'GitHub Plus 설정',
   'panel.subtitle': 'Markdown 이미지 갤러리 · 인터페이스 · 백업',
   'panel.unsaved': '저장되지 않은 변경 사항',
+  'panel.resize': '설정 패널 너비 조정',
   'search.placeholder': '설정 검색…',
   'search.label': '설정 검색',
   'search.clear': '검색 지우기',
