@@ -349,7 +349,7 @@ becomes a full-viewport sheet and the page stays put (see §9).
 | `.gp-searchbar__clear` | `20×20` ghost close button, hidden until the input has a value |
 | `.gp-panel__main` | Row holding the sidebar and the content column: `flex: 1 1 auto`, `min-height: 0` |
 | `.gp-panel__content` | The content column: vertical flex, `flex: 1 1 auto`, `min-width: 0`, `min-height: 0`; **structural** |
-| `.gp-page__head` | The fixed band above the scroll area: `flex: 0 0 auto`, `padding: 14px 16px`, bottom `1px var(--gp-line)`, `var(--gp-bg-1)`. It holds the open page's icon, title and description and never scrolls, so the page body keeps its context |
+| `.gp-page__head` | The fixed band above the scroll area: `flex: 0 0 auto`, `padding: 14px 16px`, bottom `1px var(--gp-line)`, `var(--gp-bg-1)`. It holds the open page's icon, title and description and never scrolls, so the page body keeps its context; hidden while the header search has a query (the results summary replaces it) |
 | `.gp-panel__body` | Scroll pane: `flex: 1 1 auto`, `min-width: 0`, `overflow-y: auto`, `overscroll-behavior: contain`, `scrollbar-gutter: stable` (pages of different heights never shift the content), `padding: 20px 24px 24px` |
 | `.gp-panel__footer` | Sticky action bar: `12px 16px`, top `1px var(--gp-border)`, `var(--gp-bg-2)` |
 | `.gp-panel__footer-note` | Flex, `margin: 0 auto 0 0` (pushes actions right), `12px` muted; turns `var(--gp-text)` while the draft is dirty and reads `panel.unsaved` instead of the save hint (`aria-live="polite"`) |
@@ -1123,7 +1123,7 @@ own look and its filter behavior, and the avatar is a sibling, not a wrapper.
 | Disabled | `.gp-button[disabled]` | `opacity: 0.55`, `cursor: default` |
 | Disabled | `.gp-viewer__nav[disabled]` | `opacity: 0.5`, `cursor: default`, hover suppressed |
 | Active page | `.gp-nav-item.is-active` | Bold label, accent glyph, raised fill and left pill (bottom underline in the tab strip) |
-| Searching | `.gp-settings-dock.is-searching` | Sidebar drops its active fill, page items show match counts, and the body shows the grouped result list |
+| Searching | `.gp-settings-dock.is-searching` | Sidebar drops its active fill, page items show match counts, the page-head band hides, and the body shows the grouped result list |
 | Search result target | `.is-spotlit` on a row, field, grid cell or card head | Tinted highlight and accent inset ring for 1.6 s after a result is chosen |
 | Dirty draft | `.gp-settings-dock.is-dirty` | Footer note switches to "Unsaved changes" with an accent dot |
 | Closing | `.gp-settings-dock.is-closing` | The rail slides out, the page padding animates back, pointer ignored, element removed after 240ms |

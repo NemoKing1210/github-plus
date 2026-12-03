@@ -820,7 +820,8 @@ without a reload. Nothing else in the feature layer touches the logger.
   under `is-compact`; the open page is marked by its raised fill, pill, bold
   label and accent glyph); a `gp-panel__content` column holding a fixed
   `.gp-page__head` band (the open page's icon, title and description, outside
-  the scroll area) above the scrolling body (`switchPanelPage`); sticky
+  the scroll area and hidden while the search has a query) above the scrolling
+  body (`switchPanelPage`); sticky
   footer with the note + Reset / Cancel / Save. One page is always open — the
   first registered, then the last used.
   The header search indexes the rendered labels, hints and section headers of
@@ -2482,6 +2483,11 @@ Site facts agents need to know:
   every colour, face and radius comes from the tokens. A Hallmark stamp with
   the waived/dismissed gates sits at the top of both files; keep it current
   when the design changes.
+- Every site glyph comes from Heroicons 2.2.0 (MIT) through the
+  `partials/icons.njk` macro, which inlines the 24px outline paths: no
+  runtime dependency, and the macro's key names are the template API, so a
+  new glyph is a new key there rather than an inline `<svg>` in a template.
+  Attribution lives in `THIRD_PARTY_LICENSES`.
 - `.github/workflows/pages.yml` builds the site and deploys `site/_site` to
   GitHub Pages; `ci.yml` runs `npm --prefix site test` and the site build
   after the userscript gate. GitHub Pages must be set to **GitHub Actions**
