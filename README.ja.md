@@ -1,6 +1,6 @@
+<!-- gp:readme -->
 # GitHub Plus
 
-<!-- gp:readme -->
 <p align="center">
 
 <img src="https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="GitHub Plus">
@@ -22,6 +22,7 @@
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Polski](README.pl.md)
 
 </p>
+
 <!-- /gp:readme -->
 
 **ウェブサイト：** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10 言語のスクリーンショット、ドキュメント、変更履歴。
@@ -534,7 +535,7 @@ npm test                   # Node test runner (unit tests)
 同じアプローチ — 1 つの設定パネルと同じ外観 — を他のサイトにも。
 
 | スクリプト | できること | インストール |
-| --- | --- |--- |
+| --- | --- | --- |
 | [Steam Plus](https://github.com/NemoKing1210/steam-plus) | Steam ストアとコミュニティ向けの翻訳と設定パネル。 | [Install](https://raw.githubusercontent.com/NemoKing1210/steam-plus/main/steam-plus.user.js) |
 | [X Plus](https://github.com/NemoKing1210/x-plus) | X 向けの翻訳、メディアのダウンロード、インターフェースの整理。 | [Install](https://raw.githubusercontent.com/NemoKing1210/x-plus/main/x-plus.user.js) |
 | [GitHub Plus](https://github.com/NemoKing1210/github-plus) | GitHub 向けの設定パネル、コマンドパレット、ファイル一覧の改善。 | [Install](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js) |

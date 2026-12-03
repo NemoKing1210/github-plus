@@ -1,9 +1,9 @@
 export const README_SECTIONS = Object.freeze([
-  { level: 2, id: 'screenshots', en: 'Screenshots' },
   { level: 2, id: 'quick-install', en: 'Quick install' },
   { level: 3, id: 'install-from-url', en: 'Install from URL (dashboard)' },
   { level: 3, id: 'manual-install', en: 'Manual install' },
   { level: 2, id: 'updates', en: 'Updates' },
+  { level: 2, id: 'screenshots', en: 'Screenshots' },
   { level: 2, id: 'features', en: 'Features' },
   { level: 3, id: 'image-gallery', en: 'Image gallery for markdown' },
   { level: 3, id: 'file-icons', en: 'File icons' },
@@ -19,8 +19,9 @@ export const README_SECTIONS = Object.freeze([
   { level: 3, id: 'similar-repositories', en: 'Similar repositories' },
   { level: 3, id: 'settings-panel', en: 'Settings panel' },
   { level: 2, id: 'settings', en: 'Settings' },
-  { level: 2, id: 'how-the-gallery-is-built', en: 'How the gallery is built' },
-  { level: 3, id: 'adding-a-source', en: 'Adding a source' },
   { level: 2, id: 'development', en: 'Development' },
+  { level: 2, id: 'contributing', en: 'Contributing' },
+  { level: 2, id: 'security', en: 'Security' },
+  { level: 2, id: 'more-plus-scripts', en: 'More Plus scripts' },
   { level: 2, id: 'license', en: 'License' },
 ]);

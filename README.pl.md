@@ -1,6 +1,6 @@
+<!-- gp:readme -->
 # GitHub Plus
 
-<!-- gp:readme -->
 <p align="center">
 
 <img src="https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="GitHub Plus">
@@ -22,6 +22,7 @@
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Polski**
 
 </p>
+
 <!-- /gp:readme -->
 
 Userskrypt ulepszający GitHub: pełny panel ustawień, paleta poleceń pod
@@ -561,7 +562,7 @@ Zgłaszaj luki w bezpieczeństwie prywatnie — zobacz [SECURITY.md](SECURITY.md
 To samo podejście — jeden panel ustawień, ten sam wygląd — dla innych witryn.
 
 | Skrypt | Co robi | Instalacja |
-| --- | --- |--- |
+| --- | --- | --- |
 | [Steam Plus](https://github.com/NemoKing1210/steam-plus) | Tłumaczenie i panel ustawień dla sklepu i społeczności Steam. | [Install](https://raw.githubusercontent.com/NemoKing1210/steam-plus/main/steam-plus.user.js) |
 | [X Plus](https://github.com/NemoKing1210/x-plus) | Tłumaczenie, pobieranie mediów i uporządkowany interfejs dla X. | [Install](https://raw.githubusercontent.com/NemoKing1210/x-plus/main/x-plus.user.js) |
 | [GitHub Plus](https://github.com/NemoKing1210/github-plus) | Panel ustawień, paleta poleceń i ulepszenia list plików dla GitHuba. | [Install](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js) |

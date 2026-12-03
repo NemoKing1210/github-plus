@@ -2331,7 +2331,7 @@ with English fallback.
   files at the same position.
 - The docs pages are generated from the ten READMEs, not written by hand.
   `site/lib/sections.js` (`README_SECTIONS`) is the frozen heading contract:
-  every localized README must carry the same 24 headings in the same order,
+  every localized README must carry the same 25 headings in the same order,
   and each h2/h3 gets a canonical English id that is identical in every
   locale. The site build throws on a missing or renamed heading (the English
   text must match exactly), so a README edit that adds, removes or renames a

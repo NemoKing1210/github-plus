@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.36.1] - 2026-12-03
+
+### Changed
+
+- The README and its nine translations follow the layout of the author's other
+  Plus scripts: a centered header with the project icon, the badges and the
+  language switcher, Quick install first, Screenshots after Updates, and new
+  **Contributing**, **Security** and **More Plus scripts** sections. The
+  internal "How the gallery is built" walkthrough moved out of the READMEs;
+  `docs/ARCHITECTURE.md` stays its home.
+
+[0.36.1]: https://github.com/NemoKing1210/github-plus/compare/v0.36.0...v0.36.1
+
 ## [0.36.0] - 2026-12-03
 
 ### Changed

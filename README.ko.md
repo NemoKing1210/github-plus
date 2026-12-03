@@ -1,6 +1,6 @@
+<!-- gp:readme -->
 # GitHub Plus
 
-<!-- gp:readme -->
 <p align="center">
 
 <img src="https://raw.githubusercontent.com/NemoKing1210/github-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="GitHub Plus">
@@ -22,6 +22,7 @@
 [English](README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [中文（简体）](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Polski](README.pl.md)
 
 </p>
+
 <!-- /gp:readme -->
 
 **웹사이트:** [nemoking1210.github.io/github-plus](https://nemoking1210.github.io/github-plus/) — 10개 언어의 스크린샷, 문서, 변경 기록.
@@ -510,7 +511,7 @@ npm test                   # Node test runner (unit tests)
 같은 접근 방식 — 하나의 설정 패널과 같은 디자인 — 을 다른 사이트에도.
 
 | 스크립트 | 하는 일 | 설치 |
-| --- | --- |--- |
+| --- | --- | --- |
 | [Steam Plus](https://github.com/NemoKing1210/steam-plus) | Steam 상점과 커뮤니티를 위한 번역과 설정 패널. | [Install](https://raw.githubusercontent.com/NemoKing1210/steam-plus/main/steam-plus.user.js) |
 | [X Plus](https://github.com/NemoKing1210/x-plus) | X를 위한 번역, 미디어 다운로드, 인터페이스 정리. | [Install](https://raw.githubusercontent.com/NemoKing1210/x-plus/main/x-plus.user.js) |
 | [GitHub Plus](https://github.com/NemoKing1210/github-plus) | GitHub를 위한 설정 패널, 명령 팔레트, 파일 목록 개선. | [Install](https://raw.githubusercontent.com/NemoKing1210/github-plus/main/github-plus.user.js) |

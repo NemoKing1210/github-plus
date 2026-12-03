@@ -1,6 +1,6 @@
 {
   "name": "github-plus",
-  "version": "0.36.0",
+  "version": "0.36.1",
   "private": true,
   "type": "module",
   "description": "Userscript that improves GitHub functionality",
@@ -18,7 +18,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/copy-dist.mjs",
     "icons:build": "node scripts/build-file-icons.mjs",
-    "test": "node --test",
+    "test": "node --test \"test/**/*.test.js\"",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
     "ci": "npm run build && npm run verify:artifacts",
     "preview": "vite preview",

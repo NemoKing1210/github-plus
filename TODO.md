@@ -128,6 +128,17 @@ Newest first. Record the shipped version and date, for example
 `- [x] **T-003 · …** — shipped in 0.33.0 (2026-11-22)`. Remove entries older
 than the last two releases; `CHANGELOG.md` is the authoritative history.
 
+- [x] **T-011 · Restructure the READMEs after the author's other Plus scripts** —
+  shipped in 0.36.1 (2026-12-03). All ten READMEs now carry a centered header
+  (favicon, badges, language switcher), Quick install first, Screenshots after
+  Updates, and **Contributing**, **Security** and **More Plus scripts** sections
+  before the License. The internal "How the gallery is built" walkthrough was
+  dropped from the READMEs in favour of `docs/ARCHITECTURE.md`. The site heading
+  contract (`site/lib/sections.js`, now 25 headings) and the site's docs/build
+  tests follow the new order; `npm test` and `npm --prefix site test` cover it.
+  The website line in the generated header was removed (the Website badge and
+  the site's own docs pages carry it).
+
 - [x] **T-010 · Redesign the settings panel as a docked right rail** — shipped in
   0.36.0 (2026-12-03). The settings open as a full-height rail docked to the
   right edge instead of a centered modal: `.gp-settings-dock` is a fixed
