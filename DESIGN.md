@@ -350,7 +350,7 @@ becomes a full-viewport sheet and the page stays put (see §9).
 | `.gp-panel__main` | Row holding the sidebar and the content column: `flex: 1 1 auto`, `min-height: 0` |
 | `.gp-panel__content` | The content column: vertical flex, `flex: 1 1 auto`, `min-width: 0`, `min-height: 0`; **structural** |
 | `.gp-page__head` | The fixed band above the scroll area: `flex: 0 0 auto`, `padding: 14px 16px`, bottom `1px var(--gp-line)`, `var(--gp-bg-1)`. It holds the open page's icon, title and description and never scrolls, so the page body keeps its context; hidden while the header search has a query (the results summary replaces it) |
-| `.gp-panel__body` | Scroll pane: `flex: 1 1 auto`, `min-width: 0`, `overflow-y: auto`, `overscroll-behavior: contain`, `scrollbar-gutter: stable` (pages of different heights never shift the content), `padding: 20px 24px 24px` |
+| `.gp-panel__body` | Scroll pane: `flex: 1 1 auto`, `min-width: 0`, `overflow-y: auto`, `overscroll-behavior: contain`, `scrollbar-gutter: stable` (pages of different heights never shift the content), `padding: 14px 16px` — the head band's padding, so the content lines up with the title |
 | `.gp-panel__footer` | Sticky action bar: `12px 16px`, top `1px var(--gp-border)`, `var(--gp-bg-2)` |
 | `.gp-panel__footer-note` | Flex, `margin: 0 auto 0 0` (pushes actions right), `12px` muted; turns `var(--gp-text)` while the draft is dirty and reads `panel.unsaved` instead of the save hint (`aria-live="polite"`) |
 | `.gp-panel__dirty-dot` | `8×8` `var(--gp-accent)` dot before the note; it always reserves its `8px` box and `8px` margin and is `transform: scale(0)` until `.is-dirty`, so the note never shifts when a draft becomes dirty |
@@ -1234,7 +1234,6 @@ The sheet and viewer then share one breakpoint, `@media (max-width: 640px)`:
 | `.gp-nav-group__label`, `.gp-nav-item__count` | Hidden |
 | `.gp-nav-item.is-active` | Drops the raised fill and inset edge; the strip keeps only the underline marker |
 | `.gp-page__icon` / `svg` | `34×34` well, `18×18` glyph |
-| `.gp-panel__body` | `padding: 16px 14px 20px` |
 | `.gp-panel__footer` / `-note` | Wraps; the note takes its own full-width line |
 | `.gp-viewer__bar` | `gap: 6px`, `padding: 6px 8px` |
 | `.gp-viewer__title`, `.gp-viewer__size` | Hidden — the counter and the tools keep the bar compact |

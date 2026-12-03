@@ -368,7 +368,8 @@ html.gp-modal-open body {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-  padding: 20px 24px 24px;
+  /* Matches .gp-page__head, so the page body lines up with its title band. */
+  padding: 14px 16px;
 }
 
 /* == Panel scrollbars ======================================================= */
@@ -2029,9 +2030,6 @@ html.gp-settings-docked .gp-toasts:not(.gp-toasts--top-left):not(.gp-toasts--bot
   }
   .gp-nav-item.is-active::before {
     transform: scaleX(1);
-  }
-  .gp-panel__body {
-    padding: 16px 14px 20px;
   }
   .gp-panel__footer {
     flex-wrap: wrap;
